@@ -109,7 +109,13 @@
 
   /* ---------------- i18n apply + split text ---------------- */
   let splits = [];
+  const renderPrices = () => {
+    const box = $('[data-price-menu]'); if (!box || !window.TEM_MENU) return;
+    box.innerHTML = window.TEM_MENU.map(g => `<section><h4>${tx(g.t)}</h4><ul>${g.items.map(([n, p, href]) =>
+      `<li>${href ? `<a href="${href}">${n}</a>` : n}<span></span><b>${p}</b></li>`).join('')}</ul></section>`).join('');
+  };
   const applyLang = () => {
+    renderPrices();
     document.documentElement.lang = lang;
     splits.forEach(s => s.revert()); splits = [];
     $$('[data-i18n]').forEach(e => e.textContent = t(e.dataset.i18n));

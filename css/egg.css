@@ -116,3 +116,8 @@ h2{font-size:clamp(30px,4.6vw,66px);max-width:18ch}
 .social svg{width:18px;height:18px}
 .social:hover{background:var(--green);color:var(--cream)}
 @media (max-width:760px){.socials{justify-content:center}}
+
+.e-price{display:inline-flex;align-items:baseline;gap:8px;margin-top:22px;padding:8px 18px 8px 16px;border:1px solid var(--yolk);border-radius:999px;color:var(--yolk)}
+.e-price b{font-family:var(--f-head,Unbounded),sans-serif;font-size:22px}
+.e-price span{font-size:12px;letter-spacing:.14em}
+.e-price--dark{color:var(--green);border-color:var(--green);margin:0 0 26px}

@@ -117,3 +117,21 @@ window.TEM_renderSocials = function () {
       `<a class="social" href="${S[k]}" target="_blank" rel="noopener" aria-label="${names[k]}">${ico[k]}<span>${names[k]}</span></a>`).join('');
   });
 };
+
+// Drinks menu with prices (from the café's Instagram MENU highlight, Dec 2026). Prices in VND thousands.
+window.TEM_MENU = [
+  { t: { en: 'Vietnamese coffee', vi: 'Cà phê Việt' }, items: [
+    ['Black Coffee','25k'],['Milk Coffee','30k'],['White Coffee','35k'],['Salt Coffee','35k'],['Egg Coffee','45k','egg-coffee.html'],['Coconut Coffee','40k'] ] },
+  { t: { en: 'Italian coffee', vi: 'Cà phê Ý' }, items: [
+    ['Espresso / Americano','35k / 40k'],['Cappuccino / Latte','45k'],['Frappuccino','45k'],['Lemon Americano','45k'] ] },
+  { t: { en: 'Cold brew', vi: 'Cold brew' }, items: [
+    ['Cold Brew Iced','30k'],['Cold Brew TEM Golden','40k'],['Cold Brew TEM Emerald','40k'] ] },
+  { t: { en: 'Pour over', vi: 'Pour over' }, items: [
+    ['Ethiopia','70k'],['Yunnan / Jasmine Honey Tea','70k'],['Melon','60k'],['Java Lạc Dương','60k'],['Yellow Lạc Dương','60k'] ] },
+  { t: { en: 'Hot tea', vi: 'Trà nóng' }, items: [
+    ['Chamomile Honey Tea','35k'],['Jasmine Honey Tea','35k'],['Ginger Tea','35k'] ] },
+  { t: { en: 'Tropical fruit tea', vi: 'Trà trái cây' }, items: [
+    ['Blue Ocean Lemon Tea','40k'],['Refreshing Peach Tea','40k'],['Jasmine Tea, Pineapple & Palm Seeds','40k'],['Pinky Guava Tea','40k'] ] },
+  { t: { en: 'Other drinks', vi: 'Đồ uống khác' }, items: [
+    ['Affo bean','40k'],['Strawberry Matcha','40k'],['Matcha Latte','40k'],['Matcha Frappé','40k'],['Iced / Hot Cocoa','—'],['Plain Yogurt','30k'],['Mixed Yogurt','40k'] ] }
+];
