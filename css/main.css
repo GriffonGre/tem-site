@@ -441,7 +441,7 @@ body.is-locked{overflow:hidden}
   .letter__card{position:absolute;left:var(--pad);right:var(--pad);bottom:5vh;margin:0;max-width:none;z-index:2}
 }
 @media (max-width:820px){
-  .letter__map{height:60svh;align-self:start;margin-top:1vh}
+  .letter__map{height:50svh;align-self:start;margin-top:1vh}
   .letter__card{display:flex;flex-wrap:wrap;align-items:center;gap:4px 14px;padding:14px 16px;bottom:4vh}
   .letter__card .letter__addr{margin:0;flex-basis:100%}
   .letter__card .btns{margin-top:8px}
