@@ -48,9 +48,9 @@ window.TEM_initMap = function (el) {
   const map = new maplibregl.Map({
     container: el, style: TEM_mapStyle(false), bounds: [[109.1866, 12.2350], [109.1990, 12.2420]], pitch: 0, bearing: 0,
     attributionControl: { compact: true, customAttribution: '© OpenStreetMap · OpenFreeMap' },
-    cooperativeGestures: true, dragRotate: false, fadeDuration: 0
+    dragRotate: false, pitchWithRotate: false, fadeDuration: 0, maxBounds: [[109.170, 12.222], [109.215, 12.255]]
   });
-  map.scrollZoom.disable();
+  map.touchZoomRotate.disableRotation();
   // fallback: if map tiles are blocked (some in-app previews), show a pre-rendered map
   const fallback = () => { if (el.classList.contains('tmap--static')) return; el.classList.add('tmap--static');
     const img = new Image(); img.src = 'assets/route/map-visit.jpg'; img.alt = 'TEM, 56 Định Cư'; img.className = 'tmap__static'; el.appendChild(img); };
@@ -68,13 +68,13 @@ window.TEM_initMap = function (el) {
     const vi = (document.documentElement.lang || 'vi').startsWith('vi');
     const turn = mk('tmk tmk--turn', `<svg viewBox="0 0 80 60"><path d="M76 44 Q30 52 22 14" fill="none" stroke="#C68B52" stroke-width="6" stroke-linecap="round"/><path d="M10 22 L22 6 L34 22" fill="none" stroke="#C68B52" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/></svg><span>${vi ? 'Rẽ phải vào Định Cư' : 'Turn right onto Định Cư'}</span>`, [109.18897, 12.23732], 'center');
     turn.getElement().style.opacity = 0;
-    mk('tmk tmk--tem', '<span class="tmk__badge"><img src="assets/logo-cream.png" alt="TEM"></span><b>56 Định Cư</b><i></i>', G.tem);
+    mk('tmk tmk--tem', '<span class="tmk__ph"><img src="assets/route/gate.jpg" alt=""><em>' + (vi ? 'Cổng xanh' : 'Green gate') + '</em></span><span class="tmk__badge"><img src="assets/logo-cream.png" alt="TEM"></span><b>56 Định Cư</b><i></i>', G.tem);
     mk('tmk tmk--lm', '<span>Tháp Trầm Hương</span>', G.tower, 'top');
     mk('tmk tmk--lm', '<span>Làng Ngon</span>', G.langNgon, 'top');
     // densify the route, then draw it in when the map is visible
     const pts = []; for (let i = 0; i < full.length - 1; i++) { const [a, b] = [full[i], full[i + 1]]; const n = Math.max(2, Math.ceil(Math.hypot(b[0] - a[0], b[1] - a[1]) / .00005)); for (let k = 0; k < n; k++) pts.push([a[0] + (b[0] - a[0]) * k / n, a[1] + (b[1] - a[1]) * k / n]); }
     pts.push(full[full.length - 1]);
-    const dot = mk('tmk tmk--dot', '', pts[0], 'center');
+    const dot = mk('tmk tmk--bike', '<svg viewBox="0 0 48 48"><circle cx="13" cy="33" r="6"/><circle cx="36" cy="33" r="6"/><path d="M13 33h12l5-11h6M30 22l-4-8h-6M36 33l-4-11"/></svg>', pts[0], 'center');
     let played = false;
     const play = () => {
       if (played) return; played = true;
@@ -92,15 +92,31 @@ window.TEM_initMap = function (el) {
     const loop = () => { let i = 0; const go = () => { i = (i + 1) % pts.length; dot.setLngLat(pts[i]); setTimeout(() => requestAnimationFrame(go), i === pts.length - 1 ? 1200 : 28); }; go(); };
     new IntersectionObserver((es, o) => es.forEach(e => { if (e.isIntersecting) { play(); o.disconnect(); } }), { threshold: .45 }).observe(el);
   });
+  const routeView = () => map.fitBounds([[109.1880, 12.2370], [109.1972, 12.2408]], { padding: { top: 90, bottom: 110, left: 30, right: 80 }, pitch: 40, bearing: -14, duration: 1400 });
+  const home = () => map.flyTo({ center: [109.18885, 12.23768], zoom: 17.6, pitch: 50, bearing: -20, duration: 1600 });
+  const root = el.closest('.mapx') || document;
+  root.querySelectorAll('.js-zin').forEach(b => b.onclick = () => map.zoomIn({ duration: 400 }));
+  root.querySelectorAll('.js-zout').forEach(b => b.onclick = () => map.zoomOut({ duration: 400 }));
+  root.querySelectorAll('.js-zroute').forEach(b => b.onclick = routeView);
+  root.querySelectorAll('.js-zhome').forEach(b => b.onclick = home);
   return map;
 };
 
-/* Lazy-load MapLibre when the map block gets close */
+/* Full-screen live map: opens on demand */
 (() => {
-  const el = document.getElementById('temMap'); if (!el) return;
-  const load = () => {
+  const box = document.getElementById('mapx'), el = document.getElementById('temMap'); if (!box || !el) return;
+  let loaded = false;
+  const load = () => { if (loaded) return; loaded = true;
     const css = document.createElement('link'); css.rel = 'stylesheet'; css.href = 'vendor/maplibre-gl.css'; document.head.appendChild(css);
-    const s = document.createElement('script'); s.src = 'vendor/maplibre-gl.js'; s.onload = () => { window.TEM_map = TEM_initMap(el); }; document.head.appendChild(s);
-  };
-  new IntersectionObserver((es, o) => es.forEach(e => { if (e.isIntersecting) { load(); o.disconnect(); } }), { rootMargin: '900px 0px' }).observe(el);
+    const s = document.createElement('script'); s.src = 'vendor/maplibre-gl.js'; s.onload = () => { window.TEM_map = TEM_initMap(el); }; document.head.appendChild(s); };
+  const open = () => { box.classList.add('is-open'); box.setAttribute('aria-hidden', 'false'); document.documentElement.classList.add('mapx-on');
+    window.lenis && window.lenis.stop && window.lenis.stop(); load(); setTimeout(() => window.TEM_map && window.TEM_map.resize(), 450);
+    box.classList.remove('hint-off'); clearTimeout(box._h); box._h = setTimeout(() => box.classList.add('hint-off'), 5000); };
+  const close = () => { box.classList.remove('is-open'); box.setAttribute('aria-hidden', 'true'); document.documentElement.classList.remove('mapx-on'); window.lenis && window.lenis.start && window.lenis.start(); };
+  document.querySelectorAll('.js-mapx').forEach(b => b.addEventListener('click', open));
+  box.querySelector('.js-mapx-close').addEventListener('click', close);
+  document.addEventListener('keydown', e => { if (e.key === 'Escape') close(); });
+  // warm up the library when the guest reaches the route block
+  const sec = document.getElementById('letter');
+  sec && new IntersectionObserver((es, o) => es.forEach(e => { if (e.isIntersecting) { const l = document.createElement('link'); l.rel = 'prefetch'; l.href = 'vendor/maplibre-gl.js'; document.head.appendChild(l); o.disconnect(); } })).observe(sec);
 })();

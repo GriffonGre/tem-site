@@ -138,7 +138,7 @@
   /* ---------------- smooth scroll (Lenis + ScrollTrigger) ---------------- */
   let lenis = null;
   if (!reduce) {
-    lenis = new Lenis({ lerp: 0.16, wheelMultiplier: 1.35, touchMultiplier: 1.4, smoothWheel: true });
+    lenis = new Lenis({ lerp: 0.16, wheelMultiplier: 1.35, touchMultiplier: 1.4, smoothWheel: true }); window.lenis = lenis;
     lenis.on('scroll', ScrollTrigger.update);
     gsap.ticker.add(time => lenis.raf(time * 1000));
     gsap.ticker.lagSmoothing(0);
