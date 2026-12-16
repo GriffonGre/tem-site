@@ -93,9 +93,8 @@ window.TEM_OBJECTS = [
 
 window.TEM_VIDEOS = [
   { src: 'assets/video/review-egg.mp4', poster: 'assets/video/review-egg.jpg',
-    title: { en: 'Egg coffee, first sip', vi: 'Ngụm cà phê trứng đầu tiên' } },
-  { src: 'assets/video/review-egg.mp4', poster: 'assets/video/review-egg.jpg',
-    title: { en: 'Guests about TEM', vi: 'Khách nói về TEM' } }
+    title: { en: 'Egg coffee, first sip', vi: 'Ngụm cà phê trứng đầu tiên' } }
+
 ];
 
 // Wall: drinks and corners of the café (photos from the owner)

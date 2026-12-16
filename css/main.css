@@ -255,3 +255,5 @@ body.is-locked{overflow:hidden}
 .menu-card__grid li span{flex:1;border-bottom:1px dotted #17382b55;transform:translateY(-4px)}
 .menu-card__grid li b{font-weight:700;white-space:nowrap}
 .menu-card__grid li a{text-decoration:underline;text-decoration-color:var(--crema);text-underline-offset:4px;font-weight:600}
+
+.bar{background:rgba(23,56,43,.82);-webkit-backdrop-filter:blur(14px);backdrop-filter:blur(14px)}
