@@ -62,6 +62,11 @@ body.is-locked{overflow:hidden}
 .menu{position:fixed;inset:0;z-index:55;pointer-events:none;display:grid;place-items:center;padding:110px var(--pad) 40px}
 .menu__bg{position:absolute;inset:0;background:radial-gradient(120% 90% at 30% 20%,var(--milk),var(--latte));clip-path:circle(0% at calc(100% - 80px) 40px)}
 .menu-open .menu{pointer-events:auto}
+.menu__inner{position:relative;z-index:2;text-align:center;color:var(--green)}
+.menu__tag{display:inline-block;font-size:12px;letter-spacing:.28em;text-transform:uppercase;padding:9px 16px;border:1px solid #17382b55;border-radius:99px;margin-bottom:4vh;opacity:0}
+.menu__note{max-width:34ch;margin:4vh auto 0;font-size:15px;opacity:0}
+.menu__count{position:absolute;inset:0;display:grid;place-items:center;font-family:var(--f-head);font-weight:800;font-size:min(30vw,56vh);line-height:1;color:transparent;-webkit-text-stroke:2px #c68b5266;pointer-events:none;opacity:0;z-index:1;letter-spacing:-.04em}
+.menu__count b{font-weight:800}
 .menu__list{list-style:none;position:relative;color:var(--green);text-align:center}
 .menu__list li{overflow:hidden}
 .menu__list a{display:flex;align-items:baseline;gap:18px;font-family:var(--f-head);font-weight:800;font-size:clamp(34px,min(9vh,7vw),104px);line-height:1.1;white-space:nowrap;justify-content:center;text-transform:uppercase;letter-spacing:-.02em;transform:translateY(110%);transition:color .3s}

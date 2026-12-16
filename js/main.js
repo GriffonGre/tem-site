@@ -143,7 +143,9 @@
   const menuTl = gsap.timeline({ paused: true, defaults: { ease: 'expo.inOut' } })
     .to('.menu__bg', { clipPath: 'circle(150% at calc(100% - 80px) 40px)', duration: 1.1 })
     .to('.menu__list a', { y: 0, duration: .9, stagger: .06, ease: 'expo.out' }, .45)
-;
+    .to('.menu__count', { opacity: 1, duration: .6 }, .4)
+    .fromTo('.menu__count b', { textContent: 0 }, { textContent: 100, snap: { textContent: 1 }, duration: 1.4, ease: 'power3.out' }, .4)
+    .to('.menu__tag, .menu__note', { opacity: 1, duration: .6, stagger: .15 }, .8);
   let open = false;
   const setMenu = (v) => {
     open = v;
