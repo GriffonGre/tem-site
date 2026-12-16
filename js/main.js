@@ -6,6 +6,7 @@
   const desktop = matchMedia('(min-width: 761px)');
 
   gsap.registerPlugin(ScrollTrigger, SplitText);
+  window.TEM_renderSocials && window.TEM_renderSocials();
 
   /* ---------------- language ---------------- */
   const pick = () => {

@@ -13,6 +13,12 @@ window.TEM_CONFIG = {
   phone: '0814563786',
   zalo: 'https://zalo.me/0814563786',
   instagram: 'https://instagram.com/temcafe56',
+  // Social links: an empty string hides the button. Paste the link to switch it on.
+  socials: {
+    instagram: 'https://instagram.com/temcafe56',
+    facebook: '',  // TODO: link from Grigorii
+    tiktok: ''     // TODO: coming soon
+  },
   hours: '7:00 – 13:00' // TODO: confirm (Maps says 12:30)
 };
 
@@ -96,3 +102,18 @@ window.TEM_VIDEOS = [
 
 // Wall: drinks and corners of the café (photos from the owner)
 window.TEM_WALL = Array.from({length:12},(_,i)=>'assets/wall/w'+String(i+1).padStart(2,'0')+'.jpg');
+
+// Renders social buttons into every [data-socials] element
+window.TEM_renderSocials = function () {
+  const S = (window.TEM_CONFIG || {}).socials || {};
+  const ico = {
+    instagram: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r="1" fill="currentColor"/></svg>',
+    facebook: '<svg viewBox="0 0 24 24" fill="currentColor"><path d="M14 8h3V4h-3c-2.8 0-4.5 1.8-4.5 4.6V11H7v4h2.5v6h4v-6H17l.6-4h-4.1V8.8c0-.5.3-.8.5-.8z"/></svg>',
+    tiktok: '<svg viewBox="0 0 24 24" fill="currentColor"><path d="M16.5 3c.3 2.2 1.7 3.7 4 3.9v3.4c-1.5 0-2.8-.4-4-1.2v6.1c0 3.4-2.6 5.8-5.8 5.8S5 18.6 5 15.4c0-3.3 2.8-5.9 6.2-5.6v3.5c-1.4-.3-2.8.7-2.8 2.1 0 1.2 1 2.2 2.2 2.2 1.3 0 2.3-1 2.3-2.4V3h3.6z"/></svg>'
+  };
+  const names = { instagram: 'Instagram', facebook: 'Facebook', tiktok: 'TikTok' };
+  document.querySelectorAll('[data-socials]').forEach(el => {
+    el.innerHTML = Object.keys(names).filter(k => S[k]).map(k =>
+      `<a class="social" href="${S[k]}" target="_blank" rel="noopener" aria-label="${names[k]}">${ico[k]}<span>${names[k]}</span></a>`).join('');
+  });
+};

@@ -4,6 +4,7 @@
   const $$ = (s, r = document) => [...r.querySelectorAll(s)];
   const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
   gsap.registerPlugin(ScrollTrigger, SplitText);
+  window.TEM_renderSocials && window.TEM_renderSocials();
 
   /* ---------- texts (VI / EN) ---------- */
   const T = {
