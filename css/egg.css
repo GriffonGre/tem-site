@@ -193,3 +193,12 @@ h2{font-size:clamp(30px,4.6vw,66px);max-width:18ch}
 .zalo-fab:hover{transform:translateY(-3px) scale(1.04)}
 @media (max-width:560px){.zalo-fab{width:54px !important;height:54px !important;border-radius:16px !important}.zalo-fab__ic svg{width:36px !important;height:36px !important}}
 .zalo-fab .zalo-fab__ic{position:static !important;opacity:1 !important;transform:none !important;background:none !important;padding:0 !important;right:auto !important}
+
+/* header: dedicated menu button + icon-only burger */
+.bar__menu{position:relative;overflow:hidden;display:inline-flex;align-items:center;gap:9px;padding:11px 20px 11px 16px;border-radius:99px;background:linear-gradient(135deg,#F4E4C8,#E3C398);color:var(--green);font:700 13px var(--f-body);letter-spacing:.14em;text-transform:uppercase;box-shadow:0 10px 26px -10px #c68b52cc;transition:transform .4s var(--ease),box-shadow .4s}
+.bar__menu svg{width:18px;height:18px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round}
+.bar__menu::after{content:"";position:absolute;inset:0;background:linear-gradient(110deg,transparent 35%,#ffffff70 50%,transparent 65%);transform:translateX(-130%);animation:barshine 4.5s 1.5s infinite}
+@keyframes barshine{0%,70%{transform:translateX(-130%)}100%{transform:translateX(130%)}}
+.bar__menu:hover{transform:translateY(-2px);box-shadow:0 16px 30px -10px #c68b52}
+@keyframes barshine{0%,70%{transform:translateX(-130%)}100%{transform:translateX(130%)}}
+@media (max-width:760px){.bar__menu{padding:9px 12px 9px 10px;font-size:11px;letter-spacing:.08em}.bar__menu span{display:none}}

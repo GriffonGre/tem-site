@@ -27,7 +27,7 @@
       'recipe.k': 'What makes it sing', 'recipe.h': 'Egg cream, coffee and perfect timing',
       ing: [['Luscious egg cream', 'Real fresh eggs, never powder. Rich, fragrant, soft as a cloud.'], ['Vietnamese beans', 'Hand-picked and roasted to bring out chocolate and caramel.'], ['Perfect timing', 'Whipped just long enough to turn pale, thick and silky.'], ['Warm water bath', 'Served in hot water so the aroma blossoms and the taste lingers.']],
       taste: 'Tastes like tiramisu in a cup: warm, sweet, velvety on top and bold underneath.',
-      'review.k': 'Guests say', 'review.h': 'Come and try it among a hundred art objects',
+      'menu': 'Menu', 'review.k': 'Guests say', 'review.h': 'Come and try it among a hundred art objects',
       'enjoy.k': 'How to enjoy it', 'enjoy.h': 'Three moves, ten minutes', 'e1': 'Taste a little custard on top if you like. Then place the spoon on the bottom of the cup.', 'e2': 'Scoop from the bottom up, bringing the coffee and the floating custard together.', 'e3': 'Enjoy it within 10 minutes for the best taste.',
       'cta.map': 'How to get here', 'cta.zalo': 'Message on Zalo', 'cta.museum': 'See the museum'
     },
@@ -50,7 +50,7 @@
       'recipe.k': 'Bí quyết', 'recipe.h': 'Kem trứng, cà phê và thời gian hoàn hảo',
       ing: [['Kem trứng', 'Từ trứng gà tươi, không phải bột trứng. Thơm ngậy, không tanh, mịn như nhung.'], ['Cà phê Việt', 'Hạt đặc sản tuyển chọn, rang mộc vừa để nổi hương chocolate, caramel.'], ['Thời gian hoàn hảo', 'Đánh vừa đủ để kem bông, sánh và mịn.'], ['Bát nước nóng', 'Phục vụ trong nước nóng để hương thơm tỏa ra và vị ngọt lưu lâu.']],
       taste: 'Vị như tiramisu trong ly: ấm, ngọt, mịn như nhung ở trên và đậm đà ở dưới.',
-      'review.k': 'Khách nói gì', 'review.h': 'Đến thưởng thức giữa hơn trăm hiện vật nghệ thuật',
+      'menu': 'Thực đơn', 'review.k': 'Khách nói gì', 'review.h': 'Đến thưởng thức giữa hơn trăm hiện vật nghệ thuật',
       'enjoy.k': 'Cách thưởng thức', 'enjoy.h': 'Ba bước, mười phút', 'e1': 'Bạn có thể nếm một chút kem trứng trên bề mặt nếu thích. Sau đó hãy đặt thìa xuống đáy cốc.', 'e2': 'Xúc thìa từ dưới lên, mang theo cà phê và kem trứng bồng bềnh phía trên.', 'e3': 'Thưởng thức ly cà phê trứng trong vòng 10 phút sẽ ngon nhất.',
       'cta.map': 'Đường đến TEM', 'cta.zalo': 'Nhắn Zalo', 'cta.museum': 'Xem bảo tàng'
     }

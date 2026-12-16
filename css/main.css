@@ -549,3 +549,20 @@ body.is-locked{overflow:hidden}
 .letter__card .btn--app{background:#17382b0f;border:1px solid #17382b33;color:var(--green)}
 @media (max-width:760px){.acts__row{gap:8px}.acts__row .act{min-height:92px;padding:14px 4px 12px}.acts__row .act b{font-size:12.5px}.acts__row .act__ic.app{width:44px;height:44px}}
 .tmap__static{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;z-index:2}
+.letter__street{font:800 15px var(--f-head);letter-spacing:.18em;fill:#F2E6C2;paint-order:stroke;stroke:#17382B;stroke-width:4px}
+.letter__turnlbl{font:700 14px var(--f-head);fill:#17382B}
+.letter__lm{font:600 12px var(--f-body);fill:#6E4A33}
+.letter__pinlbl{font:700 14px var(--f-head);fill:#17382B}
+.letter__pin,.letter__turn{filter:drop-shadow(0 10px 14px #0009)}
+
+/* header: dedicated menu button + icon-only burger */
+.bar__menu{position:relative;overflow:hidden;display:inline-flex;align-items:center;gap:9px;padding:11px 20px 11px 16px;border-radius:99px;background:linear-gradient(135deg,#F4E4C8,#E3C398);color:var(--green);font:700 13px var(--f-body);letter-spacing:.14em;text-transform:uppercase;box-shadow:0 10px 26px -10px #c68b52cc;transition:transform .4s var(--ease),box-shadow .4s}
+.bar__menu svg{width:18px;height:18px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round}
+.bar__menu::after{content:"";position:absolute;inset:0;background:linear-gradient(110deg,transparent 35%,#ffffff70 50%,transparent 65%);transform:translateX(-130%);animation:barshine 4.5s 1.5s infinite}
+@keyframes barshine{0%,70%{transform:translateX(-130%)}100%{transform:translateX(130%)}}
+.bar__menu:hover{transform:translateY(-2px);box-shadow:0 16px 30px -10px #c68b52}
+.burger{width:46px;height:46px;padding:0 !important;justify-content:center;background:transparent !important;color:var(--cream) !important;border:1px solid #f2e6c255}
+.burger__label{display:none !important}
+.menu-open .burger{background:var(--cream) !important;color:var(--green) !important}
+@media (max-width:760px){.bar__menu{padding:9px 14px 9px 11px;font-size:11.5px;letter-spacing:.1em}.burger{width:40px;height:40px}}
+@media (prefers-reduced-motion:reduce){.bar__menu::after{animation:none}}

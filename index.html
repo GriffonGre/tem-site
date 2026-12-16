@@ -15,7 +15,7 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@300;400;500;600&family=Unbounded:wght@400;600;800&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="vendor/lenis.css">
-<link rel="stylesheet" href="css/main.css?v=12161548">
+<link rel="stylesheet" href="css/main.css?v=12161614">
 </head>
 <body>
 
@@ -47,8 +47,8 @@
     <div class="lang" role="group" aria-label="Language">
       <button data-lang="vi">VN</button><button data-lang="en">EN</button>
     </div>
-    <button class="burger" aria-expanded="false" aria-controls="menu">
-      <span class="burger__label" data-i18n="nav.menu">Menu</span>
+    <a class="bar__menu" href="menu.html"><svg viewBox="0 0 24 24"><path d="M7 3h10a1 1 0 0 1 1 1v16a1 1 0 0 1-1 1H7a1 1 0 0 1-1-1V4a1 1 0 0 1 1-1zm2.5 5h5M9.5 12h5M9.5 16h3"/></svg><span data-i18n="nav.menu">Menu</span></a>
+    <button class="burger" aria-expanded="false" aria-controls="menu" aria-label="Navigation">
       <span class="burger__lines"><i></i><i></i></span>
     </button>
   </div>
@@ -157,11 +157,6 @@
       <li class="stamp"><div><b>02</b><span class="cimg"><img src="assets/wall/w06.jpg" alt="" loading="lazy"></span><h3 data-i18n="coffee.eth"></h3><i class="price">70k</i><p data-i18n="coffee.eth.t"></p></div></li>
       <li class="stamp"><div><b>03</b><span class="cimg"><img src="assets/wall/w04.jpg" alt="" loading="lazy"></span><h3 data-i18n="coffee.lemon"></h3><i class="price">45k</i><p data-i18n="coffee.lemon.t"></p></div></li>
     </ul>
-    <div class="menu-card">
-      <div class="menu-card__head"><h3 data-i18n="price.title"></h3><p data-i18n="price.note"></p></div>
-      <div class="menu-card__grid" data-price-menu></div>
-      <a class="btn btn--dark" href="menu.html"><span data-i18n="price.open"></span> →</a>
-    </div>
   </section>
 
   <!-- Letter journey: an envelope with TEM stamps travels to 56 Dinh Cu -->
@@ -199,7 +194,6 @@
         <g class="pm" data-at="0" transform="translate(430 290)"><circle r="40"/><circle r="33"/><path d="M-60 -8 h28 M-60 0 h28 M-60 8 h28"/><text y="-6">TRẦN PHÚ</text><text y="9" class="pm__d" data-i18n="letter.p1"></text></g>
         <g class="pm" data-at="1" transform="translate(345 395)"><circle r="40"/><circle r="33"/><path d="M42 -8 h28 M42 0 h28 M42 8 h28"/><text y="-6">MINH KHAI</text><text y="9" class="pm__d">N.T.M.K</text></g>
         <g class="pm" data-at="2" transform="translate(170 410)"><circle r="40"/><circle r="33"/><path d="M-70 -8 h28 M-70 0 h28 M-70 8 h28"/><text y="-6">ĐỊNH CƯ</text><text y="9" class="pm__d">56</text></g>
-        <g class="pm pm--big" data-at="3" transform="translate(170 565) rotate(-14)"><circle r="58"/><circle r="49"/><text y="-8" data-i18n="letter.p4"></text><text y="14" class="pm__d">TEM · 56</text></g>
         <g class="letter__env">
           <g class="letter__envin">
             <rect x="-52" y="-34" width="104" height="68" rx="4" fill="#F4E4C8"/>
@@ -211,6 +205,25 @@
           </g>
         </g>
         </g>
+        <g class="letter__closeg" opacity="0">
+          <image href="assets/route/letter-close.jpg" x="0" y="0" width="600" height="900"/>
+          <path id="dcpath" d="M133.3 292.5 L289.8 431.8 L321.6 476" fill="none" stroke="#F2E6C2" stroke-opacity=".22" stroke-width="22" stroke-linecap="round"/>
+          <text class="letter__street" dy="-16"><textPath href="#dcpath" startOffset="0%">Đ. ĐỊNH CƯ</textPath></text>
+          <path d="M1333.1 54.2 L1289.9 163.6 L1303.9 291.2 L812.8 332.8 L753 341.9 L732.6 345.8 L634.6 386.2 L577.4 404.4 L493.4 429.2 L462.9 439.6 L399.2 457.8 L321.6 476 L289.8 431.8 L268.2 413.5" fill="none" stroke="#C68B52" stroke-opacity=".3" stroke-width="18" stroke-linecap="round" stroke-linejoin="round"/>
+          <path class="letter__closeroute" d="M1333.1 54.2 L1289.9 163.6 L1303.9 291.2 L812.8 332.8 L753 341.9 L732.6 345.8 L634.6 386.2 L577.4 404.4 L493.4 429.2 L462.9 439.6 L399.2 457.8 L321.6 476 L289.8 431.8 L268.2 413.5" fill="none" stroke="#E3A86E" stroke-width="7" stroke-linecap="round" stroke-linejoin="round"/>
+          <g class="letter__turn" transform="translate(321.6 476)">
+            <path d="M58 -6 Q6 6 -6 -34" fill="none" stroke="#F2E6C2" stroke-width="5" stroke-linecap="round"/>
+            <path d="M-17 -27 L-7 -42 L5 -28" fill="none" stroke="#F2E6C2" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/>
+            <g transform="translate(40 34)"><rect x="-4" y="-17" width="128" height="30" rx="15" fill="#F2E6C2"/><text class="letter__turnlbl" x="60" y="3" text-anchor="middle" data-i18n="letter.turn"></text></g>
+          </g>
+          <g transform="translate(389.1 625.8)"><circle r="6" fill="#F2E6C2" stroke="#17382B" stroke-width="2"/><rect x="-46" y="12" width="92" height="24" rx="12" fill="#fffaf0e6"/><text class="letter__lm" y="28" text-anchor="middle">Làng Ngon</text></g>
+          <g class="letter__pin" transform="translate(268.2 413.5)">
+            <path d="M0 0 C -6 -14 -26 -26 -26 -46 A26 26 0 1 1 26 -46 C 26 -26 6 -14 0 0Z" fill="#17382B" stroke="#F2E6C2" stroke-width="3"/>
+            <image href="assets/logo-cream.png" x="-19" y="-65" width="38" height="38"/>
+            <g transform="translate(0 -92)"><rect x="-74" y="-18" width="148" height="32" rx="16" fill="#C68B52"/><text class="letter__pinlbl" y="4" text-anchor="middle">TEM · 56 Định Cư</text></g>
+          </g>
+        </g>
+        <g class="pm pm--big" data-at="3" transform="translate(470 150) rotate(-12)"><circle r="58"/><circle r="49"/><text y="-8" data-i18n="letter.p4"></text><text y="14" class="pm__d">TEM · 56</text></g>
       </svg>
     </div>
   </section>
@@ -269,10 +282,10 @@
 <script src="vendor/ScrollTrigger.min.js"></script>
 <script src="vendor/SplitText.min.js"></script>
 <script src="vendor/lenis.min.js"></script>
-<script src="js/content.js?v=12161548"></script>
-<script src="js/i18n.js?v=12161548"></script>
-<script src="js/main.js?v=12161548"></script>
-<script src="js/map.js?v=12161548"></script>
-<script src="js/reveal.js?v=12161548"></script>
+<script src="js/content.js?v=12161614"></script>
+<script src="js/i18n.js?v=12161614"></script>
+<script src="js/main.js?v=12161614"></script>
+<script src="js/map.js?v=12161614"></script>
+<script src="js/reveal.js?v=12161614"></script>
 </body>
 </html>

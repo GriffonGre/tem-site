@@ -374,7 +374,7 @@
   const path = sec.querySelector('.letter__path'), draw = sec.querySelector('.letter__draw');
   const env = sec.querySelector('.letter__env'), envIn = sec.querySelector('.letter__envin');
   const flap = sec.querySelector('.letter__flap'), card = sec.querySelector('.letter__card'), cam = sec.querySelector('.letter__cam');
-  const home = sec.querySelector('.letter__home'), HM = (home.getAttribute('transform').match(/-?[\d.]+/g) || [0, 0]).map(Number);
+  const closeG = sec.querySelector('.letter__closeg'), HM = [109.13, 504.12], ZM = 2.6000, smallPm = [...sec.querySelectorAll('.letter__cam .pm')];
   const caps = [...sec.querySelectorAll('.letter__caps li')], pms = [...sec.querySelectorAll('.pm')];
   const L = path.getTotalLength(), stops = [0.02, 0.36, 0.7, 0.97];
   draw.style.strokeDasharray = L; draw.style.strokeDashoffset = L;
@@ -386,8 +386,11 @@
     const a = path.getPointAtLength(d), b = path.getPointAtLength(Math.min(L, d + 2));
     let t = Math.atan2(b.y - a.y, b.x - a.x) * 57.3; t = t > 90 ? t - 180 : t < -90 ? t + 180 : t;
     ang += (Math.max(-28, Math.min(28, t)) - ang) * .25;
-    const q = Math.max(0, Math.min(1, (p - .72) / .28)), e = q * q * (3 - 2 * q), z = 1 + 1.7 * e;
-    if (cam) cam.setAttribute('transform', `translate(${(e * (300 - HM[0] * z) + (1 - e) * 0).toFixed(2)} ${(e * (430 - HM[1] * z)).toFixed(2)}) scale(${z.toFixed(3)})`);
+    const q = Math.max(0, Math.min(1, (p - .7) / .26)), e = q * q * (3 - 2 * q), z = 1 + (ZM - 1) * e;
+    const cl = Math.max(0, Math.min(1, (e - .5) / .45)); if (closeG) closeG.setAttribute('opacity', cl.toFixed(3));
+    env.style.opacity = String(1 - Math.max(0, Math.min(1, (e - .35) / .35)));
+    smallPm.forEach(m => m.style.visibility = e > .3 ? 'hidden' : '');
+    if (cam) cam.setAttribute('transform', `translate(${(e * (300 - HM[0] * z)).toFixed(2)} ${(e * (450 - HM[1] * z)).toFixed(2)}) scale(${z.toFixed(3)})`);
     env.setAttribute('transform', `translate(${a.x} ${a.y - 6 - 34 * e}) scale(${(1 / Math.pow(z, .6)).toFixed(3)})`);
     envIn.setAttribute('transform', `rotate(${ang.toFixed(2)})`);
     draw.style.strokeDashoffset = L - d;
