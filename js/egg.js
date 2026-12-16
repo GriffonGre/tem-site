@@ -69,7 +69,7 @@
     $$('[data-t]').forEach(e => { const v = L[e.dataset.t]; if (typeof v === 'string') e.textContent = v; });
     $('.e-steps').innerHTML = L.steps.map((s, i) => `<li><b>0${i + 1}</b><h3></h3><p></p></li>`).join('');
     $$('.e-steps li').forEach((li, i) => { $('h3', li).textContent = L.steps[i][0]; $('p', li).textContent = L.steps[i][1]; });
-    $('.e-ing').innerHTML = L.ing.map((x, i) => `<li class="stamp"><div>${icons[i]}<h3></h3><p></p></div></li>`).join('');
+    $('.e-ing').innerHTML = L.ing.map((x, i) => `<li class="stamp"><div><img class="ico" src="assets/egg/ing-${['yolk','milk','coffee','bath'][i]}.jpg" alt="" loading="lazy"><h3></h3><p></p></div></li>`).join('');
     $$('.e-ing li').forEach((li, i) => { $('h3', li).textContent = L.ing[i][0]; $('p', li).textContent = L.ing[i][1]; });
     const q = $('.e-taste__q'); q.innerHTML = q.textContent.split(' ').map(w => `<span class="w">${w}</span>`).join(' ');
     $$('.lang button').forEach(b => b.classList.toggle('is-on', b.dataset.lang === lang));

@@ -150,9 +150,9 @@
     <p class="kicker" data-i18n="coffee.kicker"></p>
     <h2 data-i18n="coffee.title" data-split></h2>
     <ul class="coffee__list">
-      <li class="stamp"><a href="egg-coffee.html"><div><b>01</b><h3 data-i18n="coffee.egg"></h3><i class="price">45k</i><p data-i18n="coffee.egg.t"></p><span class="more" data-i18n="coffee.more"></span></div></a></li>
-      <li class="stamp"><div><b>02</b><h3 data-i18n="coffee.eth"></h3><i class="price">70k</i><p data-i18n="coffee.eth.t"></p></div></li>
-      <li class="stamp"><div><b>03</b><h3 data-i18n="coffee.lemon"></h3><i class="price">45k</i><p data-i18n="coffee.lemon.t"></p></div></li>
+      <li class="stamp"><a href="egg-coffee.html"><div><b>01</b><span class="cimg"><img src="assets/egg/foam-loop.jpg" alt="" loading="lazy"></span><h3 data-i18n="coffee.egg"></h3><i class="price">45k</i><p data-i18n="coffee.egg.t"></p><span class="more" data-i18n="coffee.more"></span></div></a></li>
+      <li class="stamp"><div><b>02</b><span class="cimg"><img src="assets/wall/w06.jpg" alt="" loading="lazy"></span><h3 data-i18n="coffee.eth"></h3><i class="price">70k</i><p data-i18n="coffee.eth.t"></p></div></li>
+      <li class="stamp"><div><b>03</b><span class="cimg"><img src="assets/wall/w04.jpg" alt="" loading="lazy"></span><h3 data-i18n="coffee.lemon"></h3><i class="price">45k</i><p data-i18n="coffee.lemon.t"></p></div></li>
     </ul>
     <div class="menu-card">
       <div class="menu-card__head"><h3 data-i18n="price.title"></h3><p data-i18n="price.note"></p></div>
@@ -167,8 +167,20 @@
     <div class="route__track">
       <svg class="route__line" viewBox="0 0 1000 120" preserveAspectRatio="none" aria-hidden="true"><path d="M20 60 C 180 0, 300 120, 500 60 S 820 0, 980 60"/></svg>
       <ol class="route__steps">
-        <li><div class="route__pic route__pic--map"><svg viewBox="0 0 24 24"><path d="M12 2a7 7 0 0 0-7 7c0 5 7 13 7 13s7-8 7-13a7 7 0 0 0-7-7zm0 9.5A2.5 2.5 0 1 1 12 6.5a2.5 2.5 0 0 1 0 5z"/></svg><span>56 Định Cư</span></div><b>01</b><h3 data-i18n="route.1"></h3><p data-i18n="route.1t"></p></li>
-        <li><div class="route__pic route__pic--logo"><img src="assets/logo-cream.png" alt="TEM sign"></div><b>02</b><h3 data-i18n="route.2"></h3><p data-i18n="route.2t"></p></li>
+        <li><div class="route__pic route__pic--map"><svg class="vmap vmap--mini" viewBox="0 0 400 400" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
+        <rect width="400" height="400" fill="#E9DCC0"/>
+        <path d="M330 0 C 300 120, 360 220, 310 400 L400 400 L400 0Z" fill="#9FC7BE"/>
+        <path d="M330 0 C 300 120, 360 220, 310 400" fill="none" stroke="#F4E4C8" stroke-width="6"/>
+        <g stroke="#FFF8EA" stroke-linecap="round" fill="none">
+          <path d="M0 90 L330 70" stroke-width="12"/><path d="M0 230 L320 250" stroke-width="16"/><path d="M0 330 L310 350" stroke-width="10"/>
+          <path d="M80 0 L60 400" stroke-width="10"/><path d="M200 0 L215 400" stroke-width="14"/><path d="M270 0 L300 400" stroke-width="8"/>
+        </g>
+        <g fill="#17382B" opacity=".12"><rect x="95" y="105" width="90" height="110" rx="6"/><rect x="230" y="105" width="50" height="120" rx="6"/><rect x="95" y="265" width="90" height="55" rx="6"/><rect x="230" y="265" width="55" height="70" rx="6"/></g>
+        <path class="vmap__route" d="M60 400 L70 240 L205 245 L205 170" fill="none" stroke="#C68B52" stroke-width="5" stroke-dasharray="3 10" stroke-linecap="round"/>
+        <text x="345" y="170" fill="#17382B" opacity=".45" font-size="13" transform="rotate(90 345 170)" font-family="Montserrat,sans-serif" letter-spacing="3">BIEN · SEA</text>
+        <text x="100" y="226" fill="#17382B" opacity=".55" font-size="11" font-family="Montserrat,sans-serif">Dinh Cu</text>
+      </svg><span class="mini-pin"><img src="assets/logo-cream.png" alt=""></span></div><b>01</b><h3 data-i18n="route.1"></h3><p data-i18n="route.1t"></p></li>
+        <li><div class="route__pic"><img src="assets/wall/w03.jpg" alt="" loading="lazy"></div><b>02</b><h3 data-i18n="route.2"></h3><p data-i18n="route.2t"></p></li>
         <li><div class="route__pic"><img src="assets/route/gate.jpg" alt="" loading="lazy"></div><b>03</b><h3 data-i18n="route.3"></h3><p data-i18n="route.3t"></p></li>
         <li><div class="route__pic"><img src="assets/route/inside.jpg" alt="" loading="lazy"></div><b>04</b><h3 data-i18n="route.4"></h3><p data-i18n="route.4t"></p></li>
       </ol>

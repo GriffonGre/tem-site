@@ -145,3 +145,4 @@ h2{font-size:clamp(30px,4.6vw,66px);max-width:18ch}
 .e-ing li>div{display:grid !important;grid-template-columns:58px 1fr;column-gap:18px;row-gap:2px;align-items:center}
 .e-ing .ico{grid-row:span 2;color:var(--green)}
 .e-ing h3{align-self:end}.e-ing p{align-self:start}
+.e-ing img.ico{padding:0 !important;object-fit:cover;border:3px solid var(--cream)}

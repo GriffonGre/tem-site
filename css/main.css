@@ -351,3 +351,17 @@ body.is-locked{overflow:hidden}
 .coffee,.atlas,.route{background:radial-gradient(80% 60% at 85% 0%,#fff6e2 0%,transparent 60%),radial-gradient(90% 70% at 0% 100%,#d9b48a55 0%,transparent 60%),linear-gradient(180deg,var(--milk),var(--latte))}
 .intro,.visit,.wall,.videos,.foot{background:radial-gradient(70% 50% at 80% 10%,#2a5a4699 0%,transparent 70%),radial-gradient(60% 50% at 10% 90%,#0e241b 0%,transparent 70%),var(--green)}
 .menu-card{background:linear-gradient(180deg,#fffaf0,#fbf1dd);box-shadow:0 40px 80px -40px #6e4a3366;border:0}
+
+/* photos in coffee cards */
+.coffee__list b{position:absolute;top:18px;left:22px;z-index:2;font-size:34px !important;text-shadow:0 4px 16px #0008}
+.coffee__list li>div,.coffee__list li>a>div{position:relative;justify-content:flex-start !important;padding-top:0 !important}
+.cimg{display:block;margin:0 -24px 6px;aspect-ratio:4/3;overflow:hidden}
+.cimg img{width:100%;height:100%;object-fit:cover;transition:transform 1.2s var(--ease)}
+.coffee__list li:hover .cimg img{transform:scale(1.06)}
+.route__pic--map{position:relative;display:block}
+.vmap--mini{position:absolute;inset:0;width:100%;height:100%}
+.mini-pin{position:absolute;left:50%;top:44%;transform:translate(-50%,-50%)}
+.mini-pin img{width:70px;background:var(--green);padding:7px 8px;border-radius:9px;box-shadow:0 10px 20px -6px #0008}
+@media (max-width:760px){.cimg{margin:0 -22px 6px}}
+.route__pic--map svg.vmap--mini{width:100% !important;height:100% !important;animation:none !important}
+.coffee__list li>div,.coffee__list li>a>div{outline:none !important}
