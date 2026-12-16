@@ -577,3 +577,9 @@ body.is-locked{overflow:hidden}
 .tmk--turn{display:flex;align-items:center;gap:6px;pointer-events:none;transform-origin:center}
 .tmk--turn svg{width:64px;height:48px;filter:drop-shadow(0 4px 6px #fff)}
 .tmk--turn span{padding:7px 12px;border-radius:99px;background:#17382B;color:#F2E6C2;font:700 13px var(--f-body);white-space:nowrap;box-shadow:0 10px 20px -8px #17382bcc}
+
+/* one route block: letter journey ends here, no second map */
+.visit{display:block;min-height:0;padding:0}
+.visit__info{max-width:640px;margin:0 auto;padding:10vh var(--pad) 12vh;text-align:left}
+.visit .kicker{display:none}
+@media (max-width:760px){.visit__info{padding:6vh var(--pad) 10vh}}
