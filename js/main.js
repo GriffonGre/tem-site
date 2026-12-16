@@ -302,8 +302,6 @@
   /* buttons and map rise in */
   ScrollTrigger.batch('.btn', { start: 'top 92%', once: true,
     onEnter: b => gsap.from(b, { y: 24, opacity: 0, scale: .96, stagger: .07, duration: .7, ease: 'back.out(1.6)' }) });
-  gsap.from('.vmap__pin', { y: -60, opacity: 0, duration: .9, ease: 'bounce.out', scrollTrigger: { trigger: '.visit__map', start: 'top 75%' } });
-  gsap.from('.vmap__route', { strokeDashoffset: 300, opacity: 0, duration: 1.6, ease: 'power2.out', scrollTrigger: { trigger: '.visit__map', start: 'top 75%' } });
 
   /* ---------------- LIGHTBOX: full-screen, high-res, tap to zoom ---------------- */
   (() => {
@@ -411,4 +409,11 @@
         gsap.to(card, { y: o ? 0 : 40, opacity: o ? 1 : 0, duration: .6, ease: 'power3.out' });
       }
     } });
+})();
+
+/* ACTS: action buttons rise in together, perfectly aligned */
+(() => {
+  const acts = document.querySelector('.acts'); if (!acts || !window.gsap) return;
+  gsap.from(acts.querySelectorAll('.act'), { y: 30, opacity: 0, duration: .9, stagger: .08, ease: 'expo.out', clearProps: 'transform,opacity',
+    scrollTrigger: { trigger: acts, start: 'top 88%' } });
 })();

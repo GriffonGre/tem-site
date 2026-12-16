@@ -15,7 +15,7 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@300;400;500;600&family=Unbounded:wght@400;600;800&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="vendor/lenis.css">
-<link rel="stylesheet" href="css/main.css?v=12161458">
+<link rel="stylesheet" href="css/main.css?v=12161526">
 </head>
 <body>
 
@@ -184,27 +184,21 @@
       </div>
       <svg class="letter__map" viewBox="0 0 600 900" preserveAspectRatio="xMidYMid meet" aria-hidden="true">
         <defs>
-          <mask id="lmask"><path class="letter__draw" d="M470 110 C 430 240, 170 210, 160 340 S 450 470, 410 600 S 150 680, 240 745" fill="none" stroke="#fff" stroke-width="14"/></mask>
+          <mask id="lmask"><path class="letter__draw" d="M506.5 351.9 L489.9 393.9 L495.3 443 L306.4 459 L283.4 462.5 L275.5 464 L237.9 479.6 L215.8 486.6 L183.5 496.1 L171.8 500.1 L147.3 507.1 L117.5 514.1 L105.2 497.1 L96.9 490.1" fill="none" stroke="#fff" stroke-width="18" stroke-linejoin="round" stroke-linecap="round"/></mask>
+          <radialGradient id="lfade" cx="45%" cy="50%" r="75%"><stop offset="55%" stop-color="#17382B" stop-opacity="0"/><stop offset="100%" stop-color="#17382B" stop-opacity=".95"/></radialGradient>
           <pattern id="perf" width="6" height="6" patternUnits="userSpaceOnUse"><circle cx="3" cy="3" r="1.6" fill="#17382B"/></pattern>
         </defs>
-        <g class="letter__streets" fill="none" stroke="#F2E6C2" stroke-opacity=".09" stroke-width="10" stroke-linecap="round">
-          <path d="M0 260 L600 300"/><path d="M0 520 L600 470"/><path d="M110 0 L80 900"/><path d="M330 0 L360 900"/><path d="M0 720 L600 760"/><path d="M520 300 L560 900"/>
-        </g>
-        <g class="letter__sea">
-          <path d="M600 0 L600 210 C 540 190, 520 120, 560 60 C 575 35, 580 15, 585 0Z" fill="#5CC8B0" fill-opacity=".16"/>
-          <path d="M548 70 q8 -6 16 0 t16 0 M540 100 q8 -6 16 0 t16 0 M548 130 q8 -6 16 0 t16 0" fill="none" stroke="#5CC8B0" stroke-opacity=".6" stroke-width="2"/>
-          <text x="590" y="186" text-anchor="end" class="letter__lbl" data-i18n="letter.sea"></text>
-        </g>
-        <path class="letter__path" d="M470 110 C 430 240, 170 210, 160 340 S 450 470, 410 600 S 150 680, 240 745" fill="none" stroke="#C68B52" stroke-width="4" stroke-dasharray="2 12" stroke-linecap="round" mask="url(#lmask)"/>
-        <g class="letter__home" transform="translate(240 835)">
+        <image class="letter__bg" href="assets/route/letter-map.jpg" x="0" y="0" width="600" height="900" preserveAspectRatio="xMidYMid slice"/>
+        <path class="letter__path" d="M506.5 351.9 L489.9 393.9 L495.3 443 L306.4 459 L283.4 462.5 L275.5 464 L237.9 479.6 L215.8 486.6 L183.5 496.1 L171.8 500.1 L147.3 507.1 L117.5 514.1 L105.2 497.1 L96.9 490.1" fill="none" stroke="#E3A86E" stroke-width="5" stroke-dasharray="2 11" stroke-linejoin="round" stroke-linecap="round" mask="url(#lmask)"/>
+        <g class="letter__home" transform="translate(97 490)">
           <circle r="54" fill="#F2E6C2" fill-opacity=".08"/>
           <circle r="34" fill="#F2E6C2"/>
           <image href="assets/logo-green.png" x="-24" y="-24" width="48" height="48"/>
         </g>
-        <g class="pm" data-at="0" transform="translate(360 150)"><circle r="40"/><circle r="33"/><path d="M-60 -8 h28 M-60 0 h28 M-60 8 h28"/><text y="-6">NHA TRANG</text><text y="9" class="pm__d" data-i18n="letter.p1"></text></g>
-        <g class="pm" data-at="1" transform="translate(70 380)"><circle r="40"/><circle r="33"/><path d="M42 -8 h28 M42 0 h28 M42 8 h28"/><text y="-6">PHƯỚC HẢI</text><text y="9" class="pm__d" data-i18n="letter.p2"></text></g>
-        <g class="pm" data-at="2" transform="translate(500 620)"><circle r="40"/><circle r="33"/><path d="M-70 -8 h28 M-70 0 h28 M-70 8 h28"/><text y="-6">ĐỊNH CƯ</text><text y="9" class="pm__d">56</text></g>
-        <g class="pm pm--big" data-at="3" transform="translate(420 790) rotate(-14)"><circle r="58"/><circle r="49"/><text y="-8" data-i18n="letter.p4"></text><text y="14" class="pm__d">TEM · 56</text></g>
+        <g class="pm" data-at="0" transform="translate(430 290)"><circle r="40"/><circle r="33"/><path d="M-60 -8 h28 M-60 0 h28 M-60 8 h28"/><text y="-6">TRẦN PHÚ</text><text y="9" class="pm__d" data-i18n="letter.p1"></text></g>
+        <g class="pm" data-at="1" transform="translate(345 395)"><circle r="40"/><circle r="33"/><path d="M42 -8 h28 M42 0 h28 M42 8 h28"/><text y="-6">MINH KHAI</text><text y="9" class="pm__d">N.T.M.K</text></g>
+        <g class="pm" data-at="2" transform="translate(170 410)"><circle r="40"/><circle r="33"/><path d="M-70 -8 h28 M-70 0 h28 M-70 8 h28"/><text y="-6">ĐỊNH CƯ</text><text y="9" class="pm__d">56</text></g>
+        <g class="pm pm--big" data-at="3" transform="translate(215 610) rotate(-14)"><circle r="58"/><circle r="49"/><text y="-8" data-i18n="letter.p4"></text><text y="14" class="pm__d">TEM · 56</text></g>
         <g class="letter__env">
           <g class="letter__envin">
             <rect x="-52" y="-34" width="104" height="68" rx="4" fill="#F4E4C8"/>
@@ -226,19 +220,7 @@
     <div class="route__track">
       <svg class="route__line" viewBox="0 0 1000 120" preserveAspectRatio="none" aria-hidden="true"><path d="M20 60 C 180 0, 300 120, 500 60 S 820 0, 980 60"/></svg>
       <ol class="route__steps">
-        <li><div class="route__pic route__pic--map"><svg class="vmap vmap--mini" viewBox="0 0 400 400" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
-        <rect width="400" height="400" fill="#E9DCC0"/>
-        <path d="M330 0 C 300 120, 360 220, 310 400 L400 400 L400 0Z" fill="#9FC7BE"/>
-        <path d="M330 0 C 300 120, 360 220, 310 400" fill="none" stroke="#F4E4C8" stroke-width="6"/>
-        <g stroke="#FFF8EA" stroke-linecap="round" fill="none">
-          <path d="M0 90 L330 70" stroke-width="12"/><path d="M0 230 L320 250" stroke-width="16"/><path d="M0 330 L310 350" stroke-width="10"/>
-          <path d="M80 0 L60 400" stroke-width="10"/><path d="M200 0 L215 400" stroke-width="14"/><path d="M270 0 L300 400" stroke-width="8"/>
-        </g>
-        <g fill="#17382B" opacity=".12"><rect x="95" y="105" width="90" height="110" rx="6"/><rect x="230" y="105" width="50" height="120" rx="6"/><rect x="95" y="265" width="90" height="55" rx="6"/><rect x="230" y="265" width="55" height="70" rx="6"/></g>
-        <path class="vmap__route" d="M60 400 L70 240 L205 245 L205 170" fill="none" stroke="#C68B52" stroke-width="5" stroke-dasharray="3 10" stroke-linecap="round"/>
-        <text x="345" y="170" fill="#17382B" opacity=".45" font-size="13" transform="rotate(90 345 170)" font-family="Montserrat,sans-serif" letter-spacing="3">BIEN · SEA</text>
-        <text x="100" y="226" fill="#17382B" opacity=".55" font-size="11" font-family="Montserrat,sans-serif">Dinh Cu</text>
-      </svg><span class="mini-pin"><img src="assets/logo-cream.png" alt=""></span></div><b>01</b><h3 data-i18n="route.1"></h3><p data-i18n="route.1t"></p></li>
+        <li><div class="route__pic route__pic--map"><img src="assets/route/map-mini.jpg" alt="" loading="lazy"></div><b>01</b><h3 data-i18n="route.1"></h3><p data-i18n="route.1t"></p></li>
         <li><div class="route__pic"><img src="assets/wall/w03.jpg" alt="" loading="lazy"></div><b>02</b><h3 data-i18n="route.2"></h3><p data-i18n="route.2t"></p></li>
         <li><div class="route__pic"><img src="assets/route/gate.jpg" alt="" loading="lazy"></div><b>03</b><h3 data-i18n="route.3"></h3><p data-i18n="route.3t"></p></li>
         <li><div class="route__pic"><img src="assets/route/inside.jpg" alt="" loading="lazy"></div><b>04</b><h3 data-i18n="route.4"></h3><p data-i18n="route.4t"></p></li>
@@ -253,30 +235,16 @@
       <h2 data-i18n="visit.title" data-split></h2>
       <p class="visit__addr js-address"></p>
       <p class="visit__hours"><span data-i18n="visit.hours"></span> · <span class="js-hours"></span></p>
-      <div class="btns">
-        <a class="btn btn--cream js-maps" target="_blank" rel="noopener"><svg viewBox="0 0 24 24"><path d="M12 2a7 7 0 0 0-7 7c0 5 7 13 7 13s7-8 7-13a7 7 0 0 0-7-7zm0 9.5A2.5 2.5 0 1 1 12 6.5a2.5 2.5 0 0 1 0 5z"/></svg><span data-i18n="visit.maps"></span></a>
-        <a class="btn js-zalo" target="_blank" rel="noopener"><svg viewBox="0 0 24 24"><path d="M4 4h16v12H8l-4 4z"/></svg><span>Zalo</span></a>
-        <a class="btn js-grab" target="_blank" rel="noopener"><svg viewBox="0 0 24 24"><path d="M5 18a3 3 0 1 1 0-6 3 3 0 0 1 0 6zm14 0a3 3 0 1 1 0-6 3 3 0 0 1 0 6zM9 15h5l3-6h-4M7 9h4"/></svg><span>Grab</span></a>
-        <a class="btn js-call"><svg viewBox="0 0 24 24"><path d="M6.6 10.8a15 15 0 0 0 6.6 6.6l2.2-2.2c.3-.3.7-.4 1-.2 1.1.4 2.3.6 3.6.6.6 0 1 .4 1 1V20c0 .6-.4 1-1 1A17 17 0 0 1 3 4c0-.6.4-1 1-1h3.5c.6 0 1 .4 1 1 0 1.3.2 2.5.6 3.6.1.3 0 .7-.2 1z"/></svg><span data-i18n="visit.call"></span></a>
+      <div class="acts">
+        <a class="act act--main js-maps" target="_blank" rel="noopener"><span class="act__ic"><svg viewBox="0 0 24 24"><path d="M12 2a7 7 0 0 0-7 7c0 5 7 13 7 13s7-8 7-13a7 7 0 0 0-7-7zm0 9.5A2.5 2.5 0 1 1 12 6.5a2.5 2.5 0 0 1 0 5z"/></svg></span><span class="act__t"><b data-i18n="visit.maps"></b><small data-i18n="visit.mapsSub"></small></span><span class="act__go"><svg viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span></a>
+        <div class="acts__row">
+          <a class="act js-zalo" target="_blank" rel="noopener"><span class="act__ic"><svg viewBox="0 0 24 24"><path d="M12 3C6.5 3 2 6.9 2 11.7c0 2.6 1.3 4.9 3.4 6.5L5 22l4-2.2c.9.2 1.9.4 3 .4 5.5 0 10-3.9 10-8.7S17.5 3 12 3z"/></svg></span><b>Zalo</b></a>
+          <a class="act js-grab" target="_blank" rel="noopener"><span class="act__ic"><svg viewBox="0 0 24 24"><path d="M5 19a3 3 0 1 1 0-6 3 3 0 0 1 0 6zm14 0a3 3 0 1 1 0-6 3 3 0 0 1 0 6zM8 16h6l3-7h-4M7 9h4" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></span><b>Grab</b></a>
+          <a class="act js-call"><span class="act__ic"><svg viewBox="0 0 24 24"><path d="M6.6 10.8a15 15 0 0 0 6.6 6.6l2.2-2.2c.3-.3.7-.4 1-.2 1.1.4 2.3.6 3.6.6.6 0 1 .4 1 1V20c0 .6-.4 1-1 1A17 17 0 0 1 3 4c0-.6.4-1 1-1h3.5c.6 0 1 .4 1 1 0 1.3.2 2.5.6 3.6.1.3 0 .7-.2 1z"/></svg></span><b data-i18n="visit.call"></b></a>
+        </div>
       </div>
     </div>
-    <a class="visit__map js-maps" target="_blank" rel="noopener" aria-label="Open TEM in Google Maps">
-      <svg class="vmap" viewBox="0 0 400 400" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
-        <rect width="400" height="400" fill="#E9DCC0"/>
-        <path d="M330 0 C 300 120, 360 220, 310 400 L400 400 L400 0Z" fill="#9FC7BE"/>
-        <path d="M330 0 C 300 120, 360 220, 310 400" fill="none" stroke="#F4E4C8" stroke-width="6"/>
-        <g stroke="#FFF8EA" stroke-linecap="round" fill="none">
-          <path d="M0 90 L330 70" stroke-width="12"/><path d="M0 230 L320 250" stroke-width="16"/><path d="M0 330 L310 350" stroke-width="10"/>
-          <path d="M80 0 L60 400" stroke-width="10"/><path d="M200 0 L215 400" stroke-width="14"/><path d="M270 0 L300 400" stroke-width="8"/>
-        </g>
-        <g fill="#17382B" opacity=".12"><rect x="95" y="105" width="90" height="110" rx="6"/><rect x="230" y="105" width="50" height="120" rx="6"/><rect x="95" y="265" width="90" height="55" rx="6"/><rect x="230" y="265" width="55" height="70" rx="6"/></g>
-        <path class="vmap__route" d="M60 400 L70 240 L205 245 L205 170" fill="none" stroke="#C68B52" stroke-width="5" stroke-dasharray="3 10" stroke-linecap="round"/>
-        <text x="345" y="170" fill="#17382B" opacity=".45" font-size="13" transform="rotate(90 345 170)" font-family="Montserrat,sans-serif" letter-spacing="3">BIEN · SEA</text>
-        <text x="100" y="226" fill="#17382B" opacity=".55" font-size="11" font-family="Montserrat,sans-serif">Dinh Cu</text>
-      </svg>
-      <span class="vmap__pin"><img src="assets/logo-cream.png" alt=""><i></i></span>
-      <span class="vmap__cta">Google Maps ↗</span>
-    </a>
+    <div class="visit__map"><div id="temMap" class="tmap" role="img" aria-label="Map: TEM, 56 Định Cư, Nha Trang"></div><a class="vmap__cta js-maps" target="_blank" rel="noopener">Google Maps <svg viewBox="0 0 24 24"><path d="M7 17 17 7M9 7h8v8"/></svg></a></div>
   </section>
   </section>
 </main>
@@ -297,9 +265,10 @@
 <script src="vendor/ScrollTrigger.min.js"></script>
 <script src="vendor/SplitText.min.js"></script>
 <script src="vendor/lenis.min.js"></script>
-<script src="js/content.js?v=12161458"></script>
-<script src="js/i18n.js?v=12161458"></script>
-<script src="js/main.js?v=12161458"></script>
-<script src="js/reveal.js?v=12161458"></script>
+<script src="js/content.js?v=12161526"></script>
+<script src="js/i18n.js?v=12161526"></script>
+<script src="js/main.js?v=12161526"></script>
+<script src="js/map.js?v=12161526"></script>
+<script src="js/reveal.js?v=12161526"></script>
 </body>
 </html>
