@@ -46,29 +46,5 @@ window.TEM_I18N = {
     'visit.hours': 'Mở cửa mỗi sáng', 'visit.maps': 'Mở Google Maps', 'visit.grab': 'Đặt Grab',
     'visit.zalo': 'Nhắn Zalo', 'visit.call': 'Gọi',
     'foot.line': 'Hiện vật nghệ thuật và cà phê đặc sản từ 2019.'
-  },
-  ru: {
-    'nav.menu': 'Меню', 'nav.close': 'Закрыть',
-    'nav.home': 'Главная', 'nav.objects': 'Объекты', 'nav.week': 'Объект недели', 'nav.wall': 'Стена',
-    'nav.videos': 'Видео', 'nav.coffee': 'Кофе', 'nav.visit': 'Как добраться',
-    'hero.kicker': 'Арт-объекты · Спешелти-кофе · Нячанг',
-    'hero.title': 'Кофейня, которую сначала разглядывают, а потом пьют',
-    'hero.scroll': 'Листайте',
-    'intro.text': 'Tem значит «почтовая марка». Каждый предмет здесь проделал путь, как марка на письме. Приходите читать их за чашкой кофе.',
-    'objects.kicker': 'Атлас TEM', 'objects.title': 'Пронумерованные объекты, у каждого своя история',
-    'week.kicker': 'Объект недели',
-    'wall.kicker': 'Стена', 'wall.title': 'Сотни мелочей, одна большая картина',
-    'videos.kicker': 'Видео', 'videos.title': 'TEM в движении', 'videos.hint': 'Нажмите, чтобы смотреть',
-    'coffee.kicker': 'Кофе', 'coffee.title': 'Медленное утро, серьёзный кофе',
-    'coffee.egg': 'Яичный кофе', 'coffee.egg.t': 'Рецепт Ханоя, взбиваем вручную.',
-    'coffee.geisha': 'Гейша, пуровер', 'coffee.geisha.t': 'Моносорт, варим у вас на глазах.',
-    'coffee.lemon': 'Lemon Ame', 'coffee.lemon.t': 'Американо со свежим лимоном. Перезагрузка утра.',
-    'visit.kicker': 'Как добраться', 'visit.title': 'Ищите зелёную дверь',
-    'visit.s1': 'Улица Định Cư, дом 56, район Phước Hải.',
-    'visit.s2': 'Ищите зелёную вывеску с пятью волнами.',
-    'visit.s3': 'Байк можно бесплатно оставить у входа.',
-    'visit.hours': 'Открыто каждое утро', 'visit.maps': 'Открыть в Google Maps', 'visit.grab': 'Вызвать Grab',
-    'visit.zalo': 'Написать в Zalo', 'visit.call': 'Позвонить',
-    'foot.line': 'Арт-объекты и спешелти-кофе с 2019 года.'
   }
 };

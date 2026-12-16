@@ -18,6 +18,6 @@
 Телефон, Zalo, часы работы — `TEM_CONFIG` (ещё не подтверждены владельцем).
 
 ## Страницы
-- `/` — главная (VI / EN / RU)
+- `/` — главная (VI / EN)
 - `/zalo/ca-phe-trung.html` — посадочная под Zalo Ads: яичный кофе
 - `/zalo/khong-gian-nghe-thuat.html` — посадочная под Zalo Ads: арт-пространство
