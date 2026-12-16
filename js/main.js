@@ -138,7 +138,7 @@
   /* ---------------- smooth scroll (Lenis + ScrollTrigger) ---------------- */
   let lenis = null;
   if (!reduce) {
-    lenis = new Lenis({ lerp: 0.09, smoothWheel: true });
+    lenis = new Lenis({ lerp: 0.16, wheelMultiplier: 1.35, touchMultiplier: 1.4, smoothWheel: true });
     lenis.on('scroll', ScrollTrigger.update);
     gsap.ticker.add(time => lenis.raf(time * 1000));
     gsap.ticker.lagSmoothing(0);
@@ -262,7 +262,7 @@
   mm.add('(min-width: 761px)', () => {
     const dist = () => track.scrollWidth - innerWidth;
     const h = gsap.to(track, { x: () => -dist(), ease: 'none',
-      scrollTrigger: { trigger: '.atlas', start: 'top top', end: () => '+=' + dist(), pin: true, scrub: 1, invalidateOnRefresh: true } });
+      scrollTrigger: { trigger: '.atlas', start: 'top top', end: () => '+=' + dist() * .7, pin: true, scrub: .6, invalidateOnRefresh: true } });
     gsap.to('.atlas__head', { opacity: 0, x: -120, ease: 'none',
       scrollTrigger: { trigger: '.atlas', start: 'top top', end: () => '+=' + innerWidth * .5, scrub: true } });
     $$('.card').forEach(card => {

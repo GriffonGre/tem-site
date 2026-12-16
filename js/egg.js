@@ -119,7 +119,7 @@
   if (reduce) { draw(N - 1); return; }
 
   /* ---------- smooth scroll ---------- */
-  const lenis = new Lenis({ lerp: 0.09 });
+  const lenis = new Lenis({ lerp: 0.16, wheelMultiplier: 1.35, touchMultiplier: 1.4 });
   lenis.on('scroll', ScrollTrigger.update);
   gsap.ticker.add(t => lenis.raf(t * 1000)); gsap.ticker.lagSmoothing(0);
 
