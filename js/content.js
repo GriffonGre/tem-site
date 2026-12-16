@@ -34,7 +34,7 @@ window.TEM_OBJECTS = [
     text:  { en: 'A stamp album, a carved owl, an old clock and a bear who has seen a lot.', vi: 'Album tem, chú cú gỗ, chiếc đồng hồ cũ và chú gấu đã chứng kiến nhiều điều.' } },
   { no: '04', img: 'assets/objects/golden-vessel.jpg', depth: 0.9,
     title: { en: 'The golden vessel', vi: 'Chiếc bình vàng' },
-    text:  { en: 'An oil painting that glows in the green arch, like a museum piece.', vi: 'Bức tranh sơn dầu tỏa sáng trong vòm xanh, như một hiện vật bảo tàng.' } },
+    text:  { en: 'An oil painting that glows in the green arch, like a gallery piece.', vi: 'Bức tranh sơn dầu tỏa sáng trong vòm xanh, như một tác phẩm trong phòng tranh.' } },
   { no: '05', img: 'assets/objects/globe-b.jpg', depth: 1.3,
     title: { en: 'The big globe', vi: 'Quả cầu lớn' },
     text:  { en: 'Cartoon stamps, landscapes, kings and birds on one sphere.', vi: 'Tem hoạt hình, phong cảnh, vua chúa và chim muông trên một quả cầu.' } },

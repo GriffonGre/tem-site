@@ -9,7 +9,7 @@
   /* ---------- texts (VI / EN) ---------- */
   const T = {
     en: {
-      back: 'Museum', kicker: 'TEM · Signature drink', title1: 'Egg coffee', title2: 'Cà phê trứng',
+      back: 'TEM', kicker: 'TEM · Signature drink', title1: 'Egg coffee', title2: 'Cà phê trứng',
       sub: 'Golden egg cream whipped by hand over strong Vietnamese coffee. A Hanoi recipe, made slowly in Nha Trang.',
       scroll: 'Scroll to brew',
       'story.k': 'Hanoi, 1940s', 'story.h': 'A Vietnamese invention',
@@ -29,10 +29,10 @@
       taste: 'Tastes like tiramisu in a cup: warm, sweet, velvety on top and bold underneath.',
       'menu': 'Menu', 'review.k': 'Guests say', 'review.h': 'Come and try it among a hundred art objects',
       'enjoy.k': 'How to enjoy it', 'enjoy.h': 'Three moves, ten minutes', 'e1': 'Taste a little custard on top if you like. Then place the spoon on the bottom of the cup.', 'e2': 'Scoop from the bottom up, bringing the coffee and the floating custard together.', 'e3': 'Enjoy it within 10 minutes for the best taste.',
-      'cta.map': 'How to get here', 'cta.zalo': 'Message on Zalo', 'cta.museum': 'See the museum'
+      'cta.map': 'How to get here', 'cta.zalo': 'Message on Zalo', 'cta.museum': 'Explore the art space'
     },
     vi: {
-      back: 'Bảo tàng', kicker: 'TEM · Đồ uống đặc trưng', title1: 'Cà phê trứng', title2: 'Egg coffee',
+      back: 'TEM', kicker: 'TEM · Đồ uống đặc trưng', title1: 'Cà phê trứng', title2: 'Egg coffee',
       sub: 'Lớp kem trứng vàng óng đánh tay trên nền cà phê Việt đậm đà. Công thức Hà Nội, pha chậm rãi tại Nha Trang.',
       scroll: 'Cuộn để pha',
       'story.k': 'Hà Nội, thập niên 1940', 'story.h': 'Một phát minh của người Việt',
@@ -52,7 +52,7 @@
       taste: 'Vị như tiramisu trong ly: ấm, ngọt, mịn như nhung ở trên và đậm đà ở dưới.',
       'menu': 'Thực đơn', 'review.k': 'Khách nói gì', 'review.h': 'Đến thưởng thức giữa hơn trăm hiện vật nghệ thuật',
       'enjoy.k': 'Cách thưởng thức', 'enjoy.h': 'Ba bước, mười phút', 'e1': 'Bạn có thể nếm một chút kem trứng trên bề mặt nếu thích. Sau đó hãy đặt thìa xuống đáy cốc.', 'e2': 'Xúc thìa từ dưới lên, mang theo cà phê và kem trứng bồng bềnh phía trên.', 'e3': 'Thưởng thức ly cà phê trứng trong vòng 10 phút sẽ ngon nhất.',
-      'cta.map': 'Đường đến TEM', 'cta.zalo': 'Nhắn Zalo', 'cta.museum': 'Xem bảo tàng'
+      'cta.map': 'Đường đến TEM', 'cta.zalo': 'Nhắn Zalo', 'cta.museum': 'Khám phá không gian nghệ thuật'
     }
   };
   let lang = (() => { try { const s = localStorage.getItem('tem-lang'); if (T[s]) return s; } catch (e) {} return (navigator.language || 'vi').startsWith('vi') ? 'vi' : 'en'; })();

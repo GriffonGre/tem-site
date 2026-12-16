@@ -1,8 +1,8 @@
 {
   const $ = (s, r = document) => r.querySelector(s), $$ = (s, r = document) => [...r.querySelectorAll(s)];
   const T = {
-    en: { kicker: 'TEM · café-museum', title: 'Menu', sub: 'Slow mornings, serious coffee. Prices in VND, thousand đồng.', museum: 'Museum', foot: 'Thank you for visiting the museum.', soon: 'Ask us', albumK: 'Turn the pages of our stamp album', albumHint: 'Swipe or drag a corner to turn the page. The full list is below.', cover: 'Menu', back: 'Thank you for visiting the museum', open: 'Open the album' },
-    vi: { kicker: 'TEM · cà phê bảo tàng', title: 'Thực đơn', sub: 'Buổi sáng chậm rãi, cà phê nghiêm túc. Giá tính bằng nghìn đồng.', museum: 'Bảo tàng', foot: 'Cảm ơn bạn đã ghé bảo tàng.', soon: 'Hỏi quầy', albumK: 'Lật từng trang album tem của chúng tôi', albumHint: 'Vuốt hoặc kéo góc trang để lật. Danh sách đầy đủ ở bên dưới.', cover: 'Thực đơn', back: 'Cảm ơn bạn đã ghé bảo tàng', open: 'Mở album' }
+    en: { kicker: 'TEM · café & art space', title: 'Menu', sub: 'Slow mornings, serious coffee. Prices in VND, thousand đồng.', museum: 'TEM', foot: 'Thank you for visiting TEM.', soon: 'Ask us', albumK: 'Turn the pages of our stamp album', albumHint: 'Swipe or drag a corner to turn the page. The full list is below.', cover: 'Menu', back: 'Thank you for visiting TEM', open: 'Open the album' },
+    vi: { kicker: 'TEM · cà phê & không gian nghệ thuật', title: 'Thực đơn', sub: 'Buổi sáng chậm rãi, cà phê nghiêm túc. Giá tính bằng nghìn đồng.', museum: 'TEM', foot: 'Cảm ơn bạn đã ghé TEM.', soon: 'Hỏi quầy', albumK: 'Lật từng trang album tem của chúng tôi', albumHint: 'Vuốt hoặc kéo góc trang để lật. Danh sách đầy đủ ở bên dưới.', cover: 'Thực đơn', back: 'Cảm ơn bạn đã ghé TEM', open: 'Mở album' }
   };
   // a photo for each category, and for signature drinks
   const CAT_IMG = ['assets/egg/cup.jpg', 'assets/wall/w04.jpg', 'assets/wall/w03.jpg', 'assets/wall/w06.jpg', 'assets/wall/w08.jpg', 'assets/wall/w01.jpg', 'assets/wall/w10.jpg'];
@@ -41,7 +41,7 @@
       ['austral',80,15,26,-7],['twenty',76,43,31,9],['machin',80,64,25,-4],['canada',63,86,34,5],['somalia',38,88,25,-3],
       ['king',29,-7,16,14],['flowers',62,-8,14,-12]];
     const stamps = (list) => `<div class="pg__stamps" aria-hidden="true">${list.map(([f, x, y, w, r], k) => `<img src="assets/stamps/${f}.webp" alt="" style="left:${x}%;top:${y}%;width:${w}%;--r:${r}deg;--d:${k * 60}ms">`).join('')}</div>`;
-    const pages = [`<div class="pg pg--cover pg--stamped" data-density="hard">${stamps(ST)}<div class="pg__in"><img class="pg__logo" src="assets/logo-cream.png" alt="TEM"><span class="pg__rule"></span><h2>${esc(T[lang].cover)}</h2><p>Café-museum · Nha Trang</p><i class="pg__seal">56</i></div></div>`];
+    const pages = [`<div class="pg pg--cover pg--stamped" data-density="hard">${stamps(ST)}<div class="pg__in"><img class="pg__logo" src="assets/logo-cream.png" alt="TEM"><span class="pg__rule"></span><h2>${esc(T[lang].cover)}</h2><p>Café & art space · Nha Trang</p><i class="pg__seal">56</i></div></div>`];
     M.forEach((g, i) => {
       pages.push(`<div class="pg pg--photo"><div class="pg__in"><b class="pg__no">${n2(i)}</b><figure class="pg__stamp"><img src="${CAT_IMG[i % CAT_IMG.length]}" alt=""><span class="pg__corner pg__corner--a"></span><span class="pg__corner pg__corner--b"></span></figure><h3>${esc(tx(g.t))}</h3><span class="pg__pm">TEM · ${n2(i)}</span></div></div>`);
       pages.push(`<div class="pg pg--list"><div class="pg__in"><h4>${esc(tx(g.t))}</h4><ul>${g.items.map(([n, p, href]) => {
