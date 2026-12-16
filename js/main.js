@@ -100,9 +100,9 @@
   // videos
   const vrow = $('[data-videos]');
   VID.forEach((v, i) => {
-    vrow.insertAdjacentHTML('beforeend', `<figure class="vid${v.land ? ' vid--land' : ''}">
+    vrow.insertAdjacentHTML('beforeend', `<figure class="vid${v.land ? ' vid--land' : ''}${v.sound ? ' vid--sound' : ''}">
       <div class="vid__frame stamp"><video src="${v.src}" poster="${v.poster}" muted loop playsinline preload="none"></video>
-      <span class="vid__play"><svg width="18" height="18" viewBox="0 0 18 18"><path d="M4 2l12 7-12 7z" fill="currentColor"/></svg></span></div>
+      ${v.sound ? '<span class="vid__snd"><svg viewBox="0 0 24 24" width="16" height="16" fill="currentColor"><path d="M4 9h4l5-4v14l-5-4H4zM16 8a5 5 0 0 1 0 8M18.5 5.5a8.5 8.5 0 0 1 0 13" stroke="currentColor" stroke-width="1.6" fill-opacity="1"/></svg></span>' : ''}<span class="vid__play"><svg width="18" height="18" viewBox="0 0 18 18"><path d="M4 2l12 7-12 7z" fill="currentColor"/></svg></span></div>
       <h3 data-vid-title="${i}"></h3></figure>`);
   });
 
@@ -342,6 +342,7 @@
   $$('.vid').forEach(f => {
     const v = $('video', f);
     f.addEventListener('click', () => {
+      if (f.classList.contains('vid--sound') && v.muted) { $$('video').forEach(x => { if (x !== v) x.muted = true; }); v.muted = false; v.currentTime = 0; v.play(); f.classList.add('is-playing', 'has-sound'); return; }
       if (v.paused) { v.play(); f.classList.add('is-playing'); } else { v.pause(); f.classList.remove('is-playing'); }
     });
   });
