@@ -278,3 +278,44 @@ body.is-locked{overflow:hidden}
 .route__steps h3{font-size:22px;margin:8px 0 8px}
 .route__steps p{font-size:15px;opacity:.85;line-height:1.5}
 @media (max-width:760px){.route__steps{grid-template-columns:1fr 1fr}.route__line{display:none}.route__steps li:nth-child(even){margin-top:40px}}
+
+/* ================= premium mobile pass ================= */
+.zalo-fab{background:var(--cream);color:var(--green);border:1px solid #17382b22;display:inline-flex;align-items:center;gap:8px;box-shadow:0 12px 30px -8px #0007}
+.zalo-fab::before{content:"";width:9px;height:9px;border-radius:50%;background:#0068FF;box-shadow:0 0 0 3px #0068ff33}
+@media (max-width:760px){
+  body{font-size:16px}
+  :root{--pad:20px}
+  /* hero: one full-bleed picture, a few objects at the edges */
+  .hero{background:linear-gradient(180deg,#17382bcc 0%,#17382b66 40%,#17382bf2 100%),url(../assets/objects/stamp-globes.jpg) center/cover}
+  .hero__obj:nth-child(n+5){display:none}
+  .hero__obj{opacity:.9}
+  .hero__logo{width:78vw;margin-bottom:22px}
+  .hero__title{font-size:20px;line-height:1.35;max-width:18ch}
+  /* swipeable rows */
+  .atlas__track,.coffee__list,.route__steps{display:flex !important;flex-direction:row !important;overflow-x:auto;scroll-snap-type:x mandatory;-webkit-overflow-scrolling:touch;scrollbar-width:none;width:auto !important;height:auto;gap:14px;margin-inline:calc(var(--pad) * -1);padding:24px var(--pad) 36px !important;transform:none !important}
+  .atlas__track::-webkit-scrollbar,.coffee__list::-webkit-scrollbar,.route__steps::-webkit-scrollbar{display:none}
+  .atlas{padding:0 var(--pad) 40px}
+  .atlas__head{padding:96px 0 0}
+  .atlas__head h2{font-size:34px;line-height:1.05}
+  .card{width:80vw !important;margin-top:0 !important;scroll-snap-align:center}
+  .card__stamp{aspect-ratio:4/5 !important;--hole:6px}
+  .card__img{height:100%;transform:none !important}
+  .card__no{position:static;display:block;margin-bottom:10px;font-size:13px;opacity:.7}
+  .card h3{font-size:22px;margin-top:16px}
+  .card p{font-size:15px;max-width:none}
+  .coffee{padding:14vh var(--pad) 10vh}
+  .coffee h2,.route h2{font-size:36px;line-height:1.05}
+  .coffee__list li{flex:0 0 78vw;scroll-snap-align:center}
+  .coffee__list li>div,.coffee__list li>a>div{min-height:260px;padding:28px 22px}
+  .coffee__list b{font-size:40px}
+  .menu-card{margin-top:6vh;padding:22px 18px}
+  .menu-card__grid{columns:1}
+  .route{padding:12vh var(--pad) 8vh}
+  .route__steps li{flex:0 0 72vw;scroll-snap-align:center;margin-top:0 !important}
+  .route__steps b{font-size:30px}
+  .visit{grid-template-columns:1fr}
+  .visit__info{padding:12vh var(--pad) 6vh}
+  .visit__map{min-height:56vh}
+  .btns{gap:10px}.btns .btn{flex:1 1 calc(50% - 10px);text-align:center;justify-content:center}
+  .zalo-fab{right:14px;bottom:14px;padding:11px 16px;font-size:13px}
+}
