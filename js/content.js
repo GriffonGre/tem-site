@@ -94,8 +94,6 @@ window.TEM_OBJECTS = [
 window.TEM_VIDEOS = [
   { src: 'assets/video/review-egg.mp4', poster: 'assets/video/review-egg.jpg',
     title: { en: 'Egg coffee, first sip', vi: 'Ngụm cà phê trứng đầu tiên' } },
-  { src: 'assets/video/pour-over.mp4', poster: 'assets/video/pour-over.jpg',
-    title: { en: 'Geisha pour-over', vi: 'Geisha pha tay' } },
   { src: 'assets/video/review-egg.mp4', poster: 'assets/video/review-egg.jpg',
     title: { en: 'Guests about TEM', vi: 'Khách nói về TEM' } }
 ];
