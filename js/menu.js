@@ -45,13 +45,15 @@
     });
     pages.push(`<div class="pg pg--cover pg--back" data-density="hard"><div class="pg__in"><img class="pg__logo" src="assets/logo-cream.png" alt=""><p>${esc(T[lang].back)}</p><p class="pg__addr">56 Định Cư · Nha Trang</p></div></div>`);
     book.innerHTML = pages.join('');
-    const W = Math.min(460, Math.max(280, Math.round((stage.clientWidth || 360) * (innerWidth < 760 ? .9 : .45))));
+    const W = Math.min(470, Math.max(280, Math.round((stage.clientWidth || 360) * (innerWidth < 760 ? .96 : .46))));
     flip = new St.PageFlip(book, { width: W, height: Math.round(W * 1.38), size: 'fixed', showCover: true, usePortrait: true, mobileScrollSupport: true, maxShadowOpacity: .55, flippingTime: 900, drawShadow: true, autoSize: true });
     flip.loadFromHTML(book.querySelectorAll('.pg'));
     $('[data-chips]').innerHTML = M.map((g, i) => `<button data-p="${1 + i * 2}">${esc(tx(g.t))}</button>`).join('');
-    const mark = () => { const c = flip.getCurrentPageIndex(); $$('[data-chips] button').forEach(b => { const p = +b.dataset.p; b.classList.toggle('on', c === p || c === p + 1); }); };
+    const total = flip.getPageCount(), cnt = $('[data-count]');
+    const mark = () => { const c = flip.getCurrentPageIndex(); if (cnt) cnt.textContent = (c + 1) + ' / ' + total; $$('[data-chips] button').forEach(b => { const p = +b.dataset.p; b.classList.toggle('on', c === p || c === p + 1); }); };
     flip.on('flip', mark); mark();
     $$('[data-chips] button').forEach(b => b.onclick = () => flip.flip(+b.dataset.p));
+    if (!window.__albumOpened) new IntersectionObserver((es, o) => es.forEach(e => { if (e.isIntersecting) { o.disconnect(); window.__albumOpened = 1; setTimeout(() => flip && flip.getCurrentPageIndex() === 0 && flip.flipNext(), 900); } }), { threshold: .6 }).observe(stage);
   };
   $('[data-prev]') && ($('[data-prev]').onclick = () => flip && flip.flipPrev());
   $('[data-next]') && ($('[data-next]').onclick = () => flip && flip.flipNext());
@@ -92,7 +94,7 @@
         const band = $('.q-cat__band', sec), h = $('h2', band), img = $('img', band), n = $('.q-cat__n', band);
         const tl = gsap.timeline({ scrollTrigger: { trigger: band, start: 'top 85%' } });
         tl.fromTo(band, { clipPath: 'inset(18% 8% 18% 8% round 40px)' }, { clipPath: 'inset(0% 0% 0% 0% round 22px)', duration: 1.3, ease: 'expo.out' })
-          .from(img, { scale: 1.35, filter: 'blur(8px)', duration: 1.6, ease: 'expo.out' }, 0);
+          .from(img, { scale: 1.35, filter: 'blur(8px)', duration: 1.6, ease: 'expo.out', clearProps: 'filter' }, 0);
         if (hasSplit) {
           const sp = new SplitText(h, { type: 'words,chars', wordsClass: 'q-w' });
           tl.from(sp.chars, { yPercent: 110, rotateX: -80, opacity: 0, stagger: .025, duration: .9, ease: 'expo.out', transformOrigin: '50% 100%' }, .25);

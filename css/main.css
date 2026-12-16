@@ -574,3 +574,6 @@ body.is-locked{overflow:hidden}
 .intro{min-height:100vh;padding:16vh var(--pad) 16vh}
 .wall__cols{height:110vh}
 @media (max-width:760px){.wall__cols{height:95vh}}
+.tmk--turn{display:flex;align-items:center;gap:6px;pointer-events:none;transform-origin:center}
+.tmk--turn svg{width:64px;height:48px;filter:drop-shadow(0 4px 6px #fff)}
+.tmk--turn span{padding:7px 12px;border-radius:99px;background:#17382B;color:#F2E6C2;font:700 13px var(--f-body);white-space:nowrap;box-shadow:0 10px 20px -8px #17382bcc}

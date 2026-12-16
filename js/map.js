@@ -62,6 +62,12 @@ window.TEM_initMap = function (el) {
     map.addSource('route', { type: 'geojson', data: { type: 'Feature', geometry: { type: 'LineString', coordinates: full.slice(0, 2) } } });
     map.addLayer({ id: 'route-glow', type: 'line', source: 'route', layout: { 'line-cap': 'round', 'line-join': 'round' }, paint: { 'line-color': '#C68B52', 'line-width': 14, 'line-opacity': .22, 'line-blur': 6 } });
     map.addLayer({ id: 'route', type: 'line', source: 'route', layout: { 'line-cap': 'round', 'line-join': 'round' }, paint: { 'line-color': '#C68B52', 'line-width': 6 } });
+    map.addSource('dinhcu', { type: 'geojson', data: { type: 'Feature', properties: { n: 'Đ. Định Cư' }, geometry: { type: 'LineString', coordinates: [[109.18749, 12.23873], [109.18872, 12.23766]] } } });
+    map.addLayer({ id: 'dinhcu-glow', type: 'line', source: 'dinhcu', layout: { 'line-cap': 'round' }, paint: { 'line-color': '#17382B', 'line-width': ['interpolate', ['linear'], ['zoom'], 15, 6, 18, 26], 'line-opacity': .18 } }, 'route-glow');
+    map.addLayer({ id: 'dinhcu-name', type: 'symbol', source: 'dinhcu', minzoom: 16.5, layout: { 'symbol-placement': 'line-center', 'text-field': ['get', 'n'], 'text-font': ['Noto Sans Bold'], 'text-size': 15, 'text-letter-spacing': .12, 'text-offset': [0, -1.3] }, paint: { 'text-color': '#17382B', 'text-halo-color': '#FFFAF0', 'text-halo-width': 2.5 } });
+    const vi = (document.documentElement.lang || 'vi').startsWith('vi');
+    const turn = mk('tmk tmk--turn', `<svg viewBox="0 0 80 60"><path d="M76 44 Q30 52 22 14" fill="none" stroke="#C68B52" stroke-width="6" stroke-linecap="round"/><path d="M10 22 L22 6 L34 22" fill="none" stroke="#C68B52" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/></svg><span>${vi ? 'Rẽ phải vào Định Cư' : 'Turn right onto Định Cư'}</span>`, [109.18897, 12.23732], 'center');
+    turn.getElement().style.opacity = 0;
     mk('tmk tmk--tem', '<span class="tmk__badge"><img src="assets/logo-cream.png" alt="TEM"></span><b>56 Định Cư</b><i></i>', G.tem);
     mk('tmk tmk--lm', '<span>Tháp Trầm Hương</span>', G.tower, 'top');
     mk('tmk tmk--lm', '<span>Làng Ngon</span>', G.langNgon, 'top');
@@ -79,7 +85,7 @@ window.TEM_initMap = function (el) {
         const k = Math.max(2, Math.round(e * pts.length));
         map.getSource('route').setData({ type: 'Feature', geometry: { type: 'LineString', coordinates: pts.slice(0, k) } });
         dot.setLngLat(pts[k - 1]);
-        if (p < 1) requestAnimationFrame(step); else { el.classList.add('is-done'); loop(); }
+        if (p < 1) requestAnimationFrame(step); else { el.classList.add('is-done'); loop(); setTimeout(() => { map.flyTo({ center: [109.18885, 12.23768], zoom: 17.6, pitch: 50, bearing: -20, duration: 3000, essential: true }); setTimeout(() => { turn.getElement().style.transition = 'opacity .8s'; turn.getElement().style.opacity = 1; }, 2200); }, 700); }
       };
       requestAnimationFrame(step);
     };
