@@ -32,7 +32,7 @@ window.TEM_I18N = {
     'visit.s1': 'Go to 56 Định Cư street, Phước Hải ward.',
     'visit.s2': 'Look for the green sign with five wave lines.',
     'visit.s3': 'Park your motorbike right in front. It is free.',
-    'visit.hours': 'Open every morning', 'visit.maps': 'Directions', 'visit.mapsSub': 'Open the route in Google Maps', 'visit.menu': 'Menu', 'visit.menuSub': 'Drinks and prices, with photos', 'map.open': 'Open the live map', 'map.openSub': 'Zoom in, see every turn on the way', 'map.hint': 'Pinch or use + / − to zoom · drag to move', 'map.route': 'Whole route', 'visit.grab': 'Order a Grab',
+    'visit.hours': 'Open every morning', 'visit.maps': 'Directions', 'visit.mapsSub': 'Open the route in Google Maps', 'visit.menu': 'Menu', 'visit.menuSub': 'Drinks and prices, with photos', 'map.open': 'Live map', 'map.openSub': 'Zoom in, see every turn on the way', 'map.hint': 'Pinch or use + / − to zoom · drag to move', 'map.route': 'Whole route', 'visit.grab': 'Order a Grab',
     'visit.zalo': 'Message on Zalo', 'visit.call': 'Call',
     'foot.line': 'Art objects and specialty coffee since 2019.'
   },
@@ -69,7 +69,7 @@ window.TEM_I18N = {
     'visit.s1': 'Đến số 56 đường Định Cư, phường Phước Hải.',
     'visit.s2': 'Tìm biển hiệu xanh với năm đường sóng.',
     'visit.s3': 'Gửi xe máy ngay trước quán, miễn phí.',
-    'visit.hours': 'Mở cửa mỗi sáng', 'visit.maps': 'Chỉ đường', 'visit.mapsSub': 'Mở đường đi trên Google Maps', 'visit.menu': 'Thực đơn', 'visit.menuSub': 'Đồ uống và giá, kèm hình ảnh', 'map.open': 'Mở bản đồ', 'map.openSub': 'Phóng to, xem từng ngã rẽ trên đường', 'map.hint': 'Dùng hai ngón tay hoặc + / − để phóng to · kéo để di chuyển', 'map.route': 'Cả tuyến đường', 'visit.grab': 'Đặt Grab',
+    'visit.hours': 'Mở cửa mỗi sáng', 'visit.maps': 'Chỉ đường', 'visit.mapsSub': 'Mở đường đi trên Google Maps', 'visit.menu': 'Thực đơn', 'visit.menuSub': 'Đồ uống và giá, kèm hình ảnh', 'map.open': 'Bản đồ trực tiếp', 'map.openSub': 'Phóng to, xem từng ngã rẽ trên đường', 'map.hint': 'Dùng hai ngón tay hoặc + / − để phóng to · kéo để di chuyển', 'map.route': 'Cả tuyến đường', 'visit.grab': 'Đặt Grab',
     'visit.zalo': 'Nhắn Zalo', 'visit.call': 'Gọi',
     'foot.line': 'Hiện vật nghệ thuật và cà phê đặc sản từ 2019.'
   }

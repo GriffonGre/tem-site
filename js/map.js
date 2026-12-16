@@ -46,7 +46,7 @@ window.TEM_initMap = function (el) {
   if (!el || !window.maplibregl) return;
   const G = window.TEM_GEO;
   const map = new maplibregl.Map({
-    container: el, style: TEM_mapStyle(false), bounds: [[109.1866, 12.2350], [109.1990, 12.2420]], pitch: 0, bearing: 0,
+    container: el, style: TEM_mapStyle(false), bounds: [[109.1880, 12.2370], [109.1972, 12.2408]], fitBoundsOptions: { padding: { top: 140, bottom: 120, left: 150, right: 110 } }, pitch: 40, bearing: -14,
     attributionControl: { compact: true, customAttribution: '© OpenStreetMap · OpenFreeMap' },
     dragRotate: false, pitchWithRotate: false, fadeDuration: 0, maxBounds: [[109.170, 12.222], [109.215, 12.255]]
   });
@@ -67,7 +67,7 @@ window.TEM_initMap = function (el) {
     map.addLayer({ id: 'dinhcu-name', type: 'symbol', source: 'dinhcu', minzoom: 16.5, layout: { 'symbol-placement': 'line-center', 'text-field': ['get', 'n'], 'text-font': ['Noto Sans Bold'], 'text-size': 15, 'text-letter-spacing': .12, 'text-offset': [0, -1.3] }, paint: { 'text-color': '#17382B', 'text-halo-color': '#FFFAF0', 'text-halo-width': 2.5 } });
     const vi = (document.documentElement.lang || 'vi').startsWith('vi');
     const turn = mk('tmk tmk--turn', `<svg viewBox="0 0 80 60"><path d="M76 44 Q30 52 22 14" fill="none" stroke="#C68B52" stroke-width="6" stroke-linecap="round"/><path d="M10 22 L22 6 L34 22" fill="none" stroke="#C68B52" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/></svg><span>${vi ? 'Rẽ phải vào Định Cư' : 'Turn right onto Định Cư'}</span>`, [109.18897, 12.23732], 'center');
-    turn.getElement().style.opacity = 0;
+    turn.getElement().classList.add('is-off');
     mk('tmk tmk--tem', '<span class="tmk__ph"><img src="assets/route/gate.jpg" alt=""><em>' + (vi ? 'Cổng xanh' : 'Green gate') + '</em></span><span class="tmk__badge"><img src="assets/logo-cream.png" alt="TEM"></span><b>56 Định Cư</b><i></i>', G.tem);
     mk('tmk tmk--lm', '<span>Tháp Trầm Hương</span>', G.tower, 'top');
     mk('tmk tmk--lm', '<span>Làng Ngon</span>', G.langNgon, 'top');
@@ -78,21 +78,20 @@ window.TEM_initMap = function (el) {
     let played = false;
     const play = () => {
       if (played) return; played = true;
-      map.fitBounds([[109.1880, 12.2370], [109.1972, 12.2408]], { padding: { top: 110, bottom: 60, left: 40, right: 40 }, pitch: 48, bearing: -14, duration: 2800, essential: true });
-      const t0 = performance.now(), D = 3200;
+      const t0 = performance.now(), D = 3600;
       const step = (t) => {
         const p = Math.min(1, (t - t0) / D), e = p < .5 ? 2 * p * p : 1 - Math.pow(-2 * p + 2, 2) / 2;
         const k = Math.max(2, Math.round(e * pts.length));
         map.getSource('route').setData({ type: 'Feature', geometry: { type: 'LineString', coordinates: pts.slice(0, k) } });
         dot.setLngLat(pts[k - 1]);
-        if (p < 1) requestAnimationFrame(step); else { el.classList.add('is-done'); loop(); setTimeout(() => { map.flyTo({ center: [109.18885, 12.23768], zoom: 17.6, pitch: 50, bearing: -20, duration: 3000, essential: true }); setTimeout(() => { turn.getElement().style.transition = 'opacity .8s'; turn.getElement().style.opacity = 1; }, 2200); }, 700); }
+        if (p < 1) requestAnimationFrame(step); else { el.classList.add('is-done'); dot.getElement().classList.add('is-park'); setTimeout(() => dot.remove(), 700); setTimeout(() => { map.flyTo({ center: [109.18885, 12.23768], zoom: 17.6, pitch: 50, bearing: -20, duration: 3000, essential: true }); setTimeout(() => { turn.getElement().classList.remove('is-off'); }, 2200); }, 700); }
       };
       requestAnimationFrame(step);
     };
     const loop = () => { let i = 0; const go = () => { i = (i + 1) % pts.length; dot.setLngLat(pts[i]); setTimeout(() => requestAnimationFrame(go), i === pts.length - 1 ? 1200 : 28); }; go(); };
     new IntersectionObserver((es, o) => es.forEach(e => { if (e.isIntersecting) { play(); o.disconnect(); } }), { threshold: .45 }).observe(el);
   });
-  const routeView = () => map.fitBounds([[109.1880, 12.2370], [109.1972, 12.2408]], { padding: { top: 90, bottom: 110, left: 30, right: 80 }, pitch: 40, bearing: -14, duration: 1400 });
+  const routeView = () => map.fitBounds([[109.1880, 12.2370], [109.1972, 12.2408]], { padding: { top: 140, bottom: 120, left: 150, right: 110 }, pitch: 40, bearing: -14, duration: 1400 });
   const home = () => map.flyTo({ center: [109.18885, 12.23768], zoom: 17.6, pitch: 50, bearing: -20, duration: 1600 });
   const root = el.closest('.mapx') || document;
   root.querySelectorAll('.js-zin').forEach(b => b.onclick = () => map.zoomIn({ duration: 400 }));

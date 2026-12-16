@@ -433,3 +433,17 @@ addEventListener('load', () => setTimeout(() => {
     setTimeout(() => { const el = e.target; if (parseFloat(getComputedStyle(el).opacity) < .05) gsap.to(el, { opacity: 1, x: 0, y: 0, rotate: 0, scale: 1, duration: .8, ease: 'power3.out' }); }, 900); }), { threshold: .15 });
   els.forEach(e => io.observe(e));
 }, 1500));
+
+/* Social tiles next to Zalo/Grab/Instagram: TikTok and Facebook appear once their links are set in content.js */
+(() => {
+  const row = document.querySelector('.acts__row'); if (!row) return;
+  const S = (window.TEM_CONFIG || {}).socials || {};
+  const tmp = document.createElement('div'); tmp.setAttribute('data-socials', ''); window.TEM_renderSocials && (document.body.appendChild(tmp), TEM_renderSocials());
+  ['tiktok', 'facebook'].forEach(k => { if (!S[k]) return;
+    const ic = tmp.querySelector(`a[href="${S[k]}"] i`); if (!ic) return;
+    const a = document.createElement('a'); a.className = 'act'; a.href = S[k]; a.target = '_blank'; a.rel = 'noopener';
+    a.innerHTML = `<span class="act__ic app app--${k === 'facebook' ? 'fb' : 'tiktok'}">${ic.innerHTML}</span><b>${k === 'facebook' ? 'Facebook' : 'TikTok'}</b>`;
+    row.appendChild(a); });
+  tmp.remove();
+  row.style.setProperty('grid-template-columns', `repeat(${row.children.length},1fr)`, 'important');
+})();
