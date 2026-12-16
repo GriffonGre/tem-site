@@ -1,6 +1,6 @@
 :root{
-  --green:#17382B; --green-2:#1f4a39; --cream:#F2E6C2; --crema:#C9A27E; --wood:#6E4A33; --mint:#5CC8B0;
-  --foam:#E6D3B8; --lime:#E5E0D3;
+  --green:#17382B; --green-2:#1f4a39; --cream:#F2E6C2; --crema:#C68B52; --milk:#F4E4C8; --latte:#E3C398; --wood:#6E4A33; --mint:#5CC8B0;
+   --lime:#E5E0D3;
   --f-head:'Unbounded',system-ui,sans-serif; --f-body:'Montserrat',system-ui,sans-serif;
   --pad:clamp(20px,5vw,72px);
   --ease:cubic-bezier(.7,0,.2,1);
@@ -60,7 +60,7 @@ body.is-locked{overflow:hidden}
 
 /* ---------- menu ---------- */
 .menu{position:fixed;inset:0;z-index:55;pointer-events:none;display:grid;place-items:center;padding:110px var(--pad) 40px}
-.menu__bg{position:absolute;inset:0;background:var(--cream) url(../assets/tem_texture_limewash_plaster.jpg) center/640px;clip-path:circle(0% at calc(100% - 80px) 40px)}
+.menu__bg{position:absolute;inset:0;background:radial-gradient(120% 90% at 30% 20%,var(--milk),var(--latte));clip-path:circle(0% at calc(100% - 80px) 40px)}
 .menu-open .menu{pointer-events:auto}
 .menu__list{list-style:none;position:relative;color:var(--green);text-align:center}
 .menu__list li{overflow:hidden}
@@ -101,7 +101,7 @@ body.is-locked{overflow:hidden}
 }
 
 /* ---------- atlas (horizontal) ---------- */
-.atlas{position:relative;background:var(--cream) url(../assets/tem_texture_limewash_plaster.jpg) center/640px;color:var(--green);overflow:hidden}
+.atlas{position:relative;background:radial-gradient(120% 90% at 30% 20%,var(--milk),var(--latte));color:var(--green);overflow:hidden}
 .atlas__head{position:absolute;top:110px;left:var(--pad);z-index:2;max-width:46ch}
 .atlas__head h2{font-size:clamp(26px,3.6vw,52px)}
 .atlas__track{display:flex;align-items:center;gap:6vw;height:100svh;padding:180px var(--pad) 60px 46vw;width:max-content}
@@ -120,7 +120,7 @@ body.is-locked{overflow:hidden}
 }
 
 /* ---------- object of the week ---------- */
-.week{height:260svh;position:relative;background:var(--foam) url(../assets/tem_texture_crema.jpg) center/800px;color:var(--green)}
+.week{height:260svh;position:relative;background:radial-gradient(90% 80% at 50% 40%,#E9C9A0,#C68B52);color:var(--green)}
 .week__pin{position:sticky;top:0;height:100svh;overflow:hidden;display:grid;place-items:center}
 .week__frame{position:absolute;inset:0;clip-path:inset(30% 36% 30% 36% round 6px);will-change:clip-path}
 .week__frame img{width:100%;height:100%;object-fit:cover;transform:scale(1.3)}
@@ -150,7 +150,7 @@ body.is-locked{overflow:hidden}
 .vid h3{font-size:16px;margin-top:14px;font-weight:400}
 
 /* ---------- coffee ---------- */
-.coffee{padding:18vh var(--pad);background:var(--cream) url(../assets/tem_texture_limewash_plaster.jpg) center/640px;color:var(--green)}
+.coffee{padding:18vh var(--pad);background:radial-gradient(120% 90% at 30% 20%,var(--milk),var(--latte));color:var(--green)}
 .coffee__list{list-style:none;display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:28px;margin-top:8vh}
 .coffee__list li{background:var(--green);color:var(--cream);--hole:9px}
 .coffee__list li>div{padding:36px 24px 32px;min-height:300px;display:flex;flex-direction:column;justify-content:flex-end}
