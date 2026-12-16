@@ -51,6 +51,10 @@ window.TEM_initMap = function (el) {
     cooperativeGestures: true, dragRotate: false, fadeDuration: 0
   });
   map.scrollZoom.disable();
+  // fallback: if map tiles are blocked (some in-app previews), show a pre-rendered map
+  const fallback = () => { if (el.classList.contains('tmap--static')) return; el.classList.add('tmap--static');
+    const img = new Image(); img.src = 'assets/route/map-visit.jpg'; img.alt = 'TEM, 56 Định Cư'; img.className = 'tmap__static'; el.appendChild(img); };
+  setTimeout(() => { try { if (!map.querySourceFeatures('omt', { sourceLayer: 'transportation' }).length) fallback(); } catch (e) { fallback(); } }, 7000);
   const mk = (cls, html, ll, anchor) => { const d = document.createElement('div'); d.className = cls; d.innerHTML = html; return new maplibregl.Marker({ element: d, anchor: anchor || 'bottom' }).setLngLat(ll).addTo(map); };
   map.on('load', () => {
     const at = el.querySelector('.maplibregl-ctrl-attrib'); at && at.classList.remove('maplibregl-compact-show');
