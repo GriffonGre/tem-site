@@ -29,7 +29,6 @@
   $$('.js-maps').forEach(e => e.href = C.mapsUrl);
   $$('.js-grab').forEach(e => e.href = C.grabUrl);
   $$('.js-call').forEach(e => e.href = 'tel:' + C.phone);
-  $$('.js-map').forEach(e => e.src = C.mapsEmbed);
 
   /* ---------------- build DOM from content ---------------- */
   // hero field: objects scattered around the logo, each with its own depth
@@ -299,6 +298,12 @@
     gsap.from('.route__steps li', { y: 80, opacity: 0, rotate: (i) => i % 2 ? 6 : -6, stagger: .15, duration: 1, ease: 'power3.out',
       scrollTrigger: { trigger: '.route__track', start: 'top 75%' } });
   })();
+
+  /* buttons and map rise in */
+  ScrollTrigger.batch('.btn', { start: 'top 92%', once: true,
+    onEnter: b => gsap.from(b, { y: 24, opacity: 0, scale: .96, stagger: .07, duration: .7, ease: 'back.out(1.6)' }) });
+  gsap.from('.vmap__pin', { y: -60, opacity: 0, duration: .9, ease: 'bounce.out', scrollTrigger: { trigger: '.visit__map', start: 'top 75%' } });
+  gsap.from('.vmap__route', { strokeDashoffset: 300, opacity: 0, duration: 1.6, ease: 'power2.out', scrollTrigger: { trigger: '.visit__map', start: 'top 75%' } });
 
   /* ---------------- WALL: columns at different speeds ---------------- */
   $$('.wall__col').forEach(col => {
