@@ -96,14 +96,6 @@
       <h3 data-vid-title="${i}"></h3></figure>`);
   });
 
-  // menu previews
-  const prevInner = $('.menu__preview-inner');
-  prevInner.classList.add('stamp');
-  [0, 1, 2, 3, 4, 5, 6].forEach(i => {
-    const im = new Image(); im.src = OBJ[(i * 2) % OBJ.length].img; im.alt = ''; im.style.opacity = i ? 0 : 1;
-    prevInner.appendChild(im);
-  });
-
   /* ---------------- i18n apply + split text ---------------- */
   let splits = [];
   const applyLang = () => {
@@ -142,8 +134,7 @@
   const menuTl = gsap.timeline({ paused: true, defaults: { ease: 'expo.inOut' } })
     .to('.menu__bg', { clipPath: 'circle(150% at calc(100% - 80px) 40px)', duration: 1.1 })
     .to('.menu__list a', { y: 0, duration: .9, stagger: .06, ease: 'expo.out' }, .45)
-    .to(prevInner, { opacity: 1, scale: 1, rotate: -4, duration: 1, ease: 'expo.out' }, .55)
-    .to('.menu__foot', { opacity: 1, duration: .5 }, .9);
+;
   let open = false;
   const setMenu = (v) => {
     open = v;
@@ -156,18 +147,6 @@
   };
   burger.addEventListener('click', () => setMenu(!open));
   addEventListener('keydown', e => e.key === 'Escape' && open && setMenu(false));
-  $$('.menu__list a').forEach(a => {
-    a.addEventListener('mouseenter', () => {
-      const idx = +a.dataset.preview;
-      $$('img', prevInner).forEach((im, i) => gsap.to(im, { opacity: i === idx ? 1 : 0, duration: .45 }));
-      gsap.fromTo(prevInner, { rotate: -4 + (idx % 2 ? 6 : -6) }, { rotate: idx % 2 ? 3 : -4, duration: .8, ease: 'elastic.out(1,.6)' });
-    });
-  });
-  // magnetic preview follows the cursor slightly
-  menu.addEventListener('mousemove', e => {
-    const x = (e.clientX / innerWidth - .5) * 40, y = (e.clientY / innerHeight - .5) * 40;
-    gsap.to('.menu__preview', { x, y, duration: .8, ease: 'power3.out' });
-  });
   $$('[data-link]').forEach(a => a.addEventListener('click', e => {
     const h = a.getAttribute('href');
     if (!h || !h.startsWith('#')) return;
