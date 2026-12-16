@@ -642,3 +642,4 @@ html.mapx-on .zalo-fab{opacity:0;pointer-events:none}
 .tmk--turn>*{transition:opacity .8s}
 .tmk--turn.is-off>*{opacity:0}
 .tmk--bike{transition:transform .6s}.tmk--bike.is-park>svg{opacity:0}.tmk--bike.is-park{background:transparent;box-shadow:none}
+.mapx.is-static .mapx__ctl,.mapx.is-static .mapx__hint,.mapx.is-static .mapx__chip{display:none}

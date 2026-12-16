@@ -52,9 +52,12 @@ window.TEM_initMap = function (el) {
   });
   map.touchZoomRotate.disableRotation();
   // fallback: if map tiles are blocked (some in-app previews), show a pre-rendered map
-  const fallback = () => { if (el.classList.contains('tmap--static')) return; el.classList.add('tmap--static');
+  const fallback = () => { if (el.classList.contains('tmap--static')) return; el.classList.add('tmap--static'); const bx = el.closest('.mapx'); bx && bx.classList.add('is-static');
     const img = new Image(); img.src = 'assets/route/map-visit.jpg'; img.alt = 'TEM, 56 Định Cư'; img.className = 'tmap__static'; el.appendChild(img); };
-  setTimeout(() => { try { if (!map.querySourceFeatures('omt', { sourceLayer: 'transportation' }).length) fallback(); } catch (e) { fallback(); } }, 7000);
+  let tilesOk = false;
+  map.on('sourcedata', e => { if (e.sourceId === 'omt' && e.tile) tilesOk = true; });
+  map.on('idle', () => { tilesOk = true; });
+  setTimeout(() => { if (!tilesOk) fallback(); }, 12000);
   const mk = (cls, html, ll, anchor) => { const d = document.createElement('div'); d.className = cls; d.innerHTML = html; return new maplibregl.Marker({ element: d, anchor: anchor || 'bottom' }).setLngLat(ll).addTo(map); };
   map.on('load', () => {
     const at = el.querySelector('.maplibregl-ctrl-attrib'); at && at.classList.remove('maplibregl-compact-show');
@@ -80,11 +83,11 @@ window.TEM_initMap = function (el) {
       if (played) return; played = true;
       const t0 = performance.now(), D = 3600;
       const step = (t) => {
-        const p = Math.min(1, (t - t0) / D), e = p < .5 ? 2 * p * p : 1 - Math.pow(-2 * p + 2, 2) / 2;
+        const p = window.__mapStop ? 1 : Math.min(1, (t - t0) / D), e = p < .5 ? 2 * p * p : 1 - Math.pow(-2 * p + 2, 2) / 2;
         const k = Math.max(2, Math.round(e * pts.length));
         map.getSource('route').setData({ type: 'Feature', geometry: { type: 'LineString', coordinates: pts.slice(0, k) } });
         dot.setLngLat(pts[k - 1]);
-        if (p < 1) requestAnimationFrame(step); else { el.classList.add('is-done'); dot.getElement().classList.add('is-park'); setTimeout(() => dot.remove(), 700); setTimeout(() => { map.flyTo({ center: [109.18885, 12.23768], zoom: 17.6, pitch: 50, bearing: -20, duration: 3000, essential: true }); setTimeout(() => { turn.getElement().classList.remove('is-off'); }, 2200); }, 700); }
+        if (p < 1) requestAnimationFrame(step); else { el.classList.add('is-done'); dot.getElement().classList.add('is-park'); setTimeout(() => dot.remove(), 700); if (window.__mapStop) { turn.getElement().classList.remove('is-off'); } else setTimeout(() => { if (window.__mapStop) { turn.getElement().classList.remove('is-off'); return; } map.flyTo({ center: [109.18885, 12.23768], zoom: 17.6, pitch: 50, bearing: -20, duration: 3000, essential: true }); setTimeout(() => { turn.getElement().classList.remove('is-off'); }, 2200); }, 700); }
       };
       requestAnimationFrame(step);
     };
@@ -93,7 +96,10 @@ window.TEM_initMap = function (el) {
   });
   const routeView = () => map.fitBounds([[109.1880, 12.2370], [109.1972, 12.2408]], { padding: { top: 140, bottom: 120, left: 150, right: 110 }, pitch: 40, bearing: -14, duration: 1400 });
   const home = () => map.flyTo({ center: [109.18885, 12.23768], zoom: 17.6, pitch: 50, bearing: -20, duration: 1600 });
+  const stopIntro = () => { window.__mapStop = true; };
+  ['mousedown', 'touchstart', 'wheel'].forEach(ev => el.addEventListener(ev, stopIntro, { passive: true }));
   const root = el.closest('.mapx') || document;
+  root.querySelectorAll('.mapx__ctl button, .mapx__chip').forEach(b => b.addEventListener('click', () => { stopIntro(); map.stop(); }, true));
   root.querySelectorAll('.js-zin').forEach(b => b.onclick = () => map.zoomIn({ duration: 400 }));
   root.querySelectorAll('.js-zout').forEach(b => b.onclick = () => map.zoomOut({ duration: 400 }));
   root.querySelectorAll('.js-zroute').forEach(b => b.onclick = routeView);
