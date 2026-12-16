@@ -1,0 +1,189 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>TEM · Art objects & specialty coffee · Nha Trang</title>
+<meta name="claude:search" content="A parallax website for a café built around art objects, with floating stamp-framed photos, a pinned horizontal gallery, an animated full-screen menu, vertical videos and directions. Dark green and cream, postage-stamp perforated frames. Includes Vietnamese, English and Russian.">
+<meta name="description" content="TEM, 56 Định Cư, Nha Trang. A café made of art objects. Hiện vật nghệ thuật và cà phê đặc sản.">
+<meta name="theme-color" content="#17382B">
+<meta property="og:title" content="TEM · Nha Trang">
+<meta property="og:description" content="A café you look at before you drink.">
+<meta property="og:image" content="assets/logo-cream.png">
+<link rel="icon" href="assets/logo-green.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@300;400;500;600&family=Unbounded:wght@400;600;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="vendor/lenis.css">
+<link rel="stylesheet" href="css/main.css">
+</head>
+<body>
+
+<!-- Postmark SVG symbol (5 waves from the logo) -->
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <symbol id="waves" viewBox="0 0 200 60">
+    <g fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round">
+      <path d="M0 6 q12.5 -6 25 0 t25 0 t25 0 t25 0 t25 0 t25 0 t25 0 t25 0"/>
+      <path d="M0 18 q12.5 -6 25 0 t25 0 t25 0 t25 0 t25 0 t25 0 t25 0 t25 0"/>
+      <path d="M0 30 q12.5 -6 25 0 t25 0 t25 0 t25 0 t25 0 t25 0 t25 0 t25 0"/>
+      <path d="M0 42 q12.5 -6 25 0 t25 0 t25 0 t25 0 t25 0 t25 0 t25 0 t25 0"/>
+      <path d="M0 54 q12.5 -6 25 0 t25 0 t25 0 t25 0 t25 0 t25 0 t25 0 t25 0"/>
+    </g>
+  </symbol>
+</svg>
+
+<!-- Preloader: postmark stamping -->
+<div class="loader" aria-hidden="true">
+  <div class="loader__stamp">
+    <img src="assets/logo-cream.png" alt="">
+    <svg class="loader__waves"><use href="#waves"/></svg>
+  </div>
+</div>
+
+<!-- Top bar -->
+<header class="bar">
+  <a href="#top" class="bar__logo" data-link><img src="assets/logo-cream.png" alt="TEM"></a>
+  <div class="bar__right">
+    <div class="lang" role="group" aria-label="Language">
+      <button data-lang="vi">VI</button><button data-lang="en">EN</button><button data-lang="ru">RU</button>
+    </div>
+    <button class="burger" aria-expanded="false" aria-controls="menu">
+      <span class="burger__label" data-i18n="nav.menu">Menu</span>
+      <span class="burger__lines"><i></i><i></i></span>
+    </button>
+  </div>
+  <div class="progress"></div>
+</header>
+
+<!-- Animated menu -->
+<nav class="menu" id="menu" aria-hidden="true">
+  <div class="menu__bg"></div>
+  <div class="menu__preview" aria-hidden="true"><div class="menu__preview-inner"></div></div>
+  <ol class="menu__list">
+    <li><a href="#top" data-link data-preview="0"><em>01</em><span data-i18n="nav.home">Home</span></a></li>
+    <li><a href="#objects" data-link data-preview="1"><em>02</em><span data-i18n="nav.objects">Objects</span></a></li>
+    <li><a href="#week" data-link data-preview="2"><em>03</em><span data-i18n="nav.week">Object of the week</span></a></li>
+    <li><a href="#wall" data-link data-preview="3"><em>04</em><span data-i18n="nav.wall">The wall</span></a></li>
+    <li><a href="#videos" data-link data-preview="4"><em>05</em><span data-i18n="nav.videos">Videos</span></a></li>
+    <li><a href="#coffee" data-link data-preview="5"><em>06</em><span data-i18n="nav.coffee">Coffee</span></a></li>
+    <li><a href="#visit" data-link data-preview="6"><em>07</em><span data-i18n="nav.visit">How to get here</span></a></li>
+  </ol>
+  <div class="menu__foot">
+    <span class="js-address"></span>
+    <a class="js-zalo" target="_blank" rel="noopener">Zalo</a>
+    <a class="js-insta" target="_blank" rel="noopener">Instagram</a>
+  </div>
+</nav>
+
+<main>
+  <!-- HERO: logo inside a field of floating art objects -->
+  <section class="hero" id="top">
+    <div class="hero__field" data-hero-field></div>
+    <div class="hero__center">
+      <p class="kicker" data-i18n="hero.kicker"></p>
+      <img class="hero__logo" src="assets/logo-cream.png" alt="TEM Cafe">
+      <h1 class="hero__title" data-i18n="hero.title" data-split></h1>
+    </div>
+    <div class="hero__scroll"><span data-i18n="hero.scroll">Scroll</span><i></i></div>
+  </section>
+
+  <!-- Intro manifesto, words light up on scroll -->
+  <section class="intro">
+    <svg class="intro__waves"><use href="#waves"/></svg>
+    <p class="intro__text" data-i18n="intro.text" data-words></p>
+  </section>
+
+  <!-- Horizontal pinned gallery: the TEM Atlas -->
+  <section class="atlas" id="objects">
+    <div class="atlas__head">
+      <p class="kicker" data-i18n="objects.kicker"></p>
+      <h2 data-i18n="objects.title" data-split></h2>
+    </div>
+    <div class="atlas__track" data-atlas></div>
+  </section>
+
+  <!-- Object of the week: clip-path zoom reveal -->
+  <section class="week" id="week">
+    <div class="week__pin">
+      <div class="week__frame"><img alt="" data-week-img></div>
+      <div class="week__caption">
+        <p class="kicker" data-i18n="week.kicker"></p>
+        <h2 data-week-title></h2>
+        <p data-week-text></p>
+      </div>
+    </div>
+  </section>
+
+  <!-- Multi-column parallax wall -->
+  <section class="wall" id="wall">
+    <div class="wall__head">
+      <p class="kicker" data-i18n="wall.kicker"></p>
+      <h2 data-i18n="wall.title" data-split></h2>
+    </div>
+    <div class="wall__cols" data-wall></div>
+  </section>
+
+  <!-- Videos -->
+  <section class="videos" id="videos">
+    <div class="videos__head">
+      <p class="kicker" data-i18n="videos.kicker"></p>
+      <h2 data-i18n="videos.title" data-split></h2>
+      <p class="hint" data-i18n="videos.hint"></p>
+    </div>
+    <div class="videos__row" data-videos></div>
+  </section>
+
+  <!-- Coffee -->
+  <section class="coffee" id="coffee">
+    <p class="kicker" data-i18n="coffee.kicker"></p>
+    <h2 data-i18n="coffee.title" data-split></h2>
+    <ul class="coffee__list">
+      <li class="stamp"><div><b>01</b><h3 data-i18n="coffee.egg"></h3><p data-i18n="coffee.egg.t"></p></div></li>
+      <li class="stamp"><div><b>02</b><h3 data-i18n="coffee.geisha"></h3><p data-i18n="coffee.geisha.t"></p></div></li>
+      <li class="stamp"><div><b>03</b><h3 data-i18n="coffee.lemon"></h3><p data-i18n="coffee.lemon.t"></p></div></li>
+    </ul>
+  </section>
+
+  <!-- How to get here -->
+  <section class="visit" id="visit">
+    <div class="visit__info">
+      <p class="kicker" data-i18n="visit.kicker"></p>
+      <h2 data-i18n="visit.title" data-split></h2>
+      <p class="visit__addr js-address"></p>
+      <ol class="visit__steps">
+        <li data-i18n="visit.s1"></li><li data-i18n="visit.s2"></li><li data-i18n="visit.s3"></li>
+      </ol>
+      <p class="visit__hours"><span data-i18n="visit.hours"></span> · <span class="js-hours"></span></p>
+      <div class="btns">
+        <a class="btn btn--cream js-maps" target="_blank" rel="noopener" data-i18n="visit.maps"></a>
+        <a class="btn js-zalo" target="_blank" rel="noopener" data-i18n="visit.zalo"></a>
+        <a class="btn js-grab" target="_blank" rel="noopener" data-i18n="visit.grab"></a>
+        <a class="btn js-call" data-i18n="visit.call"></a>
+      </div>
+    </div>
+    <div class="visit__map">
+      <iframe class="js-map" title="TEM on Google Maps" loading="lazy" referrerpolicy="no-referrer-when-downgrade"></iframe>
+      <div class="visit__pin"><img src="assets/logo-cream.png" alt=""></div>
+    </div>
+  </section>
+</main>
+
+<footer class="foot">
+  <svg class="foot__waves"><use href="#waves"/></svg>
+  <img src="assets/logo-cream.png" alt="TEM" class="foot__logo">
+  <p data-i18n="foot.line"></p>
+  <p><span class="js-address"></span></p>
+  <p class="foot__links"><a class="js-insta" target="_blank" rel="noopener">@temcafe56</a> · <a class="js-zalo" target="_blank" rel="noopener">Zalo</a></p>
+</footer>
+
+<a class="zalo-fab js-zalo" target="_blank" rel="noopener" aria-label="Zalo">Zalo</a>
+
+<script src="vendor/gsap.min.js"></script>
+<script src="vendor/ScrollTrigger.min.js"></script>
+<script src="vendor/SplitText.min.js"></script>
+<script src="vendor/lenis.min.js"></script>
+<script src="js/content.js"></script>
+<script src="js/i18n.js"></script>
+<script src="js/main.js"></script>
+</body>
+</html>
