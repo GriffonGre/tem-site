@@ -90,8 +90,9 @@
     col.className = 'wall__col';
     col.dataset.speed = [-.35, .25, -.55, .15][c];
     for (let k = 0; k < 6; k++) {
-      const o = OBJ[(c * 3 + k) % OBJ.length];
-      col.insertAdjacentHTML('beforeend', `<div class="stamp"><img src="${o.img}" alt="" loading="lazy"></div>`);
+      const WALL = window.TEM_WALL || [];
+      const src = (k % 2 && WALL.length) ? WALL[(c * 3 + k) % WALL.length] : OBJ[(c * 5 + k) % OBJ.length].img;
+      col.insertAdjacentHTML('beforeend', `<div class="stamp"><img src="${src}" alt="" loading="lazy"></div>`);
     }
     wall.appendChild(col);
   }

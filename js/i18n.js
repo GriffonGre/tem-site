@@ -2,7 +2,7 @@ window.TEM_I18N = {
   en: {
     'nav.menu': 'Menu', 'nav.close': 'Close',
     'nav.home': 'Home', 'nav.objects': 'The collection', 'nav.week': 'Object of the week', 'nav.wall': 'The wall',
-    'nav.videos': 'Videos', 'nav.coffee': 'Coffee', 'nav.visit': 'How to get here',
+    'nav.videos': 'Videos', 'nav.coffee': 'Coffee', 'nav.egg': 'Egg coffee', 'coffee.more': 'See how we make it →', 'nav.visit': 'How to get here',
     'hero.kicker': 'Café-museum · Nha Trang',
     'hero.title': 'A café-museum of art objects you cannot buy anywhere',
     'menu.tag': 'Café-museum · 100+ art objects',
@@ -28,7 +28,7 @@ window.TEM_I18N = {
   vi: {
     'nav.menu': 'Menu', 'nav.close': 'Đóng',
     'nav.home': 'Trang chủ', 'nav.objects': 'Bộ sưu tập', 'nav.week': 'Hiện vật của tuần', 'nav.wall': 'Bức tường',
-    'nav.videos': 'Video', 'nav.coffee': 'Cà phê', 'nav.visit': 'Đường đến TEM',
+    'nav.videos': 'Video', 'nav.coffee': 'Cà phê', 'nav.egg': 'Cà phê trứng', 'coffee.more': 'Xem cách chúng tôi pha →', 'nav.visit': 'Đường đến TEM',
     'hero.kicker': 'Cà phê bảo tàng · Nha Trang',
     'hero.title': 'Quán cà phê bảo tàng với những hiện vật không thể mua ở đâu khác',
     'menu.tag': 'Cà phê bảo tàng · 100+ hiện vật nghệ thuật',
