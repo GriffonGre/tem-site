@@ -71,18 +71,22 @@ window.TEM_OBJECTS = [
 ];
 
 window.TEM_VIDEOS = [
-  { src: 'assets/video/fly-1.mp4', poster: 'assets/video/fly-1.jpg', land: true,
-    title: { en: "The collector's corner", vi: 'Góc nhà sưu tầm' } },
-  { src: 'assets/video/fly-2.mp4', poster: 'assets/video/fly-2.jpg', land: true,
+  { src: 'assets/video/v-owl.mp4', poster: 'assets/video/v-owl.jpg', land: true,
     title: { en: 'The golden owl and friends', vi: 'Chú cú vàng và những người bạn' } },
-  { src: 'assets/video/fly-4.mp4', poster: 'assets/video/fly-4.jpg',
-    title: { en: 'Stamps under glass', vi: 'Tem dưới lớp kính' } },
-  { src: 'assets/video/fly-5.mp4', poster: 'assets/video/fly-5.jpg', land: true,
+  { src: 'assets/video/v-film-1.mp4', poster: 'assets/video/v-film-1.jpg', land: true,
+    title: { en: 'Lanterns covered in stamps', vi: 'Đèn lồng phủ tem' } },
+  { src: 'assets/video/v-puppets.mp4', poster: 'assets/video/v-puppets.jpg', land: true,
     title: { en: 'Water puppets', vi: 'Múa rối nước' } },
-  { src: 'assets/video/fly-6.mp4', poster: 'assets/video/fly-6.jpg', land: true,
+  { src: 'assets/video/v-film-3.mp4', poster: 'assets/video/v-film-3.jpg', land: true,
+    title: { en: 'The pink qilin', vi: 'Kỳ lân hồng' } },
+  { src: 'assets/video/v-film-4.mp4', poster: 'assets/video/v-film-4.jpg',
+    title: { en: 'Up the painted stairs', vi: 'Cầu thang và tranh' } },
+  { src: 'assets/video/v-resin.mp4', poster: 'assets/video/v-resin.jpg', land: true,
+    title: { en: 'Resin and stamps', vi: 'Resin và tem' } },
+  { src: 'assets/video/v-film-2.mp4', poster: 'assets/video/v-film-2.jpg', land: true,
     title: { en: 'The golden vessel', vi: 'Chiếc bình vàng' } },
-  { src: 'assets/video/fly-3.mp4', poster: 'assets/video/fly-3.jpg', land: true,
-    title: { en: 'Resin and stamps', vi: 'Resin và tem' } }
+  { src: 'assets/video/v-film-6.mp4', poster: 'assets/video/v-film-6.jpg',
+    title: { en: 'Embroidery and a cold drink', vi: 'Tranh thêu và ly nước mát' } }
 ];
 
 // Wall: drinks and corners of the café (photos from the owner)
