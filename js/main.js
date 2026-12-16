@@ -369,3 +369,46 @@
 
   addEventListener('load', () => ScrollTrigger.refresh());
 })();
+
+/* ---------------- LETTER: envelope with TEM stamp travels to 56 Dinh Cu ---------------- */
+(() => {
+  const sec = document.querySelector('.letter'); if (!sec || !window.gsap) return;
+  const path = sec.querySelector('.letter__path'), draw = sec.querySelector('.letter__draw');
+  const env = sec.querySelector('.letter__env'), envIn = sec.querySelector('.letter__envin');
+  const flap = sec.querySelector('.letter__flap'), card = sec.querySelector('.letter__card');
+  const caps = [...sec.querySelectorAll('.letter__caps li')], pms = [...sec.querySelectorAll('.pm')];
+  const L = path.getTotalLength(), stops = [0.02, 0.36, 0.7, 0.97];
+  draw.style.strokeDasharray = L; draw.style.strokeDashoffset = L;
+  gsap.set(pms, { scale: 1.8, opacity: 0, transformOrigin: 'center', transformBox: 'fill-box' });
+  gsap.set(card, { y: 40, opacity: 0 });
+  const hit = pms.map(() => false); let ang = 0, step = -1, open = false;
+  const place = (p) => {
+    const d = Math.min(L, Math.max(0, p * L));
+    const a = path.getPointAtLength(d), b = path.getPointAtLength(Math.min(L, d + 2));
+    let t = Math.atan2(b.y - a.y, b.x - a.x) * 57.3; t = t > 90 ? t - 180 : t < -90 ? t + 180 : t;
+    ang += (Math.max(-28, Math.min(28, t)) - ang) * .25;
+    env.setAttribute('transform', `translate(${a.x} ${a.y - 6})`);
+    envIn.setAttribute('transform', `rotate(${ang.toFixed(2)})`);
+    draw.style.strokeDashoffset = L - d;
+  };
+  place(0);
+  ScrollTrigger.create({ trigger: sec, start: 'top top', end: 'bottom bottom', scrub: true,
+    onUpdate: (st) => {
+      const p = Math.min(1, st.progress / .92); place(p);
+      stops.forEach((s, i) => {
+        const on = p >= s;
+        if (on !== hit[i]) { hit[i] = on;
+          gsap.to(pms[i], on ? { scale: 1, opacity: .95, rotation: i === 3 ? -14 : gsap.utils.random(-12, 12), duration: .35, ease: 'back.out(3)' }
+                             : { scale: 1.8, opacity: 0, duration: .25 });
+          if (on) gsap.fromTo(envIn, { scale: .9 }, { scale: 1, duration: .4, ease: 'elastic.out(1,.4)', transformOrigin: 'center', transformBox: 'fill-box' });
+        }
+      });
+      const k = stops.reduce((n, s, i) => p >= s ? i : n, 0);
+      if (k !== step) { step = k; caps.forEach((c, i) => c.classList.toggle('is-on', i === k)); }
+      const o = p >= .99;
+      if (o !== open) { open = o;
+        gsap.to(flap, { attr: { d: o ? 'M-52 -34 L0 -70 L52 -34Z' : 'M-52 -34 L0 6 L52 -34Z' }, duration: .5, ease: 'power2.inOut' });
+        gsap.to(card, { y: o ? 0 : 40, opacity: o ? 1 : 0, duration: .6, ease: 'power3.out' });
+      }
+    } });
+})();

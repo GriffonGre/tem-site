@@ -71,14 +71,8 @@ window.TEM_OBJECTS = [
 ];
 
 window.TEM_VIDEOS = [
-  { src: 'assets/video/review-painter.mp4', poster: 'assets/video/review-painter.jpg', sound: true,
-    title: { en: 'Mai Đại Lưu, painter from Hanoi', vi: 'Họa sĩ Mai Đại Lưu, Hà Nội' } },
-  { src: 'assets/video/review-tuan.mp4', poster: 'assets/video/review-tuan.jpg', sound: true,
-    title: { en: 'Anh Tuấn, 23 years in Russia', vi: 'Anh Tuấn, 23 năm ở Nga' } },
   { src: 'assets/video/fly-1.mp4', poster: 'assets/video/fly-1.jpg', land: true,
     title: { en: "The collector's corner", vi: 'Góc nhà sưu tầm' } },
-  { src: 'assets/video/review-egg.mp4', poster: 'assets/video/review-egg.jpg',
-    title: { en: 'Egg coffee, first sip', vi: 'Ngụm cà phê trứng đầu tiên' } },
   { src: 'assets/video/fly-2.mp4', poster: 'assets/video/fly-2.jpg', land: true,
     title: { en: 'The golden owl and friends', vi: 'Chú cú vàng và những người bạn' } },
   { src: 'assets/video/fly-4.mp4', poster: 'assets/video/fly-4.jpg',

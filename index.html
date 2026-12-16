@@ -67,7 +67,7 @@
     <li><a href="egg-coffee.html"><span data-i18n="nav.egg">Egg coffee</span></a></li>
     <li><a href="#coffee" data-link><span data-i18n="nav.coffee">Coffee</span></a></li>
     <li><a href="menu.html"><span data-i18n="nav.menu">Menu</span></a></li>
-    <li><a href="#visit" data-link><span data-i18n="nav.visit">How to get here</span></a></li>
+    <li><a href="#letter" data-link><span data-i18n="nav.visit">How to get here</span></a></li>
   </ul>
   <p class="menu__note" data-i18n="menu.note"></p>
   </div>
@@ -161,6 +161,61 @@
       <div class="menu-card__head"><h3 data-i18n="price.title"></h3><p data-i18n="price.note"></p></div>
       <div class="menu-card__grid" data-price-menu></div>
       <a class="btn btn--dark" href="menu.html"><span data-i18n="price.open"></span> →</a>
+    </div>
+  </section>
+
+  <!-- Letter journey: an envelope with TEM stamps travels to 56 Dinh Cu -->
+  <section class="letter" id="letter">
+    <div class="letter__stage">
+      <div class="letter__copy">
+        <p class="kicker" data-i18n="letter.kicker"></p>
+        <h2 data-i18n="letter.title"></h2>
+        <ol class="letter__caps">
+          <li class="is-on"><b>01</b><span data-i18n="letter.c1"></span></li>
+          <li><b>02</b><span data-i18n="letter.c2"></span></li>
+          <li><b>03</b><span data-i18n="letter.c3"></span></li>
+          <li><b>04</b><span data-i18n="letter.c4"></span></li>
+        </ol>
+        <div class="letter__card">
+          <p class="letter__to" data-i18n="letter.to"></p>
+          <p class="letter__addr">56 Định Cư · Phước Hải · Nha Trang</p>
+          <div class="btns"><a class="btn btn--cream js-maps" target="_blank" rel="noopener"><svg viewBox="0 0 24 24"><path d="M12 2a7 7 0 0 0-7 7c0 5 7 13 7 13s7-8 7-13a7 7 0 0 0-7-7zm0 9.5A2.5 2.5 0 1 1 12 6.5a2.5 2.5 0 0 1 0 5z"/></svg><span data-i18n="visit.maps"></span></a></div>
+        </div>
+      </div>
+      <svg class="letter__map" viewBox="0 0 600 900" preserveAspectRatio="xMidYMid meet" aria-hidden="true">
+        <defs>
+          <mask id="lmask"><path class="letter__draw" d="M470 110 C 430 240, 170 210, 160 340 S 450 470, 410 600 S 150 680, 240 745" fill="none" stroke="#fff" stroke-width="14"/></mask>
+          <pattern id="perf" width="6" height="6" patternUnits="userSpaceOnUse"><circle cx="3" cy="3" r="1.6" fill="#17382B"/></pattern>
+        </defs>
+        <g class="letter__streets" fill="none" stroke="#F2E6C2" stroke-opacity=".09" stroke-width="10" stroke-linecap="round">
+          <path d="M0 260 L600 300"/><path d="M0 520 L600 470"/><path d="M110 0 L80 900"/><path d="M330 0 L360 900"/><path d="M0 720 L600 760"/><path d="M520 300 L560 900"/>
+        </g>
+        <g class="letter__sea">
+          <path d="M600 0 L600 210 C 540 190, 520 120, 560 60 C 575 35, 580 15, 585 0Z" fill="#5CC8B0" fill-opacity=".16"/>
+          <path d="M548 70 q8 -6 16 0 t16 0 M540 100 q8 -6 16 0 t16 0 M548 130 q8 -6 16 0 t16 0" fill="none" stroke="#5CC8B0" stroke-opacity=".6" stroke-width="2"/>
+          <text x="590" y="186" text-anchor="end" class="letter__lbl" data-i18n="letter.sea"></text>
+        </g>
+        <path class="letter__path" d="M470 110 C 430 240, 170 210, 160 340 S 450 470, 410 600 S 150 680, 240 745" fill="none" stroke="#C68B52" stroke-width="4" stroke-dasharray="2 12" stroke-linecap="round" mask="url(#lmask)"/>
+        <g class="letter__home" transform="translate(240 835)">
+          <circle r="54" fill="#F2E6C2" fill-opacity=".08"/>
+          <circle r="34" fill="#F2E6C2"/>
+          <image href="assets/logo-green.png" x="-24" y="-24" width="48" height="48"/>
+        </g>
+        <g class="pm" data-at="0" transform="translate(360 150)"><circle r="40"/><circle r="33"/><path d="M-60 -8 h28 M-60 0 h28 M-60 8 h28"/><text y="-6">NHA TRANG</text><text y="9" class="pm__d" data-i18n="letter.p1"></text></g>
+        <g class="pm" data-at="1" transform="translate(70 380)"><circle r="40"/><circle r="33"/><path d="M42 -8 h28 M42 0 h28 M42 8 h28"/><text y="-6">PHƯỚC HẢI</text><text y="9" class="pm__d" data-i18n="letter.p2"></text></g>
+        <g class="pm" data-at="2" transform="translate(500 620)"><circle r="40"/><circle r="33"/><path d="M-70 -8 h28 M-70 0 h28 M-70 8 h28"/><text y="-6">ĐỊNH CƯ</text><text y="9" class="pm__d">56</text></g>
+        <g class="pm pm--big" data-at="3" transform="translate(420 790) rotate(-14)"><circle r="58"/><circle r="49"/><text y="-8" data-i18n="letter.p4"></text><text y="14" class="pm__d">TEM · 56</text></g>
+        <g class="letter__env">
+          <g class="letter__envin">
+            <rect x="-52" y="-34" width="104" height="68" rx="4" fill="#F4E4C8"/>
+            <path class="letter__flapb" d="M-52 34 L0 -2 L52 34" fill="none" stroke="#E3C398" stroke-width="2"/>
+            <rect x="-44" y="10" width="40" height="3" rx="1.5" fill="#6E4A33" opacity=".55"/>
+            <rect x="-44" y="18" width="28" height="3" rx="1.5" fill="#6E4A33" opacity=".35"/>
+            <g transform="translate(22 -26)"><rect x="-2" y="-2" width="30" height="34" fill="url(#perf)"/><rect width="26" height="30" fill="#17382B"/><image href="assets/logo-cream.png" x="3" y="5" width="20" height="20"/></g>
+            <path class="letter__flap" d="M-52 -34 L0 6 L52 -34Z" fill="#E3C398"/>
+          </g>
+        </g>
+      </svg>
     </div>
   </section>
 
