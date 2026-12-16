@@ -54,6 +54,15 @@
     field.appendChild(el);
   });
 
+  // intro stack: three stamps at different depths
+  const stack = $('[data-intro-stack]');
+  [{ i: 2, x: '4%', y: '6%', w: '52%', ar: '3/4', s: .6, r: -6 },
+   { i: 6, x: '42%', y: '30%', w: '50%', ar: '4/5', s: 1.3, r: 5 },
+   { i: 4, x: '14%', y: '58%', w: '36%', ar: '1/1', s: 2, r: -3 }].forEach(c => {
+    const o = OBJ[c.i % OBJ.length];
+    stack.insertAdjacentHTML('beforeend', `<div class="st" data-speed="${c.s}" style="--x:${c.x};--y:${c.y};--w:${c.w};--ar:${c.ar};rotate:${c.r}deg"><div class="stamp"><img src="${o.img}" alt="" loading="lazy"></div><span class="cap">No. ${o.no}</span></div>`);
+  });
+
   // atlas cards
   const track = $('[data-atlas]');
   const widths = ['clamp(240px,24vw,380px)', 'clamp(280px,30vw,460px)', 'clamp(220px,20vw,320px)'];
@@ -226,6 +235,18 @@
     const nx = gsap.utils.clamp(-1, 1, e.gamma / 30) / 2, ny = gsap.utils.clamp(-1, 1, (e.beta - 45) / 30) / 2;
     heroObjs.forEach(el => { const d = +el.dataset.depth; el._qx(-nx * 50 * d); el._qy(-ny * 50 * d); });
   });
+
+  /* ---------------- INTRO: marquee, stacked stamps, postmark ---------------- */
+  const introST = { trigger: '.intro', start: 'top bottom', end: 'bottom top', scrub: true };
+  gsap.fromTo('.intro__marquee span', { xPercent: 0 }, { xPercent: -45, ease: 'none', scrollTrigger: introST });
+  $$('.intro__stack .st').forEach(el => {
+    const sp = +el.dataset.speed;
+    const amp = desktop.matches ? 160 : 50;
+    gsap.fromTo(el, { y: amp * sp }, { y: -amp * sp, ease: 'none', scrollTrigger: introST });
+    gsap.from($('.stamp', el), { scale: .7, rotate: sp * 10, opacity: 0, duration: 1.4, ease: 'expo.out',
+      scrollTrigger: { trigger: '.intro__stack', start: 'top 85%' } });
+  });
+  gsap.fromTo('.postmark', { rotate: -90, y: 80 }, { rotate: 200, y: -120, ease: 'none', scrollTrigger: introST });
 
   /* ---------------- ATLAS: pinned horizontal scroll with inner parallax ---------------- */
   const mm = gsap.matchMedia();
