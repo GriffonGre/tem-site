@@ -289,6 +289,17 @@
     .to('.week__caption', { opacity: 1, y: 0, duration: .4 }, .7)
     .to({}, { duration: .3 });
 
+  /* ---------------- ROUTE: draw the path and drop the cards in ---------------- */
+  (() => {
+    const path = $('.route__line path'); if (!path) return;
+    const len = path.getTotalLength();
+    gsap.set(path, { strokeDasharray: '2 12', clipPath: 'inset(0 100% 0 0)' });
+    gsap.to(path, { clipPath: 'inset(0 0% 0 0)', ease: 'none',
+      scrollTrigger: { trigger: '.route__track', start: 'top 80%', end: 'bottom 60%', scrub: true } });
+    gsap.from('.route__steps li', { y: 80, opacity: 0, rotate: (i) => i % 2 ? 6 : -6, stagger: .15, duration: 1, ease: 'power3.out',
+      scrollTrigger: { trigger: '.route__track', start: 'top 75%' } });
+  })();
+
   /* ---------------- WALL: columns at different speeds ---------------- */
   $$('.wall__col').forEach(col => {
     const s = +col.dataset.speed;
