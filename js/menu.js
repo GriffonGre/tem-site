@@ -35,7 +35,13 @@
     const stage = $('.q-album__stage'); stage.innerHTML = '<div class="q-book" data-book></div>';
     const book = $('[data-book]');
     const n2 = i => String(i + 1).padStart(2, '0');
-    const pages = [`<div class="pg pg--cover" data-density="hard"><div class="pg__in"><img class="pg__logo" src="assets/logo-cream.png" alt="TEM"><span class="pg__rule"></span><h2>${esc(T[lang].cover)}</h2><p>Café-museum · Nha Trang</p><i class="pg__seal">56</i></div></div>`];
+    // real stamps cut from the TEM collection photos: [file, left%, top%, width%, rotate]
+    const ST = [['machin2',-5,-4,27,-9],['somalia',19,-6,26,7],['canada',41,-3,33,-4],['redq',70,-5,34,10],
+      ['flowers',-7,17,24,5],['king',-6,44,25,-8],['ship',-9,70,33,6],['norge',8,85,33,-6],
+      ['austral',80,15,26,-7],['twenty',76,43,31,9],['machin',80,64,25,-4],['canada',63,86,34,5],['somalia',38,88,25,-3],
+      ['king',29,-7,16,14],['flowers',62,-8,14,-12]];
+    const stamps = (list) => `<div class="pg__stamps" aria-hidden="true">${list.map(([f, x, y, w, r], k) => `<img src="assets/stamps/${f}.webp" alt="" style="left:${x}%;top:${y}%;width:${w}%;--r:${r}deg;--d:${k * 60}ms">`).join('')}</div>`;
+    const pages = [`<div class="pg pg--cover pg--stamped" data-density="hard">${stamps(ST)}<div class="pg__in"><img class="pg__logo" src="assets/logo-cream.png" alt="TEM"><span class="pg__rule"></span><h2>${esc(T[lang].cover)}</h2><p>Café-museum · Nha Trang</p><i class="pg__seal">56</i></div></div>`];
     M.forEach((g, i) => {
       pages.push(`<div class="pg pg--photo"><div class="pg__in"><b class="pg__no">${n2(i)}</b><figure class="pg__stamp"><img src="${CAT_IMG[i % CAT_IMG.length]}" alt=""><span class="pg__corner pg__corner--a"></span><span class="pg__corner pg__corner--b"></span></figure><h3>${esc(tx(g.t))}</h3><span class="pg__pm">TEM · ${n2(i)}</span></div></div>`);
       pages.push(`<div class="pg pg--list"><div class="pg__in"><h4>${esc(tx(g.t))}</h4><ul>${g.items.map(([n, p, href]) => {
@@ -43,7 +49,7 @@
         const nmh = href ? `<a href="${href}">${esc(nm(n))}</a>` : esc(nm(n));
         return `<li><span>${nmh}</span><i></i><b>${price}</b></li>`; }).join('')}</ul><span class="pg__folio">${n2(i)}</span></div></div>`);
     });
-    pages.push(`<div class="pg pg--cover pg--back" data-density="hard"><div class="pg__in"><img class="pg__logo" src="assets/logo-cream.png" alt=""><p>${esc(T[lang].back)}</p><p class="pg__addr">56 Định Cư · Nha Trang</p></div></div>`);
+    pages.push(`<div class="pg pg--cover pg--back pg--stamped" data-density="hard">${stamps(ST.slice(0, 13).reverse().map(([f, x, y, w, r]) => [f, 100 - x - w, y, w, -r]))}<div class="pg__in"><img class="pg__logo" src="assets/logo-cream.png" alt=""><p>${esc(T[lang].back)}</p><p class="pg__addr">56 Định Cư · Nha Trang</p></div></div>`);
     book.innerHTML = pages.join('');
     const W = Math.min(470, Math.max(280, Math.round((stage.clientWidth || 360) * (innerWidth < 760 ? .96 : .46))));
     flip = new St.PageFlip(book, { width: W, height: Math.round(W * 1.38), size: 'fixed', showCover: true, usePortrait: true, mobileScrollSupport: true, maxShadowOpacity: .55, flippingTime: 900, drawShadow: true, autoSize: true });
@@ -51,9 +57,12 @@
     $('[data-chips]').innerHTML = M.map((g, i) => `<button data-p="${1 + i * 2}">${esc(tx(g.t))}</button>`).join('');
     const total = flip.getPageCount(), cnt = $('[data-count]');
     const mark = () => { const c = flip.getCurrentPageIndex(); if (cnt) cnt.textContent = (c + 1) + ' / ' + total; $$('[data-chips] button').forEach(b => { const p = +b.dataset.p; b.classList.toggle('on', c === p || c === p + 1); }); };
-    flip.on('flip', mark); mark();
+    const center = () => { const c = flip.getCurrentPageIndex(), land = flip.getOrientation && flip.getOrientation() === 'landscape';
+      book.style.transform = !land ? '' : c === 0 ? 'translateX(-25%)' : c >= total - 1 ? 'translateX(25%)' : ''; };
+    book.style.transition = 'transform .9s cubic-bezier(.3,.7,.2,1)';
+    flip.on('flip', () => { mark(); center(); }); flip.on('changeOrientation', center); mark(); center();
     $$('[data-chips] button').forEach(b => b.onclick = () => flip.flip(+b.dataset.p));
-    if (!window.__albumOpened) new IntersectionObserver((es, o) => es.forEach(e => { if (e.isIntersecting) { o.disconnect(); window.__albumOpened = 1; setTimeout(() => flip && flip.getCurrentPageIndex() === 0 && flip.flipNext(), 900); } }), { threshold: .6 }).observe(stage);
+    if (!window.__albumOpened) new IntersectionObserver((es, o) => es.forEach(e => { if (e.isIntersecting) { o.disconnect(); window.__albumOpened = 1; $('.q-album').classList.add('in'); setTimeout(() => flip && flip.getCurrentPageIndex() === 0 && flip.flipNext(), 2600); } }), { threshold: .6 }).observe(stage);
   };
   $('[data-prev]') && ($('[data-prev]').onclick = () => flip && flip.flipPrev());
   $('[data-next]') && ($('[data-next]').onclick = () => flip && flip.flipNext());
