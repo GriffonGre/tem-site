@@ -74,7 +74,7 @@
     if (desktop.matches) a.style.marginTop = (i % 2 ? '12vh' : '-10vh');
     a.dataset.depth = o.depth;
     a.innerHTML = `<span class="card__no">${o.no}</span>
-      <div class="card__stamp stamp"><img class="card__img" src="${o.img}" alt="" loading="lazy"></div>
+      <div class="card__stamp stamp"><img class="card__img" src="${o.img}" data-hd="${o.img.replace('objects/', 'objects/hd/')}" alt="" loading="lazy"></div>
       <h3 data-obj-title="${i}"></h3><p data-obj-text="${i}"></p>`;
     track.appendChild(a);
   });
@@ -100,7 +100,7 @@
   // videos
   const vrow = $('[data-videos]');
   VID.forEach((v, i) => {
-    vrow.insertAdjacentHTML('beforeend', `<figure class="vid">
+    vrow.insertAdjacentHTML('beforeend', `<figure class="vid${v.land ? ' vid--land' : ''}">
       <div class="vid__frame stamp"><video src="${v.src}" poster="${v.poster}" muted loop playsinline preload="none"></video>
       <span class="vid__play"><svg width="18" height="18" viewBox="0 0 18 18"><path d="M4 2l12 7-12 7z" fill="currentColor"/></svg></span></div>
       <h3 data-vid-title="${i}"></h3></figure>`);
@@ -304,6 +304,32 @@
     onEnter: b => gsap.from(b, { y: 24, opacity: 0, scale: .96, stagger: .07, duration: .7, ease: 'back.out(1.6)' }) });
   gsap.from('.vmap__pin', { y: -60, opacity: 0, duration: .9, ease: 'bounce.out', scrollTrigger: { trigger: '.visit__map', start: 'top 75%' } });
   gsap.from('.vmap__route', { strokeDashoffset: 300, opacity: 0, duration: 1.6, ease: 'power2.out', scrollTrigger: { trigger: '.visit__map', start: 'top 75%' } });
+
+  /* ---------------- LIGHTBOX: full-screen, high-res, tap to zoom ---------------- */
+  (() => {
+    const lb = document.createElement('div');
+    lb.className = 'lb';
+    lb.innerHTML = '<button class="lb__x" aria-label="Close">×</button><div class="lb__stage"><img alt=""></div><p class="lb__cap"></p>';
+    document.body.appendChild(lb);
+    const img = lb.querySelector('img'), cap = lb.querySelector('.lb__cap');
+    let zoom = false;
+    const close = () => { lb.classList.remove('on'); zoom = false; img.style.transform = ''; lenis && lenis.start && lenis.start(); };
+    $$('.card').forEach(c => c.addEventListener('click', () => {
+      const im = $('.card__img', c);
+      img.src = im.src; const hd = new Image(); hd.onload = () => { img.src = hd.src; }; hd.src = im.dataset.hd;
+      cap.textContent = ($('h3', c).textContent || '') + ' · No. ' + ($('.card__no', c).textContent || '');
+      lb.classList.add('on'); lenis && lenis.stop && lenis.stop();
+    }));
+    img.addEventListener('click', e => {
+      zoom = !zoom;
+      if (zoom) { const r = img.getBoundingClientRect(); img.style.transformOrigin = ((e.clientX - r.left) / r.width * 100) + '% ' + ((e.clientY - r.top) / r.height * 100) + '%'; img.style.transform = 'scale(2.4)'; }
+      else img.style.transform = '';
+    });
+    img.addEventListener('mousemove', e => { if (!zoom) return; const r = img.getBoundingClientRect(); img.style.transformOrigin = ((e.clientX - r.left) / r.width * 100) + '% ' + ((e.clientY - r.top) / r.height * 100) + '%'; });
+    lb.querySelector('.lb__x').addEventListener('click', close);
+    lb.addEventListener('click', e => { if (e.target === lb || e.target.classList.contains('lb__stage')) close(); });
+    addEventListener('keydown', e => { if (e.key === 'Escape') close(); });
+  })();
 
   /* ---------------- WALL: columns at different speeds ---------------- */
   $$('.wall__col').forEach(col => {

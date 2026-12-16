@@ -71,9 +71,20 @@ window.TEM_OBJECTS = [
 ];
 
 window.TEM_VIDEOS = [
+  { src: 'assets/video/fly-1.mp4', poster: 'assets/video/fly-1.jpg', land: true,
+    title: { en: "The collector's corner", vi: 'Góc nhà sưu tầm' } },
   { src: 'assets/video/review-egg.mp4', poster: 'assets/video/review-egg.jpg',
-    title: { en: 'Egg coffee, first sip', vi: 'Ngụm cà phê trứng đầu tiên' } }
-
+    title: { en: 'Egg coffee, first sip', vi: 'Ngụm cà phê trứng đầu tiên' } },
+  { src: 'assets/video/fly-2.mp4', poster: 'assets/video/fly-2.jpg', land: true,
+    title: { en: 'The golden owl and friends', vi: 'Chú cú vàng và những người bạn' } },
+  { src: 'assets/video/fly-4.mp4', poster: 'assets/video/fly-4.jpg',
+    title: { en: 'Stamps under glass', vi: 'Tem dưới lớp kính' } },
+  { src: 'assets/video/fly-5.mp4', poster: 'assets/video/fly-5.jpg', land: true,
+    title: { en: 'Water puppets', vi: 'Múa rối nước' } },
+  { src: 'assets/video/fly-6.mp4', poster: 'assets/video/fly-6.jpg', land: true,
+    title: { en: 'The golden vessel', vi: 'Chiếc bình vàng' } },
+  { src: 'assets/video/fly-3.mp4', poster: 'assets/video/fly-3.jpg', land: true,
+    title: { en: 'Resin and stamps', vi: 'Resin và tem' } }
 ];
 
 // Wall: drinks and corners of the café (photos from the owner)
