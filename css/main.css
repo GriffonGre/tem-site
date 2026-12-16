@@ -341,3 +341,13 @@ body.is-locked{overflow:hidden}
 .visit__map:hover .vmap__cta{transform:translateY(-3px)}
 @media (max-width:760px){.btns .btn{flex:0 0 auto}.visit__map{min-height:72vw;margin:0 var(--pad) 40px;border-radius:18px}}
 @media (prefers-reduced-motion:reduce){.btn--cream,.vmap__pin i{animation:none}}
+
+/* ===== polish pass: fine perforation, depth, unified controls ===== */
+.stamp{--hole:4px !important}
+
+.coffee__list li{background:linear-gradient(160deg,#21473a,#17382b 60%,#122e23);box-shadow:0 30px 60px -30px #17382baa}
+.coffee__list li>div,.coffee__list li>a>div{outline:1px solid #f2e6c22e;outline-offset:-10px}
+.coffee__list b{font-size:44px;opacity:.9}
+.coffee,.atlas,.route{background:radial-gradient(80% 60% at 85% 0%,#fff6e2 0%,transparent 60%),radial-gradient(90% 70% at 0% 100%,#d9b48a55 0%,transparent 60%),linear-gradient(180deg,var(--milk),var(--latte))}
+.intro,.visit,.wall,.videos,.foot{background:radial-gradient(70% 50% at 80% 10%,#2a5a4699 0%,transparent 70%),radial-gradient(60% 50% at 10% 90%,#0e241b 0%,transparent 70%),var(--green)}
+.menu-card{background:linear-gradient(180deg,#fffaf0,#fbf1dd);box-shadow:0 40px 80px -40px #6e4a3366;border:0}

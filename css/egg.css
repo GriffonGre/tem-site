@@ -121,3 +121,27 @@ h2{font-size:clamp(30px,4.6vw,66px);max-width:18ch}
 .e-price b{font-family:var(--f-head,Unbounded),sans-serif;font-size:22px}
 .e-price span{font-size:12px;letter-spacing:.14em}
 .e-price--dark{color:var(--green);border-color:var(--green);margin:0 0 26px}
+
+/* ===== polish pass: fine perforation, depth, unified controls ===== */
+.stamp{--hole:4px !important}
+
+.bar::before{background:rgba(23,56,43,.84);-webkit-backdrop-filter:blur(14px);backdrop-filter:blur(14px)}
+.pill{display:inline-flex;align-items:center;gap:6px;letter-spacing:.02em;background:transparent;color:var(--cream);border:1px solid #f2e6c266;padding:9px 14px 9px 10px}
+.zalo-fab{background:var(--cream);color:var(--green);display:inline-flex;align-items:center;gap:8px;border:1px solid #17382b22;box-shadow:0 12px 30px -8px #0007}
+.zalo-fab::before{content:"";width:9px;height:9px;border-radius:50%;background:#0068FF;box-shadow:0 0 0 3px #0068ff33}
+/* ingredients: compact rich rows */
+.e-ing{grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr));gap:12px}
+.e-ing li{-webkit-mask:none !important;mask:none !important;padding:0 !important;background:linear-gradient(135deg,#f2e6c214,#f2e6c205);border:1px solid #f2e6c22a;border-radius:18px;color:var(--cream);transition:transform .4s,border-color .4s}
+.e-ing li:hover{transform:translateY(-3px);border-color:var(--yolk)}
+.e-ing li>div{min-height:0 !important;flex-direction:row !important;align-items:center;gap:18px;padding:18px 20px !important}
+.e-ing .ico{flex:none;width:58px !important;height:58px !important;margin:0 !important;padding:13px;border-radius:50%;background:var(--cream);box-shadow:0 10px 24px -8px #0008}
+.e-ing h3{margin:0 !important;font-size:18px}
+.e-ing p{margin-top:4px !important}
+.e-process__frame{--hole:5px !important}
+.btn{display:inline-flex;align-items:center;gap:8px;white-space:nowrap;transition:transform .3s,background .3s,color .3s}
+.btn:hover{transform:translateY(-2px)}
+@media (max-width:560px){.btn{padding:12px 16px;font-size:13px}.zalo-fab{right:14px;bottom:14px;padding:11px 16px;font-size:13px}}
+.e-ing h3,.e-ing p{color:var(--cream)}
+.e-ing li>div{display:grid !important;grid-template-columns:58px 1fr;column-gap:18px;row-gap:2px;align-items:center}
+.e-ing .ico{grid-row:span 2;color:var(--green)}
+.e-ing h3{align-self:end}.e-ing p{align-self:start}
