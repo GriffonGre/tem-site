@@ -12,10 +12,10 @@
       back: 'Museum', kicker: 'TEM · Signature drink', title1: 'Egg coffee', title2: 'Cà phê trứng',
       sub: 'Golden egg cream whipped by hand over strong Vietnamese coffee. A Hanoi recipe, made slowly in Nha Trang.',
       scroll: 'Scroll to brew',
-      'story.k': 'Hanoi, 1946', 'story.h': 'Born from a shortage of milk',
-      'story.p1': 'In 1946 fresh milk was scarce in Hanoi. A bartender at the Metropole hotel, Nguyễn Văn Giảng, whipped egg yolk with sugar instead, and the city fell in love.',
-      'story.p2': 'Eighty years later we make it the same way: by hand, cup by cup, and serve it among our art objects.',
-      f1: 'the year egg coffee was born in Hanoi', f2: 'fresh egg yolk in every cup', f3: 'layers: dark coffee and golden cream',
+      'story.k': 'Vietnam, 1940s', 'story.h': 'Born when milk was a luxury',
+      'story.p1': 'Vietnamese egg coffee was created in the 1940s, when fresh milk was expensive. Baristas ingeniously whipped egg yolks to replace the milk froth. It became an icon of Hanoi and of Vietnamese coffee, a drink every visitor wants to taste.',
+      'story.p2': 'It shows the Vietnamese spirit of creativity and resilience. We make it the same way: by hand, cup by cup, among our art objects.',
+      f1: 'the decade egg coffee was born', f2: 'fresh egg yolk in every cup', f3: 'layers: dark coffee and golden cream',
       steps: [
         ['Separate the yolk', 'Only the yolk of a fresh egg. The white stays out.'],
         ['Warm bath', 'The cup sits in hot water so the cream stays warm to the last sip.'],
@@ -24,20 +24,21 @@
         ['Layer', 'Strong coffee first, then the cream floats on top.'],
         ['Serve', 'Straight to your table, still warm.']
       ],
-      'recipe.k': 'What is inside', 'recipe.h': 'Four things, done with care',
-      ing: [['Fresh egg yolk', 'The heart of the cream.'], ['Condensed milk', 'Sweetness and body.'], ['Vietnamese coffee', 'Strong and dark, under the cream.'], ['Hot water bath', 'Keeps every layer warm.']],
+      'recipe.k': 'What makes it sing', 'recipe.h': 'Egg cream, coffee and perfect timing',
+      ing: [['Luscious egg cream', 'Real fresh eggs, never powder. Rich, fragrant, soft as a cloud.'], ['Vietnamese beans', 'Hand-picked and roasted to bring out chocolate and caramel.'], ['Perfect timing', 'Whipped just long enough to turn pale, thick and silky.'], ['Warm water bath', 'Served in hot water so the aroma blossoms and the taste lingers.']],
       taste: 'Tastes like tiramisu in a cup: warm, sweet, velvety on top and bold underneath.',
       'review.k': 'Guests say', 'review.h': 'Come and try it among a hundred art objects',
+      'enjoy.k': 'How to enjoy it', 'enjoy.h': 'Three moves, ten minutes', 'e1': 'Taste a little custard on top if you like. Then place the spoon on the bottom of the cup.', 'e2': 'Scoop from the bottom up, bringing the coffee and the floating custard together.', 'e3': 'Enjoy it within 10 minutes for the best taste.',
       'cta.map': 'How to get here', 'cta.zalo': 'Message on Zalo', 'cta.museum': 'See the museum'
     },
     vi: {
       back: 'Bảo tàng', kicker: 'TEM · Đồ uống đặc trưng', title1: 'Cà phê trứng', title2: 'Egg coffee',
       sub: 'Lớp kem trứng vàng óng đánh tay trên nền cà phê Việt đậm đà. Công thức Hà Nội, pha chậm rãi tại Nha Trang.',
       scroll: 'Cuộn để pha',
-      'story.k': 'Hà Nội, 1946', 'story.h': 'Ra đời từ lúc thiếu sữa',
-      'story.p1': 'Năm 1946 sữa tươi khan hiếm ở Hà Nội. Người pha chế Nguyễn Văn Giảng ở khách sạn Metropole đã đánh lòng đỏ trứng với đường để thay sữa, và cả thành phố yêu nó.',
-      'story.p2': 'Tám mươi năm sau, chúng tôi vẫn làm theo cách ấy: bằng tay, từng ly một, và phục vụ giữa những hiện vật nghệ thuật.',
-      f1: 'năm cà phê trứng ra đời ở Hà Nội', f2: 'lòng đỏ trứng tươi trong mỗi ly', f3: 'lớp: cà phê đậm và kem vàng',
+      'story.k': 'Việt Nam, thập niên 1940', 'story.h': 'Ra đời khi sữa tươi đắt đỏ',
+      'story.p1': 'Cà phê trứng Việt Nam ra đời từ những năm 1940, khi sữa tươi đắt đỏ, người làm cà phê sáng tạo bằng cách đánh bông lòng đỏ trứng gà để thay thế bọt sữa. Cà phê trứng trở thành thức uống biểu tượng của Hà Nội và cà phê Việt Nam.',
+      'story.p2': 'Món uống thể hiện phẩm chất sáng tạo và vượt khó của người Việt. Chúng tôi vẫn làm như thế: bằng tay, từng ly một, giữa những hiện vật nghệ thuật.',
+      f1: 'thập niên cà phê trứng ra đời', f2: 'lòng đỏ trứng tươi trong mỗi ly', f3: 'lớp: cà phê đậm và kem vàng',
       steps: [
         ['Tách lòng đỏ', 'Chỉ dùng lòng đỏ của trứng tươi.'],
         ['Ngâm nước nóng', 'Ly được đặt trong nước nóng để kem ấm đến ngụm cuối.'],
@@ -46,10 +47,11 @@
         ['Xếp lớp', 'Cà phê đậm ở dưới, kem trứng nổi bên trên.'],
         ['Phục vụ', 'Mang ngay đến bàn bạn khi còn ấm.']
       ],
-      'recipe.k': 'Bên trong có gì', 'recipe.h': 'Bốn thứ, làm thật chu đáo',
-      ing: [['Lòng đỏ trứng tươi', 'Linh hồn của lớp kem.'], ['Sữa đặc', 'Ngọt và sánh.'], ['Cà phê Việt', 'Đậm và sẫm, nằm dưới lớp kem.'], ['Ngâm nước nóng', 'Giữ ấm từng lớp.']],
+      'recipe.k': 'Bí quyết', 'recipe.h': 'Kem trứng, cà phê và thời gian hoàn hảo',
+      ing: [['Kem trứng', 'Từ trứng gà tươi, không phải bột trứng. Thơm ngậy, không tanh, mịn như nhung.'], ['Cà phê Việt', 'Hạt đặc sản tuyển chọn, rang mộc vừa để nổi hương chocolate, caramel.'], ['Thời gian hoàn hảo', 'Đánh vừa đủ để kem bông, sánh và mịn.'], ['Bát nước nóng', 'Phục vụ trong nước nóng để hương thơm tỏa ra và vị ngọt lưu lâu.']],
       taste: 'Vị như tiramisu trong ly: ấm, ngọt, mịn như nhung ở trên và đậm đà ở dưới.',
       'review.k': 'Khách nói gì', 'review.h': 'Đến thưởng thức giữa hơn trăm hiện vật nghệ thuật',
+      'enjoy.k': 'Cách thưởng thức', 'enjoy.h': 'Ba bước, mười phút', 'e1': 'Bạn có thể nếm một chút kem trứng trên bề mặt nếu thích. Sau đó hãy đặt thìa xuống đáy cốc.', 'e2': 'Xúc thìa từ dưới lên, mang theo cà phê và kem trứng bồng bềnh phía trên.', 'e3': 'Thưởng thức ly cà phê trứng trong vòng 10 phút sẽ ngon nhất.',
       'cta.map': 'Đường đến TEM', 'cta.zalo': 'Nhắn Zalo', 'cta.museum': 'Xem bảo tàng'
     }
   };
@@ -69,7 +71,7 @@
     $$('[data-t]').forEach(e => { const v = L[e.dataset.t]; if (typeof v === 'string') e.textContent = v; });
     $('.e-steps').innerHTML = L.steps.map((s, i) => `<li><b>0${i + 1}</b><h3></h3><p></p></li>`).join('');
     $$('.e-steps li').forEach((li, i) => { $('h3', li).textContent = L.steps[i][0]; $('p', li).textContent = L.steps[i][1]; });
-    $('.e-ing').innerHTML = L.ing.map((x, i) => `<li class="stamp"><div><img class="ico" src="assets/egg/ing-${['yolk','milk','coffee','bath'][i]}.jpg" alt="" loading="lazy"><h3></h3><p></p></div></li>`).join('');
+    $('.e-ing').innerHTML = L.ing.map((x, i) => `<li class="stamp"><div><img class="ico" src="assets/egg/ing-${['yolk','coffee','milk','bath'][i]}.jpg" alt="" loading="lazy"><h3></h3><p></p></div></li>`).join('');
     $$('.e-ing li').forEach((li, i) => { $('h3', li).textContent = L.ing[i][0]; $('p', li).textContent = L.ing[i][1]; });
     const q = $('.e-taste__q'); q.innerHTML = q.textContent.split(' ').map(w => `<span class="w">${w}</span>`).join(' ');
     $$('.lang button').forEach(b => b.classList.toggle('is-on', b.dataset.lang === lang));
@@ -139,7 +141,7 @@
 
   /* ---------- story ---------- */
   gsap.fromTo('.e-story__year', { xPercent: 20 }, { xPercent: -20, ease: 'none', scrollTrigger: { trigger: '.e-story', start: 'top bottom', end: 'bottom top', scrub: true } });
-  $$('[data-count]').forEach(b => gsap.fromTo(b, { textContent: 0 }, { textContent: +b.dataset.count, snap: { textContent: 1 }, duration: 1.8, ease: 'power3.out', scrollTrigger: { trigger: b, start: 'top 85%' } }));
+  $$('[data-count]').forEach(b => { const o = { v: 0 }, suf = b.dataset.suffix || ''; gsap.to(o, { v: +b.dataset.count, duration: 1.8, ease: 'power3.out', onUpdate: () => b.textContent = Math.round(o.v) + suf, scrollTrigger: { trigger: b, start: 'top 85%' } }); });
   gsap.from('.e-story__body > *', { y: 40, opacity: 0, stagger: .1, duration: 1, ease: 'expo.out', scrollTrigger: { trigger: '.e-story__body', start: 'top 80%' } });
 
   /* ---------- recipe ---------- */
