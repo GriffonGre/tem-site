@@ -37,3 +37,16 @@
 .q-foot p{opacity:.8}
 .q-foot__addr{font-size:14px;margin-top:6px}
 @media (max-width:560px){.q-tabs{top:58px}.q-name{font-size:16px}.q-thumb{width:48px;height:48px}}
+
+/* animation polish */
+.q-cat__band h2{perspective:600px}
+.q-w{display:inline-block;white-space:nowrap}
+.q-cat__band h2 .q-w>div{display:inline-block}
+@media (prefers-reduced-motion:no-preference){.q-item{opacity:0}}
+.q-item>a,.q-item:not(:has(a)){transition:background .35s,transform .35s var(--ease)}
+.q-item>a:active,.q-item:not(:has(a)):active{transform:scale(.98);background:#f2e6c20d}
+@media (hover:hover){.q-item:hover .q-thumb{transform:rotate(-8deg) scale(1.08)}.q-item:hover>a,.q-item:not(:has(a)):hover{background:#f2e6c20a}}
+.q-thumb{transition:transform .5s cubic-bezier(.34,1.56,.64,1)}
+.q-price{display:inline-block}
+.q-tabs a{transition:background .4s,color .4s,border-color .4s,box-shadow .4s}
+.q-tabs a.on{box-shadow:0 8px 24px -8px #c68b5299}
