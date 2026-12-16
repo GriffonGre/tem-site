@@ -615,3 +615,10 @@ html.mapx-on .zalo-fab{opacity:0;pointer-events:none}
 .act--map{width:100%;text-align:left;font:inherit;cursor:pointer}
 .letter__card .js-mapx{margin-top:14px;border:0;cursor:pointer;font:inherit}
 @media (max-width:760px){.mapx__ctl button{width:48px;height:48px}.tmk__ph img{width:70px;height:80px}}
+/* videos: one even row height on desktop, no empty band under landscape cards */
+@media (min-width:761px){
+  .videos{padding:13vh 0 10vh}
+  .vid{width:auto}
+  .vid .vid__frame{height:min(54vh,480px);aspect-ratio:auto;width:calc(min(54vh,480px)*9/16)}
+  .vid--land .vid__frame{width:calc(min(54vh,480px)*16/9)}
+}

@@ -283,9 +283,9 @@
 
   /* ---------------- WEEK: clip-path zoom ---------------- */
   gsap.timeline({ scrollTrigger: { trigger: '.week', start: 'top top', end: 'bottom bottom', scrub: 1 } })
-    .to('.week__frame', { clipPath: 'inset(0% 0% 0% 0% round 0px)', ease: 'power2.inOut', duration: 1 })
+    .fromTo('.week__frame', { clipPath: 'inset(30% 36% 30% 36% round 6px)' }, { clipPath: 'inset(0% 0% 0% 0% round 0px)', ease: 'power2.inOut', duration: 1 })
     .to('.week__frame img', { scale: 1, ease: 'none', duration: 1 }, 0)
-    .to('.week__caption', { opacity: 1, y: 0, duration: .4 }, .7)
+    .to('.week__caption', { opacity: 1, y: 0, duration: .4 }, .35)
     .to({}, { duration: .3 });
 
   /* ---------------- ROUTE: draw the path and drop the cards in ---------------- */
@@ -423,3 +423,13 @@
   gsap.from(acts.querySelectorAll('.act'), { y: 30, opacity: 0, duration: .9, stagger: .08, ease: 'expo.out', clearProps: 'transform,opacity',
     scrollTrigger: { trigger: acts, start: 'top 88%' } });
 })();
+
+/* Safety net: if a scroll reveal never fired (anchor jumps, late layout), show the element anyway */
+addEventListener('load', () => setTimeout(() => {
+  if (!window.gsap) return;
+  window.ScrollTrigger && ScrollTrigger.refresh();
+  const els = [...document.querySelectorAll('main [style*="opacity: 0"]')].filter(e => !e.closest('.letter,#mapx,#menu,.hero'));
+  const io = new IntersectionObserver(es => es.forEach(e => { if (!e.isIntersecting) return; io.unobserve(e.target);
+    setTimeout(() => { const el = e.target; if (parseFloat(getComputedStyle(el).opacity) < .05) gsap.to(el, { opacity: 1, x: 0, y: 0, rotate: 0, scale: 1, duration: .8, ease: 'power3.out' }); }, 900); }), { threshold: .15 });
+  els.forEach(e => io.observe(e));
+}, 1500));
