@@ -7,7 +7,7 @@
 window.TEM_CONFIG = {
   address: '56 Định Cư, Phước Hải, Nha Trang, Khánh Hòa',
   mapsUrl: 'https://maps.app.goo.gl/Gr3fR3Gr1zMphWoY9',
-  mapsEmbed: 'https://maps.google.com/maps?q=TEM%20Cafe%2056%20%C4%90%E1%BB%8Bnh%20C%C6%B0%20Nha%20Trang&z=16&output=embed',
+  mapsEmbed: 'https://maps.google.com/maps?q=TEM%20Art%20Cafe%2056%20%C4%90%E1%BB%8Bnh%20C%C6%B0%20Nha%20Trang&z=16&output=embed',
   grabUrl: 'https://grab.onelink.me/2695613898?af_dp=grab%3A%2F%2Fopen%3FscreenType%3DBOOKING',
   // confirmed by Grigorii 17 Dec 2026
   phone: '0814563786', phoneShow: '081 456 3786',
@@ -45,7 +45,7 @@ window.TEM_OBJECTS = [
     title: { en: 'Red & gold globe', vi: 'Quả cầu đỏ vàng' },
     text:  { en: 'Every stamp travelled on a real letter before it landed here.', vi: 'Mỗi con tem đã đi trên một lá thư thật trước khi đến đây.' } },
   { no: '08', img: 'assets/objects/embroidery.jpg', depth: 1.1,
-    title: { en: 'Silk garden in a frame', vi: 'Khu vườn lụa trong khung' },
+    title: { en: 'Silk flowers in a frame', vi: 'Hoa lụa trong khung' },
     text:  { en: 'A hand-embroidered tree of flowers, stitch by stitch, behind old glass.', vi: 'Cây hoa thêu tay từng mũi chỉ, sau lớp kính cũ.' } },
   { no: '09', img: 'assets/objects/resin-table.jpg', depth: 1.3,
     title: { en: 'Stamp table', vi: 'Bàn tem' },
