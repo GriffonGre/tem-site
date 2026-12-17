@@ -24,6 +24,7 @@
   /* ---------------- static links ---------------- */
   $$('.js-address').forEach(e => e.textContent = C.address);
   $$('.js-hours').forEach(e => e.textContent = C.hours);
+  $$('.js-phone').forEach(e => { e.textContent = C.phoneShow || C.phone; e.href = 'tel:' + C.phone; });
   $$('.js-zalo').forEach(e => e.href = C.zalo);
   $$('.js-insta').forEach(e => e.href = C.instagram);
   $$('.js-maps').forEach(e => e.href = C.mapsUrl);

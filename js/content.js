@@ -9,8 +9,8 @@ window.TEM_CONFIG = {
   mapsUrl: 'https://maps.app.goo.gl/Gr3fR3Gr1zMphWoY9',
   mapsEmbed: 'https://maps.google.com/maps?q=TEM%20Cafe%2056%20%C4%90%E1%BB%8Bnh%20C%C6%B0%20Nha%20Trang&z=16&output=embed',
   grabUrl: 'https://grab.onelink.me/2695613898?af_dp=grab%3A%2F%2Fopen%3FscreenType%3DBOOKING',
-  // TODO: confirm with owner (sign shows 081 456 3786, fnbmaps 0985 659 168)
-  phone: '0814563786',
+  // confirmed by Grigorii 17 Dec 2026
+  phone: '0814563786', phoneShow: '081 456 3786',
   zalo: 'https://zalo.me/0814563786',
   instagram: 'https://instagram.com/temcafe56',
   // Social links: an empty string hides the button. Paste the link to switch it on.

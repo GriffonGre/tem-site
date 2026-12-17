@@ -82,6 +82,7 @@
   $$('.js-maps').forEach(e => e.href = C.mapsUrl);
   $$('.js-address').forEach(e => e.textContent = C.address);
   $$('.js-hours').forEach(e => e.textContent = C.hours);
+  $$('.js-phone').forEach(e => { e.textContent = C.phoneShow || C.phone; e.href = 'tel:' + C.phone; });
 
   /* ---------- frame sequence (canvas scrubbing) ---------- */
   const N = 254, canvas = $('.e-canvas'), ctx = canvas.getContext('2d');
