@@ -1,12 +1,15 @@
 /* TEM real map: MapLibre + OpenFreeMap (OpenStreetMap data), styled in TEM colours */
+const entrance = [109.1885853, 12.2376333];
+const turnAt = [109.188979, 12.237326];
+const detail = { center: [109.18881, 12.23761], zoom: 18.1, pitch: 40, bearing: 10 };
 window.TEM_GEO = {
-  tem: [109.18855, 12.23780],
+  tem: entrance,
   tower: [109.19692, 12.24056],
   langNgon: [109.18950, 12.23617],
   // Tháp Trầm Hương -> Trần Phú -> Nguyễn Thị Minh Khai -> Định Cư (real OSM geometry)
   route: [[109.19692, 12.24056], [109.19658, 12.23972], [109.19669, 12.23874], [109.19283, 12.23842], [109.19236, 12.23835],
     [109.19220, 12.23832], [109.19143, 12.23801], [109.19098, 12.23787], [109.19032, 12.23768], [109.19008, 12.23760],
-    [109.18958, 12.23746], [109.18897, 12.23732], [109.18872, 12.23766], [109.18855, 12.23780]]
+    [109.189585, 12.237468], turnAt, [109.188716, 12.237656], [109.188659, 12.237706], entrance]
 };
 
 window.TEM_mapStyle = function (dark) {
@@ -46,7 +49,7 @@ window.TEM_initMap = function (el) {
   if (!el || !window.maplibregl) return;
   const G = window.TEM_GEO;
   const map = new maplibregl.Map({
-    container: el, style: TEM_mapStyle(false), bounds: [[109.1880, 12.2370], [109.1972, 12.2408]], fitBoundsOptions: { padding: { top: 140, bottom: 120, left: 150, right: 110 } }, pitch: 40, bearing: -14,
+    container: el, style: TEM_mapStyle(false), bounds: [[109.1880, 12.2370], [109.1972, 12.2408]], fitBoundsOptions: { padding: { top: 125, bottom: 115, left: 64, right: 78 } }, pitch: 40, bearing: -14,
     attributionControl: { compact: true, customAttribution: '© OpenStreetMap · OpenFreeMap' },
     dragRotate: false, pitchWithRotate: false, fadeDuration: 0, maxBounds: [[109.170, 12.222], [109.215, 12.255]]
   });
@@ -69,9 +72,19 @@ window.TEM_initMap = function (el) {
     map.addLayer({ id: 'dinhcu-glow', type: 'line', source: 'dinhcu', layout: { 'line-cap': 'round' }, paint: { 'line-color': '#17382B', 'line-width': ['interpolate', ['linear'], ['zoom'], 15, 6, 18, 26], 'line-opacity': .18 } }, 'route-glow');
     map.addLayer({ id: 'dinhcu-name', type: 'symbol', source: 'dinhcu', minzoom: 16.5, layout: { 'symbol-placement': 'line-center', 'text-field': ['get', 'n'], 'text-font': ['Noto Sans Bold'], 'text-size': 15, 'text-letter-spacing': .12, 'text-offset': [0, -1.3] }, paint: { 'text-color': '#17382B', 'text-halo-color': '#FFFAF0', 'text-halo-width': 2.5 } });
     const vi = (document.documentElement.lang || 'vi').startsWith('vi');
-    const turn = mk('tmk tmk--turn', `<svg viewBox="0 0 80 60"><path d="M76 44 Q30 52 22 14" fill="none" stroke="#C68B52" stroke-width="6" stroke-linecap="round"/><path d="M10 22 L22 6 L34 22" fill="none" stroke="#C68B52" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/></svg><span>${vi ? 'Rẽ phải vào Định Cư' : 'Turn right onto Định Cư'}</span>`, [109.18897, 12.23732], 'center');
+    const turn = mk('tmk tmk--turn', `<span>${vi ? 'Rẽ phải vào Định Cư' : 'Turn right onto Định Cư'}</span>`, turnAt, 'top');
+    turn.setOffset([0, 18]);
+    const elbow = full[full.length - 3];
+    const arrow = mk('tmk tmk--direction', '<svg viewBox="0 0 24 24"><path d="M6 4L17 12L6 20" fill="none" stroke="#17382B" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/></svg>', [(turnAt[0]+elbow[0])/2,(turnAt[1]+elbow[1])/2], 'center');
+    const syncLabels = () => {
+      el.classList.toggle('at-door', map.getZoom() >= 16.9);
+      const pos = map.project(turnAt), next = map.project(elbow);
+      arrow.getElement().firstChild.style.transform = 'rotate(' + Math.atan2(next.y-pos.y, next.x-pos.x) + 'rad)';
+      turn.setOffset([Math.min(el.clientWidth - 166, Math.max(100, pos.x)) - pos.x, 18]);
+    };
+    map.on('move', syncLabels); syncLabels();
     turn.getElement().classList.add('is-off');
-    mk('tmk tmk--tem', '<span class="tmk__ph"><img src="assets/route/gate.jpg" alt=""><em>' + (vi ? 'Cổng xanh' : 'Green gate') + '</em></span><span class="tmk__badge"><img src="assets/tem-art-cream.svg?v=12171919" alt="TEM"></span><b>56 Định Cư</b><i></i>', G.tem);
+    mk('tmk tmk--tem', '<span class="tmk__ph"><img src="assets/route/gate.jpg" alt=""><em>' + (vi ? 'Cổng xanh' : 'Green gate') + '</em></span><span class="tmk__badge"><img src="assets/tem-art-cream.svg?v=12171919" alt="TEM"></span><b>56 Định Cư</b><i></i>', G.tem).setOffset([0, 7]);
     mk('tmk tmk--lm', '<span>Tháp Trầm Hương</span>', G.tower, 'top');
     mk('tmk tmk--lm', '<span>Làng Ngon</span>', G.langNgon, 'top');
     // densify the route, then draw it in when the map is visible
@@ -87,15 +100,15 @@ window.TEM_initMap = function (el) {
         const k = Math.max(2, Math.round(e * pts.length));
         map.getSource('route').setData({ type: 'Feature', geometry: { type: 'LineString', coordinates: pts.slice(0, k) } });
         dot.setLngLat(pts[k - 1]);
-        if (p < 1) requestAnimationFrame(step); else { el.classList.add('is-done'); dot.getElement().classList.add('is-park'); setTimeout(() => dot.remove(), 700); if (window.__mapStop) { turn.getElement().classList.remove('is-off'); } else setTimeout(() => { if (window.__mapStop) { turn.getElement().classList.remove('is-off'); return; } map.flyTo({ center: [109.18885, 12.23768], zoom: 17.6, pitch: 50, bearing: -20, duration: 3000, essential: true }); setTimeout(() => { turn.getElement().classList.remove('is-off'); }, 2200); }, 700); }
+        if (p < 1) requestAnimationFrame(step); else { el.classList.add('is-done'); dot.getElement().classList.add('is-park'); setTimeout(() => dot.remove(), 700); if (window.__mapStop) { turn.getElement().classList.remove('is-off'); } else setTimeout(() => { if (window.__mapStop) { turn.getElement().classList.remove('is-off'); return; } map.flyTo({ ...detail, duration: 3000, essential: true }); setTimeout(() => { turn.getElement().classList.remove('is-off'); }, 2200); }, 700); }
       };
       requestAnimationFrame(step);
     };
     const loop = () => { let i = 0; const go = () => { i = (i + 1) % pts.length; dot.setLngLat(pts[i]); setTimeout(() => requestAnimationFrame(go), i === pts.length - 1 ? 1200 : 28); }; go(); };
     new IntersectionObserver((es, o) => es.forEach(e => { if (e.isIntersecting) { play(); o.disconnect(); } }), { threshold: .45 }).observe(el);
   });
-  const routeView = () => map.fitBounds([[109.1880, 12.2370], [109.1972, 12.2408]], { padding: { top: 140, bottom: 120, left: 150, right: 110 }, pitch: 40, bearing: -14, duration: 1400 });
-  const home = () => map.flyTo({ center: [109.18885, 12.23768], zoom: 17.6, pitch: 50, bearing: -20, duration: 1600 });
+  const routeView = () => map.fitBounds([[109.1880, 12.2370], [109.1972, 12.2408]], { padding: { top: 125, bottom: 115, left: 64, right: 78 }, pitch: 40, bearing: -14, duration: 1400 });
+  const home = () => map.flyTo({ ...detail, duration: 1600 });
   const stopIntro = () => { window.__mapStop = true; };
   ['mousedown', 'touchstart', 'wheel'].forEach(ev => el.addEventListener(ev, stopIntro, { passive: true }));
   const root = el.closest('.mapx') || document;
