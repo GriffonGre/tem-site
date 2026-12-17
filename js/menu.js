@@ -41,7 +41,7 @@
       ['austral',80,15,26,-7],['twenty',76,43,31,9],['machin',80,64,25,-4],['canada',63,86,34,5],['somalia',38,88,25,-3],
       ['king',29,-7,16,14],['flowers',62,-8,14,-12]];
     const stamps = (list) => `<div class="pg__stamps" aria-hidden="true">${list.map(([f, x, y, w, r], k) => `<img src="assets/stamps/${f}.webp" alt="" style="left:${x}%;top:${y}%;width:${w}%;--r:${r}deg;--d:${k * 60}ms">`).join('')}</div>`;
-    const pages = [`<div class="pg pg--cover pg--stamped" data-density="hard">${stamps(ST)}<div class="pg__in"><img class="pg__logo" src="assets/tem-art-cream.svg" alt="TEM"><span class="pg__rule"></span><h2>${esc(T[lang].cover)}</h2><p>Art Cafe · Nha Trang</p><i class="pg__seal">56</i></div></div>`];
+    const pages = [`<div class="pg pg--cover pg--stamped" data-density="hard">${stamps(ST)}<div class="pg__in"><img class="pg__logo" src="assets/tem-art-cream.svg?v=12171919" alt="TEM"><span class="pg__rule"></span><h2>${esc(T[lang].cover)}</h2><p>Art Cafe · Nha Trang</p><i class="pg__seal">56</i></div></div>`];
     M.forEach((g, i) => {
       pages.push(`<div class="pg pg--photo"><div class="pg__in"><b class="pg__no">${n2(i)}</b><figure class="pg__stamp"><img src="${CAT_IMG[i % CAT_IMG.length]}" alt=""><span class="pg__corner pg__corner--a"></span><span class="pg__corner pg__corner--b"></span></figure><h3>${esc(tx(g.t))}</h3><span class="pg__pm">TEM · ${n2(i)}</span></div></div>`);
       pages.push(`<div class="pg pg--list"><div class="pg__in"><h4>${esc(tx(g.t))}</h4><ul>${g.items.map(([n, p, href]) => {
@@ -49,7 +49,7 @@
         const nmh = href ? `<a href="${href}">${esc(nm(n))}</a>` : esc(nm(n));
         return `<li><span>${nmh}</span><i></i><b>${price}</b></li>`; }).join('')}</ul><span class="pg__folio">${n2(i)}</span></div></div>`);
     });
-    pages.push(`<div class="pg pg--cover pg--back pg--stamped" data-density="hard">${stamps(ST.slice(0, 13).reverse().map(([f, x, y, w, r]) => [f, 100 - x - w, y, w, -r]))}<div class="pg__in"><img class="pg__logo" src="assets/tem-art-cream.svg" alt=""><p>${esc(T[lang].back)}</p><p class="pg__addr">56 Định Cư · Nha Trang<br>081 456 3786</p></div></div>`);
+    pages.push(`<div class="pg pg--cover pg--back pg--stamped" data-density="hard">${stamps(ST.slice(0, 13).reverse().map(([f, x, y, w, r]) => [f, 100 - x - w, y, w, -r]))}<div class="pg__in"><img class="pg__logo" src="assets/tem-art-cream.svg?v=12171919" alt=""><p>${esc(T[lang].back)}</p><p class="pg__addr">56 Định Cư · Nha Trang<br>081 456 3786</p></div></div>`);
     book.innerHTML = pages.join('');
     const W = Math.min(470, Math.max(280, Math.round((stage.clientWidth || 360) * (innerWidth < 760 ? .96 : .46))));
     flip = new St.PageFlip(book, { width: W, height: Math.round(W * 1.38), size: 'fixed', showCover: true, usePortrait: true, mobileScrollSupport: true, maxShadowOpacity: .55, flippingTime: 900, drawShadow: true, autoSize: true });

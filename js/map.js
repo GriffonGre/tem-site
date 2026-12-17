@@ -71,7 +71,7 @@ window.TEM_initMap = function (el) {
     const vi = (document.documentElement.lang || 'vi').startsWith('vi');
     const turn = mk('tmk tmk--turn', `<svg viewBox="0 0 80 60"><path d="M76 44 Q30 52 22 14" fill="none" stroke="#C68B52" stroke-width="6" stroke-linecap="round"/><path d="M10 22 L22 6 L34 22" fill="none" stroke="#C68B52" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/></svg><span>${vi ? 'Rẽ phải vào Định Cư' : 'Turn right onto Định Cư'}</span>`, [109.18897, 12.23732], 'center');
     turn.getElement().classList.add('is-off');
-    mk('tmk tmk--tem', '<span class="tmk__ph"><img src="assets/route/gate.jpg" alt=""><em>' + (vi ? 'Cổng xanh' : 'Green gate') + '</em></span><span class="tmk__badge"><img src="assets/tem-art-cream.svg" alt="TEM"></span><b>56 Định Cư</b><i></i>', G.tem);
+    mk('tmk tmk--tem', '<span class="tmk__ph"><img src="assets/route/gate.jpg" alt=""><em>' + (vi ? 'Cổng xanh' : 'Green gate') + '</em></span><span class="tmk__badge"><img src="assets/tem-art-cream.svg?v=12171919" alt="TEM"></span><b>56 Định Cư</b><i></i>', G.tem);
     mk('tmk tmk--lm', '<span>Tháp Trầm Hương</span>', G.tower, 'top');
     mk('tmk tmk--lm', '<span>Làng Ngon</span>', G.langNgon, 'top');
     // densify the route, then draw it in when the map is visible
