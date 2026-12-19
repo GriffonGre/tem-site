@@ -85,7 +85,7 @@ window.TEM_initMap = function (el) {
     };
     map.on('move', syncLabels); syncLabels();
     turn.getElement().classList.add('is-off');
-    mk('tmk tmk--tem', '<span class="tmk__ph"><img src="assets/route/tem-sign.jpg" alt=""><em>' + (vi ? 'Biển hiệu TEM' : 'TEM sign') + '</em></span><span class="tmk__badge"><img src="assets/tem-art-cream.svg?v=12171919" alt="TEM"></span><b>56 Định Cư</b><i></i>', G.tem).setOffset([0, 7]);
+    mk('tmk tmk--tem', '<span class="tmk__ph"><img src="assets/route/tem-sign.jpg" alt=""><em>' + (vi ? 'Biển hiệu TEM' : 'TEM sign') + '</em></span><span class="tmk__badge"><img src="assets/tem-art-cream.svg?v=12191437" alt="TEM"></span><b>56 Định Cư</b><i></i>', G.tem).setOffset([0, 7]);
     mk('tmk tmk--lm', '<span>Tháp Trầm Hương</span>', G.tower, 'top');
     mk('tmk tmk--lm', '<span>Làng Ngon</span>', G.langNgon, 'top');
     // densify the route, then draw it in when the map is visible

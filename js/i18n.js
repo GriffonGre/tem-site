@@ -3,9 +3,9 @@ window.TEM_I18N = {
     'nav.menu': 'Menu', 'nav.close': 'Close',
     'nav.home': 'Home', 'nav.objects': 'The collection', 'nav.week': 'Object of the week', 'nav.wall': 'The wall',
     'nav.videos': 'Videos', 'nav.coffee': 'Coffee', 'nav.egg': 'Egg coffee', 'price.title': 'Menu', 'nav.menu': 'Menu', 'price.open': 'Open the full menu with photos', 'price.note': 'Prices in VND', 'coffee.more': 'See how we make it →', 'nav.visit': 'How to get here',
-    'hero.kicker': 'Art Space & Specialty Coffee · Nha Trang',
+    'hero.kicker': 'Specialty Coffee & Art Space · Nha Trang',
     'hero.title': "Coffee and objects that hold memories",
-    'menu.tag': "Art Space & Specialty Coffee · 100+ Collectibles and Works of Art",
+    'menu.tag': "Specialty Coffee & Art Space · 100+ Collectibles and Works of Art",
     'menu.note': "A small family collection of priceless objects for everyone to see and discover.",
     'hero.scroll': 'Scroll',
     'intro.text': "TEM is a place to encounter art, home to tens of thousands of stamps alongside collectibles and artworks. Each piece is a rare find that would be hard to come across elsewhere. Like a stamp on a letter, every object has made a journey to get here.",
@@ -34,15 +34,15 @@ window.TEM_I18N = {
     'visit.s3': 'Park your motorbike right in front. It is free.',
     'visit.hours': "Open every morning", 'visit.maps': 'Directions', 'visit.mapsSub': 'Open the route in Google Maps', 'visit.menu': 'Menu', 'visit.menuSub': 'Drinks and prices, with photos', 'map.open': 'Live map', 'map.openSub': 'Zoom in, see every turn on the way', 'map.hint': 'Pinch or use + / − to zoom · drag to move', 'map.route': 'Whole route', 'visit.grab': 'Order a Grab',
     'visit.zalo': 'Message on Zalo', 'visit.call': 'Call',
-    'foot.line': "Art space and specialty coffee since 2019."
+    'foot.line': "Specialty coffee and art space since 2019."
   },
   vi: {
     'nav.menu': 'Menu', 'nav.close': 'Đóng',
     'nav.home': 'Trang chủ', 'nav.objects': 'Bộ sưu tập', 'nav.week': 'Hiện vật của tuần', 'nav.wall': 'Bức tường',
     'nav.videos': 'Video', 'nav.coffee': 'Cà phê', 'nav.egg': 'Cà phê trứng', 'price.title': 'Thực đơn', 'nav.menu': 'Thực đơn', 'price.open': 'Xem thực đơn đầy đủ có ảnh', 'price.note': 'Giá tính bằng VNĐ', 'coffee.more': 'Xem cách chúng tôi pha →', 'nav.visit': 'Đường đến TEM',
-    'hero.kicker': 'Art Space & Specialty Coffee · Nha Trang',
+    'hero.kicker': 'Specialty Coffee & Art Space · Nha Trang',
     'hero.title': "Cà phê và những đồ vật lưu giữ ký ức",
-    'menu.tag': "Art Space & Specialty Coffee · 100+ hiện vật và tác phẩm nghệ thuật",
+    'menu.tag': "Specialty Coffee & Art Space · 100+ hiện vật và tác phẩm nghệ thuật",
     'menu.note': "Những hiện vật vô giá, bộ sưu tập nhỏ của gia đình. Để cho mọi người ngắm nhìn và khám phá.",
     'hero.scroll': 'Cuộn xuống',
     'intro.text': "TEM là một điểm chạm nghệ thuật, nơi hội tụ hàng vạn con tem, hiện vật và tác phẩm nghệ thuật. Mỗi món đồ là một bản quý hiếm, không dễ tìm thấy ở nơi khác. Như con tem trên một lá thư, mỗi món đồ đã hoàn thành một chặng đường để đến đây.",
@@ -71,6 +71,6 @@ window.TEM_I18N = {
     'visit.s3': 'Gửi xe máy ngay trước quán, miễn phí.',
     'visit.hours': "Mở cửa vào mỗi buổi sáng", 'visit.maps': 'Chỉ đường', 'visit.mapsSub': 'Mở đường đi trên Google Maps', 'visit.menu': 'Thực đơn', 'visit.menuSub': 'Đồ uống và giá, kèm hình ảnh', 'map.open': 'Bản đồ trực tiếp', 'map.openSub': 'Phóng to, xem từng ngã rẽ trên đường', 'map.hint': 'Dùng hai ngón tay hoặc + / − để phóng to · kéo để di chuyển', 'map.route': 'Cả tuyến đường', 'visit.grab': 'Đặt Grab',
     'visit.zalo': 'Nhắn Zalo', 'visit.call': 'Gọi',
-    'foot.line': "Không gian nghệ thuật và cà phê đặc sản từ 2019."
+    'foot.line': "Cà phê đặc sản và không gian nghệ thuật từ 2019."
   }
 };
