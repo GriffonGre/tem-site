@@ -35,9 +35,7 @@ body.is-locked{overflow:hidden}
 /* ---------- loader ---------- */
 .loader{position:fixed;inset:0;z-index:100;background:var(--green);display:grid;place-items:center}
 .loader__stamp{position:relative;width:min(56vw,340px)}
-.loader__stamp img{opacity:0}
-.loader__waves{position:absolute;left:-20%;top:50%;width:140%;height:40%;transform:translateY(-50%);color:var(--crema)}
-.loader__waves path{stroke-dasharray:420;stroke-dashoffset:420}
+.loader__stamp img{display:block;width:100%;height:auto}
 
 /* ---------- top bar ---------- */
 .bar{position:fixed;inset:0 0 auto;z-index:60;display:flex;align-items:center;justify-content:space-between;padding:16px var(--pad);mix-blend-mode:normal}

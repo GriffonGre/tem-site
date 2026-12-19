@@ -200,10 +200,8 @@
   const intro = () => {
     const tl = gsap.timeline();
     if (!reduce) {
-      tl.to('.loader__waves path', { strokeDashoffset: 0, duration: 1, stagger: .08, ease: 'power2.inOut' })
-        .to('.loader__stamp img', { opacity: 1, duration: .5 }, '-=.4')
-        .to('.loader__stamp', { scale: .92, duration: .12, yoyo: true, repeat: 1, ease: 'power2.in' })
-        .to('.loader', { yPercent: -100, duration: 1, ease: 'expo.inOut' }, '+=.25')
+      tl.from('.loader__stamp', { scale: .97, duration: .65, ease: 'power2.out' })
+        .to('.loader', { autoAlpha: 0, duration: .7, ease: 'power2.inOut' })
         .from('.hero__obj', { opacity: 0, scale: .4, rotate: () => gsap.utils.random(-25, 25), duration: 1.4, stagger: .06, ease: 'expo.out' }, '-=.6')
         .from('.hero__logo', { opacity: 0, y: 40, scale: .9, duration: 1.2, ease: 'expo.out' }, '<.2')
         .from('.hero__center .kicker, .hero__title, .hero__scroll', { opacity: 0, y: 20, duration: .8, stagger: .1 }, '<.3');
