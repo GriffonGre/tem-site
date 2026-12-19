@@ -42,9 +42,16 @@
     { x: '58%', y: '74%', w: 'clamp(90px,10vw,160px)', ar: '3/4' },
     { x: '-2%', y: '64%', w: 'clamp(90px,11vw,170px)', ar: '1/1' },
     { x: '64%', y: '30%', w: 'clamp(70px,7vw,110px)',  ar: '3/4' },
-    { x: '16%', y: '34%', w: 'clamp(70px,7vw,110px)',  ar: '4/5' }
+    { x: '16%', y: '34%', w: 'clamp(70px,7vw,110px)',  ar: '4/5' },
+    { x: '30%', y: '84%', w: 'clamp(66px,7vw,110px)',  ar: '3/4' },
+    { x: '88%', y: '36%', w: 'clamp(62px,6vw,100px)',  ar: '4/5' },
+    { x: '3%',  y: '42%', w: 'clamp(62px,6vw,96px)',   ar: '3/4' },
+    { x: '46%', y: '88%', w: 'clamp(58px,6vw,96px)',   ar: '1/1' },
+    { x: '26%', y: '6%',  w: 'clamp(58px,6vw,96px)',   ar: '4/5' },
+    { x: '68%', y: '14%', w: 'clamp(58px,5vw,90px)',   ar: '1/1' },
+    { x: '90%', y: '84%', w: 'clamp(62px,6vw,100px)',  ar: '3/4' }
   ];
-  const HERO_LIFE = ['l08','l16','l04','l20','l13','l25','l07','l19','l12'];
+  const HERO_LIFE = ['l08','l16','l04','l20','l13','l25','l07','l19','l12','l17','l24','l23','l05','l06','l09','l14'];
   const field = $('[data-hero-field]');
   heroSlots.forEach((s, i) => {
     const o = { img: 'assets/life/' + HERO_LIFE[i % HERO_LIFE.length] + '.jpg', depth: OBJ[i % OBJ.length].depth };
@@ -371,6 +378,7 @@
 /* ---------------- LETTER: envelope with TEM stamp travels to 56 Dinh Cu ---------------- */
 (() => {
   const sec = document.querySelector('.letter'); if (!sec || !window.gsap) return;
+  if (matchMedia('(max-width:820px)').matches) sec.querySelector('.letter__map').setAttribute('preserveAspectRatio', 'xMidYMid slice');
   const path = sec.querySelector('.letter__path'), draw = sec.querySelector('.letter__draw');
   const env = sec.querySelector('.letter__env'), envIn = sec.querySelector('.letter__envin');
   const flap = sec.querySelector('.letter__flap'), card = sec.querySelector('.letter__card'), cam = sec.querySelector('.letter__cam');
@@ -446,4 +454,27 @@ addEventListener('load', () => setTimeout(() => {
     row.appendChild(a); });
   tmp.remove();
   row.style.setProperty('grid-template-columns', `repeat(${row.children.length},1fr)`, 'important');
+})();
+
+/* 19 Dec: Grigorii's photos as small stamp stickers in the background of existing blocks (no new blocks) */
+(() => {
+  const P = n => 'assets/life/' + n + '.jpg';
+  const S = {
+    '.intro':  [['l01', 2, 8, 92, -8], ['l10', 4, 78, 80, 7], ['l11', 46, 88, 74, -5]],
+    '.videos': [['l18', 84, 6, 86, 6], ['l02', 3, 4, 78, -7], ['l14', 90, 82, 72, -4]],
+    '.visit':  [['l09', 90, 4, 84, 8], ['l06', 46, 2, 70, -6], ['l05', 4, 90, 76, 5]],
+    '.foot':   [['l17', 88, 10, 64, -8], ['l24', 6, 14, 60, 6]]
+  };
+  Object.entries(S).forEach(([sel, list]) => {
+    const host = document.querySelector(sel); if (!host) return;
+    host.classList.add('stk-host');
+    list.forEach(([n, x, y, w, r], i) => {
+      const el = document.createElement('div');
+      el.className = 'stk';
+      el.style.cssText = `left:${x}%;top:${y}%;--w:${w}px;rotate:${r}deg`;
+      el.innerHTML = `<div class="stamp"><img src="${P(n)}" alt="" loading="lazy"></div>`;
+      host.appendChild(el);
+      if (window.gsap && window.ScrollTrigger) gsap.fromTo(el, { y: 60 + i * 30 }, { y: -(60 + i * 30), ease: 'none', scrollTrigger: { trigger: host, start: 'top bottom', end: 'bottom top', scrub: true } });
+    });
+  });
 })();
