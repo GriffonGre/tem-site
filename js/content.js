@@ -24,66 +24,66 @@ window.TEM_CONFIG = {
 
 window.TEM_OBJECTS = [
   { no: '01', img: 'assets/objects/stamp-globes.jpg', depth: 1.2,
-    title: { en: 'Stamp globes', vi: 'Những quả cầu tem' },
-    text:  { en: 'Lanterns covered by hand with hundreds of real postage stamps from around the world.', vi: 'Những chiếc đèn được dán tay bằng hàng trăm con tem thật từ khắp thế giới.' } },
+    title: { en: "Stamp Globes", vi: "Những quả cầu tem" },
+    text:  { en: "Globe-shaped lamps decorated by hand with hundreds of stamps from around the world.", vi: "Những chiếc đèn hình cầu được dán thủ công bằng hàng trăm con tem từ khắp thế giới." } },
   { no: '02', img: 'assets/objects/machin-frame.jpg', depth: 0.7,
-    title: { en: 'The Queen in colour', vi: 'Nữ hoàng muôn màu' },
-    text:  { en: 'Hundreds of British Machin stamps, arranged by colour in an old wooden frame.', vi: 'Hàng trăm con tem Machin của Anh, xếp theo màu trong khung gỗ cũ.' } },
+    title: { en: "The Queen in Colour", vi: "Nữ hoàng muôn màu" },
+    text:  { en: "Hundreds of colourful stamps featuring the British Queen, arranged in an old wooden frame.", vi: "Hàng trăm con tem Nữ hoàng Anh nhiều màu sắc, xếp trong khung gỗ cũ." } },
   { no: '03', img: 'assets/objects/collector-shelf.jpg', depth: 1.4,
-    title: { en: "Collector's shelf", vi: 'Kệ của nhà sưu tầm' },
-    text:  { en: 'A stamp album, a carved owl, an old clock and a bear who has seen a lot.', vi: 'Album tem, chú cú gỗ, chiếc đồng hồ cũ và chú gấu đã chứng kiến nhiều điều.' } },
+    title: { en: "The Collector’s Shelf", vi: "Kệ của nhà sưu tầm" },
+    text:  { en: "Stamp albums, a bejewelled owl, an old clock and crystals that have stood the test of time.", vi: "Album tem, chú cú đính đá, chiếc đồng hồ cũ, tinh thể đá đã chứng kiến lịch sử." } },
   { no: '04', img: 'assets/objects/golden-vessel.jpg', depth: 0.9,
-    title: { en: 'The golden vessel', vi: 'Chiếc bình vàng' },
-    text:  { en: 'An oil painting that glows in the green arch, like a gallery piece.', vi: 'Bức tranh sơn dầu tỏa sáng trong vòm xanh, như một tác phẩm trong phòng tranh.' } },
+    title: { en: "The Antique Vessel", vi: "Chiếc bình cổ" },
+    text:  { en: "Treasure #8, an artwork by artist Luu Tuyen, displayed in an olive-green alcove.", vi: "Tác phẩm “Báu vật #8” của họa sĩ Lưu Tuyền, trưng bày trong vòm màu xanh ô liu." } },
   { no: '05', img: 'assets/objects/globe-b.jpg', depth: 1.3,
-    title: { en: 'The big globe', vi: 'Quả cầu lớn' },
-    text:  { en: 'Cartoon stamps, landscapes, kings and birds on one sphere.', vi: 'Tem hoạt hình, phong cảnh, vua chúa và chim muông trên một quả cầu.' } },
+    title: { en: "The Large Globe", vi: "Quả cầu lớn" },
+    text:  { en: "Cartoons, landscapes, royalty and birds appear on stamps across a single globe.", vi: "Tem hoạt hình, phong cảnh, vua chúa và chim muông trên cùng một quả cầu." } },
   { no: '06', img: 'assets/objects/stamp-case-2.jpg', depth: 0.7,
-    title: { en: 'Stamp case II', vi: 'Hộp tem II' },
-    text:  { en: 'Birds, flowers and faraway capitals under glass.', vi: 'Chim, hoa và những thủ đô xa xôi dưới lớp kính.' } },
+    title: { en: "Stamp Table II", vi: "Chiếc bàn tem II" },
+    text:  { en: "Birds, flowers and faraway capitals beneath glass.", vi: "Chim, hoa và những thủ đô xa xôi dưới lớp kính." } },
   { no: '07', img: 'assets/objects/globe-a.jpg', depth: 1.3,
-    title: { en: 'Red & gold globe', vi: 'Quả cầu đỏ vàng' },
-    text:  { en: 'Every stamp travelled on a real letter before it landed here.', vi: 'Mỗi con tem đã đi trên một lá thư thật trước khi đến đây.' } },
+    title: { en: "The Floating Globe", vi: "Quả cầu bay" },
+    text:  { en: "Every stamp travelled with a letter before it arrived here.", vi: "Mỗi con tem đã đi một chặng đường cùng một lá thư trước khi đến đây." } },
   { no: '08', img: 'assets/objects/embroidery.jpg', depth: 1.1,
-    title: { en: 'Silk flowers in a frame', vi: 'Hoa lụa trong khung' },
-    text:  { en: 'A hand-embroidered tree of flowers, stitch by stitch, behind old glass.', vi: 'Cây hoa thêu tay từng mũi chỉ, sau lớp kính cũ.' } },
+    title: { en: "Flowers in a Silk Frame", vi: "Hoa nở trong khung lụa" },
+    text:  { en: "A Flowering Plant and an Elephant Skeleton, meticulously embroidered by hand on traditional Vietnamese silk.", vi: "Bức tranh Cây hoa và bộ xương con voi, thêu tay tỉ mỉ từng mũi chỉ, trên lớp lụa Việt Nam truyền thống" } },
   { no: '09', img: 'assets/objects/resin-table.jpg', depth: 1.3,
-    title: { en: 'Stamp table', vi: 'Bàn tem' },
-    text:  { en: 'A tabletop of vintage stamps under resin, with a one-off resin artwork on top.', vi: 'Mặt bàn phủ tem xưa dưới lớp resin, cùng một tác phẩm resin độc bản.' } },
+    title: { en: "The Art Table", vi: "Chiếc bàn nghệ thuật" },
+    text:  { en: "A stamp-covered tabletop with a vintage teapot and a one-of-a-kind resin piece.", vi: "Mặt bàn tem với ấm trà xưa cũ và một tác phẩm resin độc bản." } },
   { no: '10', img: 'assets/objects/painting-stairs.jpg', depth: 0.7,
-    title: { en: 'Gallery by the stairs', vi: 'Phòng tranh bên cầu thang' },
-    text:  { en: 'Oil paintings, vintage hi-fi and records: the room plays and shows at once.', vi: 'Tranh sơn dầu, dàn âm thanh cổ và đĩa nhạc: căn phòng vừa trưng bày vừa cất tiếng.' } },
+    title: { en: "Art by the Iron Staircase", vi: "Nghệ thuật bên cầu thang sắt" },
+    text:  { en: "A corner of the room comes into view and comes to life with sound. Paintings, sculptures, a vintage sound system and records", vi: "Một góc phòng vừa hiện lên, vừa cất tiếng: Tranh, tượng, dàn âm thanh cũ, đĩa nhạc" } },
   { no: '11', img: 'assets/objects/arch-painting.jpg', depth: 1.2,
-    title: { en: 'The arch', vi: 'Mái vòm' },
-    text:  { en: 'A gilded painting framed by a green arch, like a chapel of quiet.', vi: 'Bức tranh khung vàng trong mái vòm xanh, như một góc tĩnh lặng.' } },
+    title: { en: "The Green Alcove", vi: "Vòm xanh lá" },
+    text:  { en: "Heritage #8 in the green alcove is a focal point and a quiet place to revisit old memories.", vi: "Bức tranh “Di sản #8” trong vòm xanh lá, là một điểm nhấn, một góc tĩnh lặng để tìm về ký ức." } },
   { no: '12', img: 'assets/objects/green-shutters.jpg', depth: 0.9,
-    title: { en: 'Old shutters', vi: 'Cánh cửa chớp cũ' },
-    text:  { en: 'Weathered turquoise shutters, kept exactly as time painted them.', vi: 'Cửa chớp xanh ngọc phai màu, giữ nguyên như thời gian đã vẽ.' } },
+    title: { en: "The Old Shutters", vi: "Cánh cửa chớp cũ" },
+    text:  { en: "The faded turquoise shutters still bear the layers of peeling paint left by time.", vi: "Cửa chớp xanh ngọc phai màu, giữ nguyên những lớp bong tróc là do thời gian đã vẽ." } },
   { no: '13', img: 'assets/objects/brick-window.jpg', depth: 1.4,
-    title: { en: 'Window in the brick', vi: 'Ô cửa trong tường gạch' },
-    text:  { en: 'A tiny turquoise window set into bare brick, a picture of its own.', vi: 'Ô cửa nhỏ xanh ngọc giữa tường gạch trần, tự nó là một bức tranh.' } },
+    title: { en: "A Bowl in the Window", vi: "Chiếc bát  trong ô cửa" },
+    text:  { en: "A piece from artist Luu Tuyen A treasured antique bowl in a small turquoise opening in an exposed brick wall.", vi: "Một tác phẩm của nghệ sĩ Lưu Tuyền Chiếc bát cổ quý giá trong ô cửa nhỏ xanh ngọc giữa tường gạch trần." } },
   { no: '14', img: 'assets/objects/pink-qilin.jpg', depth: 1.0,
-    title: { en: 'The pink qilin', vi: 'Kỳ lân hồng' },
-    text:  { en: 'A hand-made pink qilin guards the window. There is no other like it.', vi: 'Chú kỳ lân hồng làm thủ công canh giữ ô cửa. Không có chú thứ hai.' } },
+    title: { en: "The Fire Dragon", vi: "Chú rồng lửa" },
+    text:  { en: "A work by a contemporary Vietnamese sculptor A proud, one-of-a-kind dragon.", vi: "Một tác phẩm điêu khắc của nhà điêu khắc đương đại Việt Nam Chú rồng hiên ngang và duy nhất." } },
 ];
 
 window.TEM_VIDEOS = [
   { src: 'assets/video/v-owl.mp4', poster: 'assets/video/v-owl.jpg', land: true,
-    title: { en: 'The golden owl and friends', vi: 'Chú cú vàng và những người bạn' } },
+    title: { en: "The Bejewelled Owl and Friend", vi: "Chú cú đính đá và một người bạn" } },
   { src: 'assets/video/v-film-1.mp4', poster: 'assets/video/v-film-1.jpg', land: true,
-    title: { en: 'Lanterns covered in stamps', vi: 'Đèn lồng phủ tem' } },
+    title: { en: "Stamp-Covered Lantern", vi: "Đèn lồng phủ tem" } },
   { src: 'assets/video/v-puppets.mp4', poster: 'assets/video/v-puppets.jpg', land: true,
-    title: { en: 'Water puppets', vi: 'Múa rối nước' } },
+    title: { en: "Traditional Vietnamese Water Puppet", vi: "Con rối nước truyền thống Việt Nam" } },
   { src: 'assets/video/v-film-3.mp4', poster: 'assets/video/v-film-3.jpg', land: true,
-    title: { en: 'The pink qilin', vi: 'Kỳ lân hồng' } },
+    title: { en: "The Fire Dragon", vi: "Chú rồng lửa" } },
   { src: 'assets/video/v-film-4.mp4', poster: 'assets/video/v-film-4.jpg',
-    title: { en: 'Up the painted stairs', vi: 'Cầu thang và tranh' } },
+    title: { en: "The Iron Staircase and Paintings", vi: "Cầu thang sắt và tranh nghệ thuật" } },
   { src: 'assets/video/v-resin.mp4', poster: 'assets/video/v-resin.jpg', land: true,
-    title: { en: 'Resin and stamps', vi: 'Resin và tem' } },
+    title: { en: "Resin and Stamps", vi: "Resin và tem" } },
   { src: 'assets/video/v-film-2.mp4', poster: 'assets/video/v-film-2.jpg', land: true,
-    title: { en: 'The golden vessel', vi: 'Chiếc bình vàng' } },
+    title: { en: "A Work by Luu Tuyen", vi: "Tác phẩm của Lưu Tuyền" } },
   { src: 'assets/video/v-film-6.mp4', poster: 'assets/video/v-film-6.jpg',
-    title: { en: 'Embroidery and a cold drink', vi: 'Tranh thêu và ly nước mát' } }
+    title: { en: "A Refreshing Drink With Naturally Bright Colours", vi: "Ly nước mát và đầy màu sắc từ tự nhiên" } }
 ];
 
 // Wall: drinks and corners of the café (photos from the owner)
@@ -104,20 +104,62 @@ window.TEM_renderSocials = function () {
   });
 };
 
-// Drinks menu with prices (from the café's Instagram MENU highlight, Dec 2026). Prices in VND thousands.
+// Drinks menu from the December review. Prices are in thousands of VND.
 window.TEM_MENU = [
-  { t: { en: 'Vietnamese coffee', vi: 'Cà phê Việt' }, items: [
-    ['Black Coffee','25k'],['Milk Coffee','30k'],['White Coffee','35k'],['Salt Coffee','35k'],['Egg Coffee','45k','egg-coffee.html'],['Coconut Coffee','40k'] ] },
-  { t: { en: 'Italian coffee', vi: 'Cà phê Ý' }, items: [
-    ['Espresso / Americano','35k / 40k'],['Cappuccino / Latte','45k'],['Frappuccino','45k'],['Lemon Americano','45k'] ] },
-  { t: { en: 'Cold brew', vi: 'Cold brew' }, items: [
-    ['Cold Brew Iced','30k'],['Cold Brew TEM Golden','40k'],['Cold Brew TEM Emerald','40k'] ] },
-  { t: { en: 'Pour over', vi: 'Pour over' }, items: [
-    ['Ethiopia','70k'],['Yunnan / Jasmine Honey Tea','70k'],['Melon','60k'],['Java Lạc Dương','60k'],['Yellow Lạc Dương','60k'] ] },
-  { t: { en: 'Hot tea', vi: 'Trà nóng' }, items: [
-    ['Chamomile Honey Tea','35k'],['Jasmine Honey Tea','35k'],['Ginger Tea','35k'] ] },
-  { t: { en: 'Tropical fruit tea', vi: 'Trà trái cây' }, items: [
-    ['Blue Ocean Lemon Tea','40k'],['Refreshing Peach Tea','40k'],['Jasmine Tea, Pineapple & Palm Seeds','40k'],['Pinky Guava Tea','40k'] ] },
-  { t: { en: 'Other drinks', vi: 'Đồ uống khác' }, items: [
-    ['Affo bean','40k'],['Strawberry Matcha','40k'],['Matcha Latte','40k'],['Matcha Frappé','40k'],['Iced / Hot Cocoa','—'],['Plain Yogurt','30k'],['Mixed Yogurt','40k'] ] }
+  { t: {"en": "Vietnamese coffee", "vi": "Cà phê Việt"}, items: [
+    [{"en": "Black Coffee", "vi": "Cà phê đen"}, "25k"],
+    [{"en": "Milk Coffee", "vi": "Cà phê sữa"}, "30k"],
+    [{"en": "White Coffee", "vi": "Bạc xỉu"}, "35k"],
+    [{"en": "Salt Coffee", "vi": "Cà phê muối"}, "35k"],
+    [{"en": "Coconut Coffee", "vi": "Cà phê cốt dừa"}, "40k"],
+    [{"en": "Egg Coffee", "vi": "Cà phê trứng"}, "45k", "egg-coffee.html"]
+  ] },
+  { t: {"en": "Italian coffee", "vi": "Cà phê Ý"}, items: [
+    [{"en": "Espresso / Americano", "vi": "Cà phê espresso / americano"}, "40k"],
+    [{"en": "Lemon Americano", "vi": "Cà phê americano chanh"}, "45k"],
+    [{"en": "Cappuccino / Latte", "vi": "Cà phê cappuccino / latte"}, "45k"],
+    [{"en": "Caramel Latte Macchiato", "vi": "Cà phê latte macchiato vị caramel"}, "45k"],
+    [{"en": "Oat Milk Latte", "vi": "Cà phê latte sữa yến mạch"}, "45k"],
+    [{"en": "Frappuccino", "vi": "Cà phê đá xay"}, "45k"]
+  ] },
+  { t: {"en": "Cold brew", "vi": "Cà phê ủ lạnh"}, items: [
+    [{"en": "Cold Brew Iced", "vi": "Cà phê ủ lạnh dùng với đá"}, "35k"],
+    [{"en": "Cold Brew TEM Golden", "vi": "Cà phê ủ lạnh TEM Golden"}, "45k"],
+    [{"en": "Cold Brew TEM Emerald", "vi": "Cà phê ủ lạnh TEM Emerald"}, "45k"]
+  ] },
+  { t: {"en": "Specialty coffee", "vi": "Cà phê đặc sản"}, note: {"en": "Seasonal beans from Ethiopia, Kenya, Colombia and Yunnan. Regular price 68k.", "vi": "Hạt theo mùa từ Ethiopia, Kenya, Colombia và Vân Nam. Giá thường 68k."}, items: [
+    [{"en": "Espresso, cappuccino, latte, Americano or pour-over", "vi": "Espresso, cappuccino, latte, americano hoặc pha thủ công"}, "62k"]
+  ] },
+  { t: {"en": "Hot tea", "vi": "Trà nóng"}, items: [
+    [{"en": "Chamomile Honey Tea", "vi": "Trà hoa cúc mật ong"}, "35k"],
+    [{"en": "Jasmine Honey Tea", "vi": "Trà hoa nhài mật ong"}, "35k"],
+    [{"en": "Ginger Tea", "vi": "Trà gừng"}, "35k"]
+  ] },
+  { t: {"en": "Fruit sodas", "vi": "Soda trái cây"}, items: [
+    [{"en": "Iced Lemon Soda", "vi": "Soda chanh đá"}, "30k"],
+    [{"en": "Iced Pineapple Soda", "vi": "Soda dứa đá"}, "30k"],
+    [{"en": "Iced Mint Soda", "vi": "Soda bạc hà đá"}, "30k"],
+    [{"en": "Iced Passion Fruit Soda", "vi": "Soda chanh dây đá"}, "30k"],
+    [{"en": "Iced Kiwi Soda", "vi": "Soda kiwi đá"}, "30k"]
+  ] },
+  { t: {"en": "Juices and coconut water", "vi": "Nước trái cây và nước dừa"}, items: [
+    [{"en": "Iced Lemon Juice", "vi": "Nước chanh đá"}, "25k"],
+    [{"en": "Iced Pineapple Juice", "vi": "Nước ép dứa đá"}, "25k"],
+    [{"en": "Iced Passion Fruit Juice", "vi": "Nước chanh dây đá"}, "25k"],
+    [{"en": "Iced Orange Juice", "vi": "Nước cam đá"}, "25k"],
+    [{"en": "Iced Guava Juice", "vi": "Nước ổi đá"}, "25k"],
+    [{"en": "Coconut Water", "vi": "Nước dừa"}, "25k"]
+  ] },
+  { t: {"en": "Taro and matcha", "vi": "Khoai môn và matcha"}, items: [
+    [{"en": "Coconut Taro", "vi": "Khoai môn cốt dừa"}, "45k"],
+    [{"en": "Oat Milk Taro", "vi": "Khoai môn sữa yến mạch"}, "45k"],
+    [{"en": "Strawberry Matcha", "vi": "Matcha dâu"}, "45k"],
+    [{"en": "Blueberry Matcha", "vi": "Matcha việt quất"}, "45k"],
+    [{"en": "Coconut Matcha", "vi": "Matcha dừa"}, "45k"]
+  ] },
+  { t: {"en": "Cocoa and matcha lattes", "vi": "Ca cao và matcha latte"}, items: [
+    [{"en": "Cocoa (iced or hot)", "vi": "Ca cao (đá hoặc nóng)"}, "40k"],
+    [{"en": "Matcha Latte", "vi": "Matcha latte"}, "40k"],
+    [{"en": "Oat Milk Matcha", "vi": "Matcha sữa yến mạch"}, "40k"]
+  ] }
 ];

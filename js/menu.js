@@ -1,8 +1,8 @@
 {
   const $ = (s, r = document) => r.querySelector(s), $$ = (s, r = document) => [...r.querySelectorAll(s)];
   const T = {
-    en: { kicker: 'TEM Art Cafe', title: 'Menu', sub: 'Slow mornings, serious coffee. Prices in VND, thousand đồng.', artSpace: 'TEM', foot: 'Thank you for visiting TEM.', soon: 'Ask us', albumK: 'Turn the pages of our stamp album', albumHint: 'Swipe or drag a corner to turn the page. The full list is below.', cover: 'Menu', back: 'Thank you for visiting TEM', open: 'Open the album' },
-    vi: { kicker: 'TEM Art Cafe', title: 'Thực đơn', sub: 'Buổi sáng chậm rãi, cà phê nghiêm túc. Giá tính bằng nghìn đồng.', artSpace: 'TEM', foot: 'Cảm ơn bạn đã ghé TEM.', soon: 'Hỏi quầy', albumK: 'Lật từng trang album tem của chúng tôi', albumHint: 'Vuốt hoặc kéo góc trang để lật. Danh sách đầy đủ ở bên dưới.', cover: 'Thực đơn', back: 'Cảm ơn bạn đã ghé TEM', open: 'Mở album' }
+    en: { kicker: 'TEM Art Cafe', title: 'Menu', sub: 'Slow mornings, well-made coffee. Prices in thousands of VND.', artSpace: 'TEM', foot: 'Thank you for visiting TEM.', soon: 'Ask us', albumK: 'Turn the pages of our stamp album', albumHint: 'Swipe or drag a corner to turn the page. The full list is below.', cover: 'Menu', back: 'Thank you for visiting TEM', open: 'Open the album' },
+    vi: { kicker: 'TEM Art Cafe', title: 'Thực đơn', sub: 'Buổi sáng chậm rãi, cà phê chuẩn vị. Giá tính bằng nghìn đồng.', artSpace: 'TEM', foot: 'Cảm ơn bạn đã ghé TEM.', soon: 'Hỏi quầy', albumK: 'Lật từng trang album tem của chúng tôi', albumHint: 'Vuốt hoặc kéo góc trang để lật. Danh sách đầy đủ ở bên dưới.', cover: 'Thực đơn', back: 'Cảm ơn bạn đã ghé TEM', open: 'Mở album' }
   };
   // a photo for each category, and for signature drinks
   const CAT_IMG = ['assets/egg/cup.jpg', 'assets/wall/w04.jpg', 'assets/wall/w03.jpg', 'assets/wall/w06.jpg', 'assets/wall/w08.jpg', 'assets/wall/w01.jpg', 'assets/wall/w10.jpg'];
@@ -11,16 +11,6 @@
     'Blue Ocean Lemon Tea': 'assets/wall/w01.jpg', 'Refreshing Peach Tea': 'assets/wall/w07.jpg',
     'Jasmine Tea, Pineapple & Palm Seeds': 'assets/wall/w04.jpg', 'Pinky Guava Tea': 'assets/wall/w02.jpg'
   };
-  const VI = {
-    'Black Coffee': 'Cà phê đen', 'Milk Coffee': 'Cà phê sữa', 'White Coffee': 'Bạc xỉu', 'Salt Coffee': 'Cà phê muối',
-    'Egg Coffee': 'Cà phê trứng', 'Coconut Coffee': 'Cà phê dừa', 'Cold Brew Iced': 'Cold brew đá',
-    'Yunnan / Jasmine Honey Tea': 'Vân Nam / Trà nhài mật ong', 'Melon': 'Dưa lưới',
-    'Chamomile Honey Tea': 'Trà hoa cúc mật ong', 'Jasmine Honey Tea': 'Trà nhài mật ong', 'Ginger Tea': 'Trà gừng',
-    'Blue Ocean Lemon Tea': 'Trà chanh Biển Xanh', 'Refreshing Peach Tea': 'Trà đào', 'Jasmine Tea, Pineapple & Palm Seeds': 'Trà nhài, dứa & hạt đác',
-    'Pinky Guava Tea': 'Trà ổi hồng', 'Strawberry Matcha': 'Matcha dâu', 'Iced / Hot Cocoa': 'Cacao đá / nóng',
-    'Plain Yogurt': 'Sữa chua', 'Mixed Yogurt': 'Sữa chua trộn'
-  };
-  const nm = n => lang === 'vi' && VI[n] ? VI[n] : n;
   const C = window.TEM_CONFIG || {}, M = window.TEM_MENU || [];
   let lang = (() => { try { const s = localStorage.getItem('tem-lang'); if (T[s]) return s; } catch (e) {} return (navigator.language || 'vi').startsWith('vi') ? 'vi' : 'en'; })();
   const esc = s => String(s).replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
@@ -44,9 +34,9 @@
     const pages = [`<div class="pg pg--cover pg--stamped" data-density="hard">${stamps(ST)}<div class="pg__in"><img class="pg__logo" src="assets/tem-art-cream.svg?v=12171919" alt="TEM"><span class="pg__rule"></span><h2>${esc(T[lang].cover)}</h2><p>Art Cafe · Nha Trang</p><i class="pg__seal">56</i></div></div>`];
     M.forEach((g, i) => {
       pages.push(`<div class="pg pg--photo"><div class="pg__in"><b class="pg__no">${n2(i)}</b><figure class="pg__stamp"><img src="${CAT_IMG[i % CAT_IMG.length]}" alt=""><span class="pg__corner pg__corner--a"></span><span class="pg__corner pg__corner--b"></span></figure><h3>${esc(tx(g.t))}</h3><span class="pg__pm">TEM · ${n2(i)}</span></div></div>`);
-      pages.push(`<div class="pg pg--list"><div class="pg__in"><h4>${esc(tx(g.t))}</h4><ul>${g.items.map(([n, p, href]) => {
+      pages.push(`<div class="pg pg--list"><div class="pg__in"><h4>${esc(tx(g.t))}</h4>${g.note ? `<p class="pg__note">${esc(tx(g.note))}</p>` : ''}<ul>${g.items.map(([n, p, href]) => {
         const price = p === '—' ? T[lang].soon : esc(p);
-        const nmh = href ? `<a href="${href}">${esc(nm(n))}</a>` : esc(nm(n));
+        const nmh = href ? `<a href="${href}">${esc(tx(n))}</a>` : esc(tx(n));
         return `<li><span>${nmh}</span><i></i><b>${price}</b></li>`; }).join('')}</ul><span class="pg__folio">${n2(i)}</span></div></div>`);
     });
     pages.push(`<div class="pg pg--cover pg--back pg--stamped" data-density="hard">${stamps(ST.slice(0, 13).reverse().map(([f, x, y, w, r]) => [f, 100 - x - w, y, w, -r]))}<div class="pg__in"><img class="pg__logo" src="assets/tem-art-cream.svg?v=12171919" alt=""><p>${esc(T[lang].back)}</p><p class="pg__addr">56 Định Cư · Nha Trang<br>081 456 3786</p></div></div>`);
@@ -77,10 +67,10 @@
     $('[data-list]').innerHTML = M.map((g, i) => `
       <section class="q-cat" id="c${i}">
         <div class="q-cat__band"><img src="${CAT_IMG[i % CAT_IMG.length]}" alt="" loading="lazy"><h2>${esc(tx(g.t))}</h2><span class="q-cat__n">${String(i + 1).padStart(2, '0')}</span></div>
-        <ul class="q-items">${g.items.map(([n, p, href]) => {
-          const img = g.items.every(x => ITEM_IMG[x[0]]) ? ITEM_IMG[n] : '';
+        ${g.note ? `<p class="q-menu-note">${esc(tx(g.note))}</p>` : ''}<ul class="q-items">${g.items.map(([n, p, href]) => {
+          const img = g.items.every(x => ITEM_IMG[x[0].en]) ? ITEM_IMG[n.en] : '';
           const price = p === '—' ? T[lang].soon : esc(p);
-          const inner = `${img ? `<span class="q-thumb"><img src="${img}" alt="" loading="lazy"></span>` : ''}<span class="q-name">${esc(nm(n))}</span><span class="q-dots"></span><b class="q-price">${price}</b>`;
+          const inner = `${img ? `<span class="q-thumb"><img src="${img}" alt="" loading="lazy"></span>` : ''}<span class="q-name">${esc(tx(n))}</span><span class="q-dots"></span><b class="q-price">${price}</b>`;
           return `<li class="q-item${img ? ' has-img' : ''}">${href ? `<a href="${href}">${inner}</a>` : inner}</li>`;
         }).join('')}</ul>
       </section>`).join('');

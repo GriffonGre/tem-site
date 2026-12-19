@@ -111,8 +111,8 @@
   let splits = [];
   const renderPrices = () => {
     const box = $('[data-price-menu]'); if (!box || !window.TEM_MENU) return;
-    box.innerHTML = window.TEM_MENU.map(g => `<section><h4>${tx(g.t)}</h4><ul>${g.items.map(([n, p, href]) =>
-      `<li>${href ? `<a href="${href}">${n}</a>` : n}<span></span><b>${p}</b></li>`).join('')}</ul></section>`).join('');
+    box.innerHTML = window.TEM_MENU.map(g => `<section><h4>${tx(g.t)}</h4>${g.note ? `<p>${tx(g.note)}</p>` : ''}<ul>${g.items.map(([n, p, href]) =>
+      `<li>${href ? `<a href="${href}">${tx(n)}</a>` : tx(n)}<span></span><b>${p}</b></li>`).join('')}</ul></section>`).join('');
   };
   const applyLang = () => {
     renderPrices();
