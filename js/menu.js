@@ -38,7 +38,13 @@
       ['king',29,-7,16,14],['flowers',62,-8,14,-12]];
     const stamps = (list) => `<div class="pg__stamps" aria-hidden="true">${list.map(([f, x, y, w, r], k) => `<img src="assets/stamps/${f}.webp" alt="" style="left:${x}%;top:${y}%;width:${w}%;--r:${r}deg;--d:${k * 60}ms">`).join('')}</div>`;
     const pages = [`<div class="pg pg--cover pg--stamped" data-density="hard">${stamps(ST)}<div class="pg__in"><img class="pg__logo" src="assets/tem-art-cream.svg?v=12191437" alt="TEM"><span class="pg__rule"></span><h2>${esc(T[lang].cover)}</h2><p>Specialty Coffee & Art Space · Nha Trang</p><i class="pg__seal">56</i></div></div>`];
-    M.forEach((g, i) => {
+    const PORT = innerWidth < 760;
+    const listHTML = (g) => `<ul>${g.items.map(([n, p, href, offer]) => {
+        const price = priceText(p, offer);
+        const nmh = href ? `<a href="${href}">${esc(tx(n))}</a>` : esc(tx(n));
+        return `<li><span>${nmh}</span><i></i><b>${price}</b></li>`; }).join('')}</ul>`;
+    if (PORT) M.forEach((g, i) => pages.push(`<div class="pg pg--list pg--combo"><div class="pg__in"><div class="pg__top"><b class="pg__no">${n2(i)}</b><h4>${esc(tx(g.t))}</h4></div>${g.note ? `<p class="pg__note">${esc(tx(g.note))}</p>` : ''}${listHTML(g)}<figure class="pg__pic"><img src="${g.image || CAT_IMG[i % CAT_IMG.length]}" alt=""></figure></div></div>`));
+    else M.forEach((g, i) => {
       pages.push(`<div class="pg pg--photo"><div class="pg__in"><b class="pg__no">${n2(i)}</b><figure class="pg__stamp"><img src="${g.image || CAT_IMG[i % CAT_IMG.length]}" alt=""><span class="pg__corner pg__corner--a"></span><span class="pg__corner pg__corner--b"></span></figure><h3>${esc(tx(g.t))}</h3><span class="pg__pm">TEM · ${n2(i)}</span></div></div>`);
       pages.push(`<div class="pg pg--list"><div class="pg__in"><h4>${esc(tx(g.t))}</h4>${g.note ? `<p class="pg__note">${esc(tx(g.note))}</p>` : ''}<ul>${g.items.map(([n, p, href, offer]) => {
         const price = priceText(p, offer);
@@ -50,9 +56,9 @@
     const W = Math.min(470, Math.max(280, Math.round((stage.clientWidth || 360) * (innerWidth < 760 ? .96 : .46))));
     flip = new St.PageFlip(book, { width: W, height: Math.round(W * 1.38), size: 'fixed', showCover: true, usePortrait: true, mobileScrollSupport: true, maxShadowOpacity: .55, flippingTime: 900, drawShadow: true, autoSize: true });
     flip.loadFromHTML(book.querySelectorAll('.pg'));
-    $('[data-chips]').innerHTML = M.map((g, i) => `<button data-p="${1 + i * 2}">${esc(tx(g.t))}</button>`).join('');
+    $('[data-chips]').innerHTML = M.map((g, i) => `<button data-p="${PORT ? 1 + i : 1 + i * 2}">${esc(tx(g.t))}</button>`).join('');
     const total = flip.getPageCount(), cnt = $('[data-count]');
-    const mark = () => { const c = flip.getCurrentPageIndex(); if (cnt) cnt.textContent = (c + 1) + ' / ' + total; $$('[data-chips] button').forEach(b => { const p = +b.dataset.p; b.classList.toggle('on', c === p || c === p + 1); }); };
+    const mark = () => { const c = flip.getCurrentPageIndex(); if (cnt) cnt.textContent = (c + 1) + ' / ' + total; $$('[data-chips] button').forEach(b => { const p = +b.dataset.p; b.classList.toggle('on', c === p || (!PORT && c === p + 1)); }); };
     const center = () => { const c = flip.getCurrentPageIndex(), land = flip.getOrientation && flip.getOrientation() === 'landscape';
       book.style.transform = !land ? '' : c === 0 ? 'translateX(-25%)' : c >= total - 1 ? 'translateX(25%)' : ''; };
     book.style.transition = 'transform .9s cubic-bezier(.3,.7,.2,1)';
