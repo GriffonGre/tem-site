@@ -157,7 +157,7 @@ window.TEM_MENU = [
     [{"en": "Blueberry Matcha", "vi": "Matcha việt quất"}, "45k"],
     [{"en": "Coconut Matcha", "vi": "Matcha dừa"}, "45k"]
   ] },
-  { t: {"en": "Cacao and matcha lattes", "vi": "Ca cao và matcha latte"}, items: [
+  { image: "assets/menu/matcha-latte.webp", t: {"en": "Cacao and matcha lattes", "vi": "Ca cao và matcha latte"}, items: [
     [{"en": "Cacao (iced or hot)", "vi": "Ca cao (đá hoặc nóng)"}, "40k"],
     [{"en": "Matcha Latte", "vi": "Matcha latte"}, "40k"],
     [{"en": "Oat Milk Matcha", "vi": "Matcha sữa yến mạch"}, "40k"]
