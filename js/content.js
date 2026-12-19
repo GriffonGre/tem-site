@@ -87,7 +87,7 @@ window.TEM_VIDEOS = [
 ];
 
 // Wall: drinks and corners of the café (photos from the owner)
-window.TEM_WALL = Array.from({length:12},(_,i)=>'assets/wall/w'+String(i+1).padStart(2,'0')+'.jpg').concat(['assets/life/l01.jpg','assets/life/l02.jpg','assets/life/l15.jpg','assets/life/l09.jpg']);
+window.TEM_WALL = Array.from({length:12},(_,i)=>'assets/wall/w'+String(i+1).padStart(2,'0')+'.jpg').concat(['assets/life/l01.jpg','assets/life/l02.jpg','assets/life/l15.jpg','assets/life/l09.jpg','assets/life/l18.jpg','assets/life/l17.jpg','assets/life/l24.jpg']);
 
 // Renders social buttons into every [data-socials] element
 window.TEM_renderSocials = function () {
@@ -122,7 +122,7 @@ window.TEM_MENU = [
     [{"en": "Oat Milk Latte", "vi": "Cà phê latte sữa yến mạch"}, "45k"],
     [{"en": "Frappuccino", "vi": "Cà phê đá xay"}, "45k"]
   ] },
-  { t: {"en": "Cold brew", "vi": "Cà phê ủ lạnh"}, items: [
+  { t: {"en": "Cold brew", "vi": "Cà phê ủ lạnh"}, image: "assets/life/l25.jpg", items: [
     [{"en": "Cold Brew Iced", "vi": "Cà phê ủ lạnh dùng với đá"}, "35k"],
     [{"en": "Cold Brew TEM Golden", "vi": "Cà phê ủ lạnh TEM Golden"}, "45k"],
     [{"en": "Cold Brew TEM Emerald", "vi": "Cà phê ủ lạnh TEM Emerald"}, "45k"]
@@ -135,7 +135,7 @@ window.TEM_MENU = [
     [{"en": "Jasmine Honey Tea", "vi": "Trà hoa nhài mật ong"}, "35k"],
     [{"en": "Ginger Tea", "vi": "Trà gừng"}, "35k"]
   ] },
-  { t: {"en": "Fruit sodas", "vi": "Soda trái cây"}, items: [
+  { t: {"en": "Fruit sodas", "vi": "Soda trái cây"}, image: "assets/life/l23.jpg", items: [
     [{"en": "Iced Lemon Soda", "vi": "Soda chanh đá"}, "30k"],
     [{"en": "Iced Pineapple Soda", "vi": "Soda dứa đá"}, "30k"],
     [{"en": "Iced Mint Soda", "vi": "Soda bạc hà đá"}, "30k"],
@@ -150,14 +150,14 @@ window.TEM_MENU = [
     [{"en": "Iced Guava Juice", "vi": "Nước ổi đá"}, "25k"],
     [{"en": "Coconut Water", "vi": "Nước dừa"}, "25k"]
   ] },
-  { t: {"en": "Taro and matcha", "vi": "Khoai môn và matcha"}, image: 'assets/menu/iced-matcha.webp', items: [
+  { t: {"en": "Taro and matcha", "vi": "Khoai môn và matcha"}, image: 'assets/life/l16.jpg', items: [
     [{"en": "Coconut Taro", "vi": "Khoai môn cốt dừa"}, "45k"],
     [{"en": "Oat Milk Taro", "vi": "Khoai môn sữa yến mạch"}, "45k"],
     [{"en": "Strawberry Matcha", "vi": "Matcha dâu"}, "45k"],
     [{"en": "Blueberry Matcha", "vi": "Matcha việt quất"}, "45k"],
     [{"en": "Coconut Matcha", "vi": "Matcha dừa"}, "45k"]
   ] },
-  { image: "assets/menu/matcha-latte.webp", t: {"en": "Cacao and matcha lattes", "vi": "Ca cao và matcha latte"}, items: [
+  { image: "assets/life/l19.jpg", t: {"en": "Cacao and matcha lattes", "vi": "Ca cao và matcha latte"}, items: [
     [{"en": "Cacao (iced or hot)", "vi": "Ca cao (đá hoặc nóng)"}, "40k"],
     [{"en": "Matcha Latte", "vi": "Matcha latte"}, "40k"],
     [{"en": "Oat Milk Matcha", "vi": "Matcha sữa yến mạch"}, "40k"]

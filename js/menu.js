@@ -7,7 +7,9 @@
   // a photo for each category, and for signature drinks
   // photo pauses between menu sections: real TEM corners
   const BREAKS = { 2: ['assets/life/l10.jpg', { en: 'Tiệm cà phê TEM · since 2019', vi: 'Tiệm cà phê TEM · từ 2019' }],
-                   5: ['assets/life/l02.jpg', { en: 'Stamp lanterns over the room', vi: 'Những chiếc đèn dán tem' }] };
+                   5: ['assets/life/l21.jpg', { en: 'Stamp lanterns over the room', vi: 'Những chiếc đèn dán tem' }],
+                   7: ['assets/life/l22.jpg', { en: 'Iced matcha over red beans', vi: 'Matcha đá với đậu đỏ' }],
+                   8: ['assets/life/l20.jpg', { en: 'A leaf of matcha by the lotus pot', vi: 'Lá matcha bên chậu sen' }] };
   const CAT_IMG = ['assets/egg/cup.jpg', 'assets/wall/w04.jpg', 'assets/wall/w03.jpg', 'assets/wall/w06.jpg', 'assets/wall/w08.jpg', 'assets/wall/w01.jpg', 'assets/wall/w10.jpg'];
   const ITEM_IMG = {
     'Cold Brew Iced': 'assets/wall/w03.jpg', 'Cold Brew TEM Golden': 'assets/wall/w11.jpg', 'Cold Brew TEM Emerald': 'assets/wall/w10.jpg',
