@@ -5,8 +5,6 @@
     vi: { kicker: 'TEM · Specialty Coffee & Art Space', title: 'Thực đơn', sub: 'Buổi sáng chậm rãi, cà phê chuẩn vị. Giá tính bằng nghìn đồng.', artSpace: 'TEM', foot: 'Cảm ơn bạn đã ghé TEM.', soon: 'Hỏi quầy', albumK: 'Lật từng trang album tem của chúng tôi', albumHint: 'Vuốt hoặc kéo góc trang để lật. Danh sách đầy đủ ở bên dưới.', cover: 'Thực đơn', back: 'Cảm ơn bạn đã ghé TEM', open: 'Mở album' }
   };
   // a photo for each category, and for signature drinks
-  // photo pauses between menu sections: real TEM corners
-  const BREAKS = {};
   const CAT_IMG = ['assets/egg/cup.jpg', 'assets/wall/w04.jpg', 'assets/wall/w03.jpg', 'assets/wall/w06.jpg', 'assets/wall/w08.jpg', 'assets/wall/w01.jpg', 'assets/wall/w10.jpg'];
   const ITEM_IMG = {
     'Cold Brew Iced': 'assets/wall/w03.jpg', 'Cold Brew TEM Golden': 'assets/wall/w11.jpg', 'Cold Brew TEM Emerald': 'assets/wall/w10.jpg',
@@ -81,9 +79,8 @@
           const inner = `${img ? `<span class="q-thumb"><img src="${img}" alt="" loading="lazy"></span>` : ''}<span class="q-name">${esc(tx(n))}</span><span class="q-dots"></span><b class="q-price">${price}</b>`;
           return `<li class="q-item${img ? ' has-img' : ''}">${href ? `<a href="${href}">${inner}</a>` : inner}</li>`;
         }).join('')}</ul>
-      </section>${BREAKS[i] ? `<figure class="q-break"><img src="${BREAKS[i][0]}" alt="" loading="lazy"><figcaption>${esc(tx(BREAKS[i][1]))}</figcaption></figure>` : ''}`).join('');
+      </section>`).join('');
     animate();
-    $$('.q-break img').forEach(im => gsap.fromTo(im, { yPercent: -8 }, { yPercent: 8, ease: 'none', scrollTrigger: { trigger: im.parentNode, start: 'top bottom', end: 'bottom top', scrub: true } }));
     TEM_album();
     window.TEM_reveal && window.TEM_reveal();
   };

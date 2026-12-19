@@ -42,17 +42,11 @@
     { x: '58%', y: '74%', w: 'clamp(90px,10vw,160px)', ar: '3/4' },
     { x: '-2%', y: '64%', w: 'clamp(90px,11vw,170px)', ar: '1/1' },
     { x: '64%', y: '30%', w: 'clamp(70px,7vw,110px)',  ar: '3/4' },
-    { x: '16%', y: '34%', w: 'clamp(70px,7vw,110px)',  ar: '4/5' },
-    { x: '30%', y: '80%', w: 'clamp(80px,8vw,130px)',  ar: '3/4' },
-    { x: '92%', y: '30%', w: 'clamp(70px,8vw,120px)',  ar: '3/4' },
-    { x: '6%',  y: '-2%', w: 'clamp(60px,6vw,100px)',  ar: '1/1' },
-    { x: '72%', y: '84%', w: 'clamp(70px,7vw,110px)',  ar: '4/5' }
+    { x: '16%', y: '34%', w: 'clamp(70px,7vw,110px)',  ar: '4/5' }
   ];
-  const LIFE = ['l16','l18','l20','l25','l08','l22','l19','l04','l13','l23','l12','l07'].map(n => ({ img: 'assets/life/' + n + '.jpg', depth: 1 }));
   const field = $('[data-hero-field]');
   heroSlots.forEach((s, i) => {
-    const o = i % 2 ? LIFE[(i >> 1) % LIFE.length] : OBJ[(i >> 1) % OBJ.length];
-    if (i % 2) o.depth = OBJ[i % OBJ.length].depth;
+    const o = OBJ[i % OBJ.length];
     const el = document.createElement('div');
     el.className = 'hero__obj';
     el.style.cssText = `--x:${s.x};--y:${s.y};--w:${s.w};--ar:${s.ar}`;
@@ -96,9 +90,9 @@
     const col = document.createElement('div');
     col.className = 'wall__col';
     col.dataset.speed = [-.35, .25, -.55, .15][c];
-    const WALL = window.TEM_WALL || [];
-    for (let k = c; k < WALL.length; k += 4) {
-      const src = WALL[k];
+    for (let k = 0; k < 6; k++) {
+      const WALL = window.TEM_WALL || [];
+      const src = (k % 2 && WALL.length) ? WALL[(c * 3 + k) % WALL.length] : OBJ[(c * 5 + k) % OBJ.length].img;
       col.insertAdjacentHTML('beforeend', `<div class="stamp"><img src="${src}" alt="" loading="lazy"></div>`);
     }
     wall.appendChild(col);
@@ -267,7 +261,7 @@
   mm.add('(min-width: 761px)', () => {
     const dist = () => track.scrollWidth - innerWidth;
     const h = gsap.to(track, { x: () => -dist(), ease: 'none',
-      scrollTrigger: { trigger: '.atlas', start: 'top top', end: () => '+=' + dist() * .7, pin: true, scrub: .6, invalidateOnRefresh: true } });
+      scrollTrigger: { trigger: '.atlas', start: 'top top', end: () => '+=' + dist() * .45, pin: true, scrub: .6, invalidateOnRefresh: true } });
     gsap.to('.atlas__head', { opacity: 0, x: -120, ease: 'none',
       scrollTrigger: { trigger: '.atlas', start: 'top top', end: () => '+=' + innerWidth * .5, scrub: true } });
     $$('.card').forEach(card => {
@@ -451,20 +445,4 @@ addEventListener('load', () => setTimeout(() => {
     row.appendChild(a); });
   tmp.remove();
   row.style.setProperty('grid-template-columns', `repeat(${row.children.length},1fr)`, 'important');
-})();
-
-/* Morning light: horizontal gallery, pinned on desktop, swipe on phones */
-(() => {
-  const sec = document.querySelector('.light'); if (!sec || !window.gsap || !window.ScrollTrigger) return;
-  const track = sec.querySelector('.light__track');
-  ScrollTrigger.matchMedia({
-    '(min-width: 761px)': () => {
-      const dist = () => track.scrollWidth - innerWidth + 80;
-      gsap.to(track, { x: () => -dist(), ease: 'none', scrollTrigger: { trigger: sec, start: 'top top', end: () => '+=' + dist(), pin: '.light__pin', scrub: .6, invalidateOnRefresh: true } });
-      sec.querySelectorAll('.light__card img').forEach(img => gsap.fromTo(img, { xPercent: -8 }, { xPercent: 8, ease: 'none', scrollTrigger: { trigger: sec, start: 'top top', end: () => '+=' + dist(), scrub: true } }));
-    }
-  });
-  gsap.from(sec.querySelectorAll('.light__card'), { y: 60, opacity: 0, rotate: i => (i % 2 ? 3 : -3), stagger: .08, duration: 1, ease: 'power3.out', clearProps: 'opacity', scrollTrigger: { trigger: sec, start: 'top 70%' } });
-  const door = document.querySelector('.visit__door img');
-  door && gsap.fromTo(door, { scale: 1.15, yPercent: -6 }, { scale: 1, yPercent: 6, ease: 'none', scrollTrigger: { trigger: '.visit__door', start: 'top bottom', end: 'bottom top', scrub: true } });
 })();
