@@ -33,7 +33,7 @@
     const stamps = (list) => `<div class="pg__stamps" aria-hidden="true">${list.map(([f, x, y, w, r], k) => `<img src="assets/stamps/${f}.webp" alt="" style="left:${x}%;top:${y}%;width:${w}%;--r:${r}deg;--d:${k * 60}ms">`).join('')}</div>`;
     const pages = [`<div class="pg pg--cover pg--stamped" data-density="hard">${stamps(ST)}<div class="pg__in"><img class="pg__logo" src="assets/tem-art-cream.svg?v=12171919" alt="TEM"><span class="pg__rule"></span><h2>${esc(T[lang].cover)}</h2><p>Art Cafe · Nha Trang</p><i class="pg__seal">56</i></div></div>`];
     M.forEach((g, i) => {
-      pages.push(`<div class="pg pg--photo"><div class="pg__in"><b class="pg__no">${n2(i)}</b><figure class="pg__stamp"><img src="${CAT_IMG[i % CAT_IMG.length]}" alt=""><span class="pg__corner pg__corner--a"></span><span class="pg__corner pg__corner--b"></span></figure><h3>${esc(tx(g.t))}</h3><span class="pg__pm">TEM · ${n2(i)}</span></div></div>`);
+      pages.push(`<div class="pg pg--photo"><div class="pg__in"><b class="pg__no">${n2(i)}</b><figure class="pg__stamp"><img src="${g.image || CAT_IMG[i % CAT_IMG.length]}" alt=""><span class="pg__corner pg__corner--a"></span><span class="pg__corner pg__corner--b"></span></figure><h3>${esc(tx(g.t))}</h3><span class="pg__pm">TEM · ${n2(i)}</span></div></div>`);
       pages.push(`<div class="pg pg--list"><div class="pg__in"><h4>${esc(tx(g.t))}</h4>${g.note ? `<p class="pg__note">${esc(tx(g.note))}</p>` : ''}<ul>${g.items.map(([n, p, href]) => {
         const price = p === '—' ? T[lang].soon : esc(p);
         const nmh = href ? `<a href="${href}">${esc(tx(n))}</a>` : esc(tx(n));
@@ -66,7 +66,7 @@
     $('[data-tabs]').innerHTML = M.map((g, i) => `<a href="#c${i}" data-tab="${i}">${esc(tx(g.t))}</a>`).join('');
     $('[data-list]').innerHTML = M.map((g, i) => `
       <section class="q-cat" id="c${i}">
-        <div class="q-cat__band"><img src="${CAT_IMG[i % CAT_IMG.length]}" alt="" loading="lazy"><h2>${esc(tx(g.t))}</h2><span class="q-cat__n">${String(i + 1).padStart(2, '0')}</span></div>
+        <div class="q-cat__band"><img src="${g.image || CAT_IMG[i % CAT_IMG.length]}" alt="" loading="lazy"><h2>${esc(tx(g.t))}</h2><span class="q-cat__n">${String(i + 1).padStart(2, '0')}</span></div>
         ${g.note ? `<p class="q-menu-note">${esc(tx(g.note))}</p>` : ''}<ul class="q-items">${g.items.map(([n, p, href]) => {
           const img = g.items.every(x => ITEM_IMG[x[0].en]) ? ITEM_IMG[n.en] : '';
           const price = p === '—' ? T[lang].soon : esc(p);
