@@ -87,7 +87,7 @@ window.TEM_VIDEOS = [
 ];
 
 // Wall: drinks and corners of the café (photos from the owner)
-window.TEM_WALL = Array.from({length:12},(_,i)=>'assets/wall/w'+String(i+1).padStart(2,'0')+'.jpg');
+window.TEM_WALL = Array.from({length:12},(_,i)=>'assets/wall/w'+String(i+1).padStart(2,'0')+'.jpg').concat(['assets/life/l01.jpg','assets/life/l02.jpg','assets/life/l15.jpg','assets/life/l09.jpg']);
 
 // Renders social buttons into every [data-socials] element
 window.TEM_renderSocials = function () {
@@ -114,7 +114,7 @@ window.TEM_MENU = [
     [{"en": "Coconut Coffee", "vi": "Cà phê cốt dừa"}, "40k"],
     [{"en": "Egg Coffee", "vi": "Cà phê trứng"}, "45k", "egg-coffee.html"]
   ] },
-  { t: {"en": "Italian coffee", "vi": "Cà phê Ý"}, items: [
+  { t: {"en": "Italian coffee", "vi": "Cà phê Ý"}, image: "assets/life/l06.jpg", items: [
     [{"en": "Espresso / Americano", "vi": "Cà phê espresso / americano"}, "40k"],
     [{"en": "Lemon Americano", "vi": "Cà phê americano chanh"}, "45k"],
     [{"en": "Cappuccino / Latte", "vi": "Cà phê cappuccino / latte"}, "45k"],

@@ -90,9 +90,9 @@
     const col = document.createElement('div');
     col.className = 'wall__col';
     col.dataset.speed = [-.35, .25, -.55, .15][c];
-    for (let k = 0; k < 6; k++) {
-      const WALL = window.TEM_WALL || [];
-      const src = (k % 2 && WALL.length) ? WALL[(c * 3 + k) % WALL.length] : OBJ[(c * 5 + k) % OBJ.length].img;
+    const WALL = window.TEM_WALL || [];
+    for (let k = c; k < WALL.length; k += 4) {
+      const src = WALL[k];
       col.insertAdjacentHTML('beforeend', `<div class="stamp"><img src="${src}" alt="" loading="lazy"></div>`);
     }
     wall.appendChild(col);
@@ -445,4 +445,20 @@ addEventListener('load', () => setTimeout(() => {
     row.appendChild(a); });
   tmp.remove();
   row.style.setProperty('grid-template-columns', `repeat(${row.children.length},1fr)`, 'important');
+})();
+
+/* Morning light: horizontal gallery, pinned on desktop, swipe on phones */
+(() => {
+  const sec = document.querySelector('.light'); if (!sec || !window.gsap || !window.ScrollTrigger) return;
+  const track = sec.querySelector('.light__track');
+  ScrollTrigger.matchMedia({
+    '(min-width: 761px)': () => {
+      const dist = () => track.scrollWidth - innerWidth + 80;
+      gsap.to(track, { x: () => -dist(), ease: 'none', scrollTrigger: { trigger: sec, start: 'top top', end: () => '+=' + dist(), pin: '.light__pin', scrub: .6, invalidateOnRefresh: true } });
+      sec.querySelectorAll('.light__card img').forEach(img => gsap.fromTo(img, { xPercent: -8 }, { xPercent: 8, ease: 'none', scrollTrigger: { trigger: sec, start: 'top top', end: () => '+=' + dist(), scrub: true } }));
+    }
+  });
+  gsap.from(sec.querySelectorAll('.light__card'), { y: 60, opacity: 0, rotate: i => (i % 2 ? 3 : -3), stagger: .08, duration: 1, ease: 'power3.out', clearProps: 'opacity', scrollTrigger: { trigger: sec, start: 'top 70%' } });
+  const door = document.querySelector('.visit__door img');
+  door && gsap.fromTo(door, { scale: 1.15, yPercent: -6 }, { scale: 1, yPercent: 6, ease: 'none', scrollTrigger: { trigger: '.visit__door', start: 'top bottom', end: 'bottom top', scrub: true } });
 })();
