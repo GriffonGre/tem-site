@@ -6,10 +6,7 @@
   };
   // a photo for each category, and for signature drinks
   // photo pauses between menu sections: real TEM corners
-  const BREAKS = { 2: ['assets/life/l10.jpg', { en: 'Tiệm cà phê TEM · since 2019', vi: 'Tiệm cà phê TEM · từ 2019' }],
-                   5: ['assets/life/l21.jpg', { en: 'Stamp lanterns over the room', vi: 'Những chiếc đèn dán tem' }],
-                   7: ['assets/life/l22.jpg', { en: 'Iced matcha over red beans', vi: 'Matcha đá với đậu đỏ' }],
-                   8: ['assets/life/l20.jpg', { en: 'A leaf of matcha by the lotus pot', vi: 'Lá matcha bên chậu sen' }] };
+  const BREAKS = {};
   const CAT_IMG = ['assets/egg/cup.jpg', 'assets/wall/w04.jpg', 'assets/wall/w03.jpg', 'assets/wall/w06.jpg', 'assets/wall/w08.jpg', 'assets/wall/w01.jpg', 'assets/wall/w10.jpg'];
   const ITEM_IMG = {
     'Cold Brew Iced': 'assets/wall/w03.jpg', 'Cold Brew TEM Golden': 'assets/wall/w11.jpg', 'Cold Brew TEM Emerald': 'assets/wall/w10.jpg',
@@ -79,7 +76,7 @@
       <section class="q-cat" id="c${i}">
         <div class="q-cat__band"><img src="${g.image || CAT_IMG[i % CAT_IMG.length]}" alt="" loading="lazy"><h2>${esc(tx(g.t))}</h2><span class="q-cat__n">${String(i + 1).padStart(2, '0')}</span></div>
         ${g.note ? `<p class="q-menu-note">${esc(tx(g.note))}</p>` : ''}<ul class="q-items">${g.items.map(([n, p, href, offer]) => {
-          const img = g.items.every(x => ITEM_IMG[x[0].en]) ? ITEM_IMG[n.en] : '';
+          const img = '';
           const price = priceText(p, offer);
           const inner = `${img ? `<span class="q-thumb"><img src="${img}" alt="" loading="lazy"></span>` : ''}<span class="q-name">${esc(tx(n))}</span><span class="q-dots"></span><b class="q-price">${price}</b>`;
           return `<li class="q-item${img ? ' has-img' : ''}">${href ? `<a href="${href}">${inner}</a>` : inner}</li>`;

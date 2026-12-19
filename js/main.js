@@ -42,11 +42,17 @@
     { x: '58%', y: '74%', w: 'clamp(90px,10vw,160px)', ar: '3/4' },
     { x: '-2%', y: '64%', w: 'clamp(90px,11vw,170px)', ar: '1/1' },
     { x: '64%', y: '30%', w: 'clamp(70px,7vw,110px)',  ar: '3/4' },
-    { x: '16%', y: '34%', w: 'clamp(70px,7vw,110px)',  ar: '4/5' }
+    { x: '16%', y: '34%', w: 'clamp(70px,7vw,110px)',  ar: '4/5' },
+    { x: '30%', y: '80%', w: 'clamp(80px,8vw,130px)',  ar: '3/4' },
+    { x: '92%', y: '30%', w: 'clamp(70px,8vw,120px)',  ar: '3/4' },
+    { x: '6%',  y: '-2%', w: 'clamp(60px,6vw,100px)',  ar: '1/1' },
+    { x: '72%', y: '84%', w: 'clamp(70px,7vw,110px)',  ar: '4/5' }
   ];
+  const LIFE = ['l16','l18','l20','l25','l08','l22','l19','l04','l13','l23','l12','l07'].map(n => ({ img: 'assets/life/' + n + '.jpg', depth: 1 }));
   const field = $('[data-hero-field]');
   heroSlots.forEach((s, i) => {
-    const o = OBJ[i % OBJ.length];
+    const o = i % 2 ? LIFE[(i >> 1) % LIFE.length] : OBJ[(i >> 1) % OBJ.length];
+    if (i % 2) o.depth = OBJ[i % OBJ.length].depth;
     const el = document.createElement('div');
     el.className = 'hero__obj';
     el.style.cssText = `--x:${s.x};--y:${s.y};--w:${s.w};--ar:${s.ar}`;
