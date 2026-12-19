@@ -1,5 +1,5 @@
 /* TEM real map: MapLibre + OpenFreeMap (OpenStreetMap data), styled in TEM colours */
-const entrance = [109.1885853, 12.2376333];
+const entrance = [109.188659, 12.237706];
 const turnAt = [109.19032, 12.237682];
 const detail = { center: [109.18927, 12.23812], zoom: 16.95, pitch: 40, bearing: 10 };
 window.TEM_GEO = {
@@ -9,7 +9,7 @@ window.TEM_GEO = {
   // Tháp Trầm Hương -> Trần Phú -> Nguyễn Thị Minh Khai -> Mê Linh -> Ngô Đức Kế -> Định Cư (real OSM geometry)
   route: [[109.19692, 12.24056], [109.19658, 12.23972], [109.19669, 12.23874], [109.19283, 12.23842], [109.19236, 12.23835],
     [109.19220, 12.23832], [109.19143, 12.23801], [109.19098, 12.23787], turnAt,
-    [109.189784, 12.238160], [109.18899, 12.23884], [109.188271, 12.238049], [109.188659, 12.237706], entrance]
+    [109.189784, 12.238160], [109.18899, 12.23884], [109.188271, 12.238049], entrance]
 };
 
 window.TEM_mapStyle = function (dark) {
@@ -78,13 +78,14 @@ window.TEM_initMap = function (el) {
     const arrow = mk('tmk tmk--direction', '<svg viewBox="0 0 24 24"><path d="M6 4L17 12L6 20" fill="none" stroke="#17382B" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/></svg>', [(turnAt[0]+elbow[0])/2,(turnAt[1]+elbow[1])/2], 'center');
     const syncLabels = () => {
       el.classList.toggle('at-door', map.getZoom() >= 16.9);
-      el.classList.toggle('gate-detail', map.getZoom() >= 18.6); const pos = map.project(turnAt), next = map.project(elbow);
+      const pos = map.project(turnAt), next = map.project(elbow);
       arrow.getElement().firstChild.style.transform = 'rotate(' + Math.atan2(next.y-pos.y, next.x-pos.x) + 'rad)';
+      turn.getElement().style.visibility = pos.x < 0 || pos.x > el.clientWidth || pos.y < 0 || pos.y > el.clientHeight ? 'hidden' : '';
       turn.setOffset([Math.min(el.clientWidth - 166, Math.max(100, pos.x)) - pos.x, 18]);
     };
     map.on('move', syncLabels); syncLabels();
     turn.getElement().classList.add('is-off');
-    mk('tmk tmk--tem', '<span class="tmk__ph"><img src="assets/route/gate.jpg" alt=""><em>' + (vi ? 'Cổng xanh' : 'Green gate') + '</em></span><span class="tmk__badge"><img src="assets/tem-art-cream.svg?v=12171919" alt="TEM"></span><b>56 Định Cư</b><i></i>', G.tem).setOffset([0, 7]);
+    mk('tmk tmk--tem', '<span class="tmk__ph"><img src="assets/route/tem-sign.jpg" alt=""><em>' + (vi ? 'Biển hiệu TEM' : 'TEM sign') + '</em></span><span class="tmk__badge"><img src="assets/tem-art-cream.svg?v=12171919" alt="TEM"></span><b>56 Định Cư</b><i></i>', G.tem).setOffset([0, 7]);
     mk('tmk tmk--lm', '<span>Tháp Trầm Hương</span>', G.tower, 'top');
     mk('tmk tmk--lm', '<span>Làng Ngon</span>', G.langNgon, 'top');
     // densify the route, then draw it in when the map is visible
