@@ -1,15 +1,15 @@
 /* TEM real map: MapLibre + OpenFreeMap (OpenStreetMap data), styled in TEM colours */
 const entrance = [109.1885853, 12.2376333];
-const turnAt = [109.188979, 12.237326];
-const detail = { center: [109.18881, 12.23761], zoom: 18.1, pitch: 40, bearing: 10 };
+const turnAt = [109.19032, 12.237682];
+const detail = { center: [109.18927, 12.23812], zoom: 16.95, pitch: 40, bearing: 10 };
 window.TEM_GEO = {
   tem: entrance,
   tower: [109.19692, 12.24056],
   langNgon: [109.18950, 12.23617],
-  // Tháp Trầm Hương -> Trần Phú -> Nguyễn Thị Minh Khai -> Định Cư (real OSM geometry)
+  // Tháp Trầm Hương -> Trần Phú -> Nguyễn Thị Minh Khai -> Mê Linh -> Ngô Đức Kế -> Định Cư (real OSM geometry)
   route: [[109.19692, 12.24056], [109.19658, 12.23972], [109.19669, 12.23874], [109.19283, 12.23842], [109.19236, 12.23835],
-    [109.19220, 12.23832], [109.19143, 12.23801], [109.19098, 12.23787], [109.19032, 12.23768], [109.19008, 12.23760],
-    [109.189585, 12.237468], turnAt, [109.188716, 12.237656], [109.188659, 12.237706], entrance]
+    [109.19220, 12.23832], [109.19143, 12.23801], [109.19098, 12.23787], turnAt,
+    [109.189784, 12.238160], [109.18899, 12.23884], [109.188271, 12.238049], [109.188659, 12.237706], entrance]
 };
 
 window.TEM_mapStyle = function (dark) {
@@ -72,13 +72,13 @@ window.TEM_initMap = function (el) {
     map.addLayer({ id: 'dinhcu-glow', type: 'line', source: 'dinhcu', layout: { 'line-cap': 'round' }, paint: { 'line-color': '#17382B', 'line-width': ['interpolate', ['linear'], ['zoom'], 15, 6, 18, 26], 'line-opacity': .18 } }, 'route-glow');
     map.addLayer({ id: 'dinhcu-name', type: 'symbol', source: 'dinhcu', minzoom: 16.5, layout: { 'symbol-placement': 'line-center', 'text-field': ['get', 'n'], 'text-font': ['Noto Sans Bold'], 'text-size': 15, 'text-letter-spacing': .12, 'text-offset': [0, -1.3] }, paint: { 'text-color': '#17382B', 'text-halo-color': '#FFFAF0', 'text-halo-width': 2.5 } });
     const vi = (document.documentElement.lang || 'vi').startsWith('vi');
-    const turn = mk('tmk tmk--turn', `<span>${vi ? 'Rẽ phải vào Định Cư' : 'Turn right onto Định Cư'}</span>`, turnAt, 'top');
+    const turn = mk('tmk tmk--turn', `<span>${vi ? 'Rẽ phải vào Mê Linh' : 'Turn right onto Mê Linh'}</span>`, turnAt, 'top');
     turn.setOffset([0, 18]);
-    const elbow = full[full.length - 3];
+    const elbow = full[full.indexOf(turnAt) + 1];
     const arrow = mk('tmk tmk--direction', '<svg viewBox="0 0 24 24"><path d="M6 4L17 12L6 20" fill="none" stroke="#17382B" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/></svg>', [(turnAt[0]+elbow[0])/2,(turnAt[1]+elbow[1])/2], 'center');
     const syncLabels = () => {
       el.classList.toggle('at-door', map.getZoom() >= 16.9);
-      const pos = map.project(turnAt), next = map.project(elbow);
+      el.classList.toggle('gate-detail', map.getZoom() >= 18.6); const pos = map.project(turnAt), next = map.project(elbow);
       arrow.getElement().firstChild.style.transform = 'rotate(' + Math.atan2(next.y-pos.y, next.x-pos.x) + 'rad)';
       turn.setOffset([Math.min(el.clientWidth - 166, Math.max(100, pos.x)) - pos.x, 18]);
     };

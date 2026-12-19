@@ -127,8 +127,8 @@ window.TEM_MENU = [
     [{"en": "Cold Brew TEM Golden", "vi": "Cà phê ủ lạnh TEM Golden"}, "45k"],
     [{"en": "Cold Brew TEM Emerald", "vi": "Cà phê ủ lạnh TEM Emerald"}, "45k"]
   ] },
-  { t: {"en": "Specialty coffee", "vi": "Cà phê đặc sản"}, note: {"en": "Seasonal beans from Ethiopia, Kenya, Colombia and Yunnan. Regular price 68k.", "vi": "Hạt theo mùa từ Ethiopia, Kenya, Colombia và Vân Nam. Giá thường 68k."}, items: [
-    [{"en": "Espresso, cappuccino, latte, Americano or pour-over", "vi": "Espresso, cappuccino, latte, americano hoặc pha thủ công"}, "62k"]
+  { t: {"en": "Specialty coffee", "vi": "Cà phê đặc sản"}, note: {"en": "Seasonal beans from Ethiopia, Kenya, Colombia and Yunnan.", "vi": "Hạt theo mùa từ Ethiopia, Kenya, Colombia và Vân Nam."}, items: [
+    [{"en": "Espresso, cappuccino, latte, Americano or pour-over", "vi": "Espresso, cappuccino, latte, americano hoặc pha thủ công"}, "68k", null, {price:"62k", until:"2027-01-01T00:00:00+07:00"}]
   ] },
   { t: {"en": "Hot tea", "vi": "Trà nóng"}, items: [
     [{"en": "Chamomile Honey Tea", "vi": "Trà hoa cúc mật ong"}, "35k"],
@@ -157,8 +157,8 @@ window.TEM_MENU = [
     [{"en": "Blueberry Matcha", "vi": "Matcha việt quất"}, "45k"],
     [{"en": "Coconut Matcha", "vi": "Matcha dừa"}, "45k"]
   ] },
-  { t: {"en": "Cocoa and matcha lattes", "vi": "Ca cao và matcha latte"}, items: [
-    [{"en": "Cocoa (iced or hot)", "vi": "Ca cao (đá hoặc nóng)"}, "40k"],
+  { t: {"en": "Cacao and matcha lattes", "vi": "Ca cao và matcha latte"}, items: [
+    [{"en": "Cacao (iced or hot)", "vi": "Ca cao (đá hoặc nóng)"}, "40k"],
     [{"en": "Matcha Latte", "vi": "Matcha latte"}, "40k"],
     [{"en": "Oat Milk Matcha", "vi": "Matcha sữa yến mạch"}, "40k"]
   ] }

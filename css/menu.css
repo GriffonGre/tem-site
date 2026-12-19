@@ -157,3 +157,8 @@
 
 .pg__note{font:500 4.5cqw/1.35 var(--f-body);margin:0 0 4cqw;text-align:left}
 .q-menu-note{padding:1rem 1.25rem;margin:0}
+
+.tem-sale{display:inline-grid;justify-items:end;gap:6px;white-space:nowrap;font-size:1.18em;line-height:1.2}
+.tem-sale s{font:500 14px var(--f-body);opacity:.78;margin-right:5px}
+.tem-sale span:nth-child(2){background:#D9B5A6;color:#17382B;padding:4px 10px;border-radius:20px;font:700 12px var(--f-body)}
+.tem-sale small{font:600 11px var(--f-body);letter-spacing:0}

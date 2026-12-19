@@ -160,7 +160,7 @@
     document.body.classList.toggle('menu-open', v);
     burger.setAttribute('aria-expanded', v);
     menu.setAttribute('aria-hidden', !v);
-    $('.burger__label').textContent = t(v ? 'nav.close' : 'nav.menu');
+    burger.setAttribute('aria-label', v ? t('nav.close') : 'Navigation');
     if (v) { lenis && lenis.stop(); menuTl.timeScale(1).play(); }
     else { lenis && lenis.start(); menuTl.timeScale(1.8).reverse(); }
   };

@@ -14,6 +14,12 @@
   const C = window.TEM_CONFIG || {}, M = window.TEM_MENU || [];
   let lang = (() => { try { const s = localStorage.getItem('tem-lang'); if (T[s]) return s; } catch (e) {} return (navigator.language || 'vi').startsWith('vi') ? 'vi' : 'en'; })();
   const esc = s => String(s).replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
+  function priceText(p, offer) {
+    if (!offer || Date.now() >= Date.parse(offer.until)) return p === '—' ? T[lang].soon : esc(p);
+    const label = lang === 'vi' ? 'Giảm ≈10%' : '≈10% off';
+    const end = lang === 'vi' ? 'Đến hết 31/12/2026' : 'Through 31 Dec 2026';
+    return `<span class="tem-sale"><span><s>${esc(p)}</s> ${esc(offer.price)}</span><span>${label}</span><small>${end}</small></span>`;
+  }
   const tx = o => o[lang] || o.en;
 
 
@@ -34,8 +40,8 @@
     const pages = [`<div class="pg pg--cover pg--stamped" data-density="hard">${stamps(ST)}<div class="pg__in"><img class="pg__logo" src="assets/tem-art-cream.svg?v=12171919" alt="TEM"><span class="pg__rule"></span><h2>${esc(T[lang].cover)}</h2><p>Art Cafe · Nha Trang</p><i class="pg__seal">56</i></div></div>`];
     M.forEach((g, i) => {
       pages.push(`<div class="pg pg--photo"><div class="pg__in"><b class="pg__no">${n2(i)}</b><figure class="pg__stamp"><img src="${g.image || CAT_IMG[i % CAT_IMG.length]}" alt=""><span class="pg__corner pg__corner--a"></span><span class="pg__corner pg__corner--b"></span></figure><h3>${esc(tx(g.t))}</h3><span class="pg__pm">TEM · ${n2(i)}</span></div></div>`);
-      pages.push(`<div class="pg pg--list"><div class="pg__in"><h4>${esc(tx(g.t))}</h4>${g.note ? `<p class="pg__note">${esc(tx(g.note))}</p>` : ''}<ul>${g.items.map(([n, p, href]) => {
-        const price = p === '—' ? T[lang].soon : esc(p);
+      pages.push(`<div class="pg pg--list"><div class="pg__in"><h4>${esc(tx(g.t))}</h4>${g.note ? `<p class="pg__note">${esc(tx(g.note))}</p>` : ''}<ul>${g.items.map(([n, p, href, offer]) => {
+        const price = priceText(p, offer);
         const nmh = href ? `<a href="${href}">${esc(tx(n))}</a>` : esc(tx(n));
         return `<li><span>${nmh}</span><i></i><b>${price}</b></li>`; }).join('')}</ul><span class="pg__folio">${n2(i)}</span></div></div>`);
     });
@@ -67,9 +73,9 @@
     $('[data-list]').innerHTML = M.map((g, i) => `
       <section class="q-cat" id="c${i}">
         <div class="q-cat__band"><img src="${g.image || CAT_IMG[i % CAT_IMG.length]}" alt="" loading="lazy"><h2>${esc(tx(g.t))}</h2><span class="q-cat__n">${String(i + 1).padStart(2, '0')}</span></div>
-        ${g.note ? `<p class="q-menu-note">${esc(tx(g.note))}</p>` : ''}<ul class="q-items">${g.items.map(([n, p, href]) => {
+        ${g.note ? `<p class="q-menu-note">${esc(tx(g.note))}</p>` : ''}<ul class="q-items">${g.items.map(([n, p, href, offer]) => {
           const img = g.items.every(x => ITEM_IMG[x[0].en]) ? ITEM_IMG[n.en] : '';
-          const price = p === '—' ? T[lang].soon : esc(p);
+          const price = priceText(p, offer);
           const inner = `${img ? `<span class="q-thumb"><img src="${img}" alt="" loading="lazy"></span>` : ''}<span class="q-name">${esc(tx(n))}</span><span class="q-dots"></span><b class="q-price">${price}</b>`;
           return `<li class="q-item${img ? ' has-img' : ''}">${href ? `<a href="${href}">${inner}</a>` : inner}</li>`;
         }).join('')}</ul>

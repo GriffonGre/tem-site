@@ -655,3 +655,4 @@ a.js-phone,.q-foot__addr a{color:inherit;text-decoration:none;white-space:nowrap
 .tmk--direction svg{display:block;width:100%;filter:drop-shadow(0 0 2px #fff)}
 .tmap:not(.at-door.is-done) .tmk--direction{display:none}
 @media(max-width:365px){.tmap.at-door .tmk--tem b,.tmap.at-door .tmk--tem .tmk__badge,.tmap.at-door .tmk__ph{right:24px}.tmk--turn span{font-size:11px}}
+.tmap:not(.gate-detail) .tmk__ph{display:none}
