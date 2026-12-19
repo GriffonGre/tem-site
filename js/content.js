@@ -87,7 +87,7 @@ window.TEM_VIDEOS = [
 ];
 
 // Wall: drinks and corners of the café (photos from the owner)
-window.TEM_WALL = Array.from({length:12},(_,i)=>'assets/wall/w'+String(i+1).padStart(2,'0')+'.jpg');
+window.TEM_WALL = ['assets/wall/w01.jpg','assets/life/l01.jpg','assets/wall/w02.jpg','assets/life/l05.jpg','assets/wall/w03.jpg','assets/life/l06.jpg','assets/wall/w04.jpg','assets/life/l09.jpg','assets/wall/w05.jpg','assets/life/l10.jpg','assets/wall/w06.jpg','assets/life/l11.jpg','assets/wall/w07.jpg','assets/life/l14.jpg','assets/wall/w08.jpg','assets/life/l17.jpg','assets/wall/w09.jpg','assets/life/l18.jpg','assets/wall/w10.jpg','assets/life/l23.jpg','assets/wall/w11.jpg','assets/life/l24.jpg','assets/wall/w12.jpg','assets/life/l02.jpg'];
 
 // Renders social buttons into every [data-socials] element
 window.TEM_renderSocials = function () {

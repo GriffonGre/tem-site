@@ -44,9 +44,10 @@
     { x: '64%', y: '30%', w: 'clamp(70px,7vw,110px)',  ar: '3/4' },
     { x: '16%', y: '34%', w: 'clamp(70px,7vw,110px)',  ar: '4/5' }
   ];
+  const HERO_LIFE = ['l08','l16','l04','l20','l13','l25','l07','l19','l12'];
   const field = $('[data-hero-field]');
   heroSlots.forEach((s, i) => {
-    const o = OBJ[i % OBJ.length];
+    const o = { img: 'assets/life/' + HERO_LIFE[i % HERO_LIFE.length] + '.jpg', depth: OBJ[i % OBJ.length].depth };
     const el = document.createElement('div');
     el.className = 'hero__obj';
     el.style.cssText = `--x:${s.x};--y:${s.y};--w:${s.w};--ar:${s.ar}`;
@@ -60,8 +61,8 @@
   [{ i: 2, x: '4%', y: '6%', w: '52%', ar: '3/4', s: .6, r: -6 },
    { i: 6, x: '42%', y: '30%', w: '50%', ar: '4/5', s: 1.3, r: 5 },
    { i: 4, x: '14%', y: '58%', w: '36%', ar: '1/1', s: 2, r: -3 }].forEach(c => {
-    const o = OBJ[c.i % OBJ.length];
-    stack.insertAdjacentHTML('beforeend', `<div class="st" data-speed="${c.s}" style="--x:${c.x};--y:${c.y};--w:${c.w};--ar:${c.ar};rotate:${c.r}deg"><div class="stamp"><img src="${o.img}" alt="" loading="lazy"></div><span class="cap">No. ${o.no}</span></div>`);
+    const img = 'assets/life/' + ['l15','l22','l03'][[2,6,4].indexOf(c.i)] + '.jpg';
+    stack.insertAdjacentHTML('beforeend', `<div class="st" data-speed="${c.s}" style="--x:${c.x};--y:${c.y};--w:${c.w};--ar:${c.ar};rotate:${c.r}deg"><div class="stamp"><img src="${img}" alt="" loading="lazy"></div><span class="cap">No. ${OBJ[c.i % OBJ.length].no}</span></div>`);
   });
 
   // atlas cards
@@ -92,7 +93,7 @@
     col.dataset.speed = [-.35, .25, -.55, .15][c];
     for (let k = 0; k < 6; k++) {
       const WALL = window.TEM_WALL || [];
-      const src = (k % 2 && WALL.length) ? WALL[(c * 3 + k) % WALL.length] : OBJ[(c * 5 + k) % OBJ.length].img;
+      const src = WALL[(k * 4 + c) % WALL.length];
       col.insertAdjacentHTML('beforeend', `<div class="stamp"><img src="${src}" alt="" loading="lazy"></div>`);
     }
     wall.appendChild(col);
