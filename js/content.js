@@ -142,7 +142,7 @@ window.TEM_MENU = [
     [{"en": "Iced Passion Fruit Soda", "vi": "Soda chanh dây đá"}, "30k"],
     [{"en": "Iced Kiwi Soda", "vi": "Soda kiwi đá"}, "30k"]
   ] },
-  { t: {"en": "Juices and coconut water", "vi": "Nước trái cây và nước dừa"}, image: 'assets/menu/fruit-drinks.webp', items: [
+  { t: {"en": "Juices and coconut water", "vi": "Nước trái cây và nước dừa"}, image: 'assets/menu/orange-juice.webp', items: [
     [{"en": "Iced Lemon Juice", "vi": "Nước chanh đá"}, "25k"],
     [{"en": "Iced Pineapple Juice", "vi": "Nước ép dứa đá"}, "25k"],
     [{"en": "Iced Passion Fruit Juice", "vi": "Nước chanh dây đá"}, "25k"],
@@ -150,7 +150,7 @@ window.TEM_MENU = [
     [{"en": "Iced Guava Juice", "vi": "Nước ổi đá"}, "25k"],
     [{"en": "Coconut Water", "vi": "Nước dừa"}, "25k"]
   ] },
-  { t: {"en": "Taro and matcha", "vi": "Khoai môn và matcha"}, image: 'assets/menu/taro-matcha.webp', items: [
+  { t: {"en": "Taro and matcha", "vi": "Khoai môn và matcha"}, image: 'assets/menu/iced-matcha.webp', items: [
     [{"en": "Coconut Taro", "vi": "Khoai môn cốt dừa"}, "45k"],
     [{"en": "Oat Milk Taro", "vi": "Khoai môn sữa yến mạch"}, "45k"],
     [{"en": "Strawberry Matcha", "vi": "Matcha dâu"}, "45k"],
