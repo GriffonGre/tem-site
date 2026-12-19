@@ -395,7 +395,8 @@
     let t = Math.atan2(b.y - a.y, b.x - a.x) * 57.3; t = t > 90 ? t - 180 : t < -90 ? t + 180 : t;
     ang += (Math.max(-28, Math.min(28, t)) - ang) * .25;
     const q = Math.max(0, Math.min(1, (p - .7) / .26)), e = q * q * (3 - 2 * q), z = 1 + (ZM - 1) * e;
-    const cl = Math.max(0, Math.min(1, (e - .5) / .45)); if (closeG) closeG.setAttribute('opacity', cl.toFixed(3));
+    const cl = Math.max(0, Math.min(1, (e - .5) / .2)); if (closeG) closeG.setAttribute('opacity', cl.toFixed(3));
+    if (cam) cam.style.opacity = String(1 - Math.max(0, Math.min(1, (e - .4) / .2)));
     env.style.opacity = String(1 - Math.max(0, Math.min(1, (e - .35) / .35)));
     smallPm.forEach(m => m.style.visibility = e > .3 ? 'hidden' : '');
     if (cam) cam.setAttribute('transform', `translate(${(e * (300 - HM[0] * z)).toFixed(2)} ${(e * (450 - HM[1] * z)).toFixed(2)}) scale(${z.toFixed(3)})`);
