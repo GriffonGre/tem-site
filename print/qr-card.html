@@ -1,0 +1,40 @@
+<!DOCTYPE html>
+<html lang="vi"><head><meta charset="utf-8"><title>TEM · QR menu card</title>
+<link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;500;600&family=Unbounded:wght@400;600;800&display=swap" rel="stylesheet">
+<style>
+@page{size:A4;margin:0}
+*{box-sizing:border-box;margin:0;padding:0}
+body{background:#ddd;font-family:Montserrat,sans-serif;color:#17382B}
+.sheet{width:210mm;height:297mm;display:grid;grid-template:repeat(2,148.5mm)/repeat(2,105mm);background:#fff}
+.card{position:relative;width:105mm;height:148.5mm;background:linear-gradient(170deg,#F4E4C8,#E3C398);padding:9mm 9mm 7mm;display:flex;flex-direction:column;align-items:center;outline:.2mm dashed rgba(23,56,43,.18);overflow:hidden}
+.logo{width:46mm;margin-top:1mm}
+.kick{font:600 2.6mm Unbounded;letter-spacing:.5mm;text-transform:uppercase;margin-top:6mm;color:#C68B52}
+h1{font:800 6.6mm/1.05 Unbounded;text-align:center;margin-top:2mm}
+.en{font:500 3.2mm Montserrat;margin-top:1.4mm;opacity:.8}
+.stamp{margin-top:5mm;padding:4mm;background:#FBF3E4;position:relative;filter:drop-shadow(0 .6mm 1mm rgba(0,0,0,.15))}
+.stamp::before{content:"";position:absolute;inset:-1.2mm;pointer-events:none;
+  background:radial-gradient(circle,#EAD3AF 1.1mm,transparent 1.2mm) 0 0/4mm 2.4mm repeat-x,
+  radial-gradient(circle,#E7CCA4 1.1mm,transparent 1.2mm) 0 100%/4mm 2.4mm repeat-x,
+  radial-gradient(circle,#E9D0AA 1.1mm,transparent 1.2mm) 0 0/2.4mm 4mm repeat-y,
+  radial-gradient(circle,#E9D0AA 1.1mm,transparent 1.2mm) 100% 0/2.4mm 4mm repeat-y}
+.stamp .in{border:.35mm solid #17382B;padding:3mm;position:relative}
+.stamp img{width:40mm;height:40mm;display:block}
+.stamp .val{position:absolute;right:1.2mm;bottom:.6mm;font:800 2.4mm Unbounded}
+.pm{position:absolute;right:6mm;top:60mm;width:22mm;height:22mm;border:.4mm solid rgba(23,56,43,.45);border-radius:50%;transform:rotate(-14deg);display:grid;place-items:center;font:600 1.9mm/1.3 Unbounded;text-align:center;color:rgba(23,56,43,.55)}
+.foot{margin-top:auto;text-align:center;font:500 2.7mm/1.5 Montserrat}
+.foot b{font:600 2.9mm Unbounded;display:block;margin-bottom:.8mm}
+</style></head><body>
+<div class="sheet">
+  <!-- 4 identical cards; cut along dashed lines -->
+  <template id="t"><div class="card">
+    <img class="logo" src="../assets/tem-art-green.svg" alt="TEM">
+    <div class="kick">Thực đơn · Menu</div>
+    <h1>Quét mã<br>xem thực đơn</h1>
+    <div class="en">Scan for the menu</div>
+    <div class="stamp"><div class="in"><img src="qr-menu.svg" alt="QR"></div></div>
+    <div class="pm">NHA TRANG<br>· TEM ·<br>SINCE 2019</div>
+    <div class="foot"><b>TEM Art Cafe</b>56 Định Cư, Nha Trang · 081 456 3786<br>@temcafe56</div>
+  </div></template>
+</div>
+<script>const t=document.getElementById('t'),s=document.querySelector('.sheet');for(let i=0;i<4;i++)s.appendChild(t.content.cloneNode(true));</script>
+</body></html>
