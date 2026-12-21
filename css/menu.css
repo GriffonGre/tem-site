@@ -170,3 +170,7 @@
 .pg--combo ul{gap:2.6cqw}
 .pg--combo .pg__pic{flex:1;min-height:22%;margin-top:5cqw;padding:2.4cqw;background:#fffaf0;box-shadow:0 14px 26px -14px #6e4a3399;transform:rotate(-1.2deg)}
 .pg--combo .pg__pic img{width:100%;height:100%;object-fit:cover;display:block}
+/* 21 Dec: Vietnamese typography — balanced headings, no orphans */
+h1,h2,h3,h4{text-wrap:balance}
+p,li{text-wrap:pretty}
+html[lang="vi"] h1,html[lang="vi"] h2,html[lang="vi"] h3{line-height:1.16}

@@ -78,7 +78,7 @@
     $('[data-tabs]').innerHTML = M.map((g, i) => `<a href="#c${i}" data-tab="${i}">${esc(tx(g.t))}</a>`).join('');
     $('[data-list]').innerHTML = M.map((g, i) => `
       <section class="q-cat" id="c${i}">
-        <div class="q-cat__band"><img src="${g.image || CAT_IMG[i % CAT_IMG.length]}" alt="" loading="lazy"><h2>${esc(tx(g.t))}</h2><span class="q-cat__n">${String(i + 1).padStart(2, '0')}</span></div>
+        <div class="q-cat__band"><img src="${g.image || CAT_IMG[i % CAT_IMG.length]}" alt="" loading="lazy"><h2>${esc(tx(g.t)).replace(/ (\S+)$/, "\u00a0$1")}</h2><span class="q-cat__n">${String(i + 1).padStart(2, '0')}</span></div>
         ${g.note ? `<p class="q-menu-note">${esc(tx(g.note))}</p>` : ''}<ul class="q-items">${g.items.map(([n, p, href, offer]) => {
           const img = '';
           const price = priceText(p, offer);
