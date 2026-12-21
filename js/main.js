@@ -128,7 +128,10 @@
     splits.forEach(s => s.revert()); splits = [];
     $$('[data-i18n]').forEach(e => e.textContent = t(e.dataset.i18n));
     $$('[data-obj-title]').forEach(e => e.textContent = tx(OBJ[e.dataset.objTitle].title));
-    $$('[data-obj-text]').forEach(e => e.textContent = tx(OBJ[e.dataset.objText].text));
+    $$('[data-obj-text]').forEach(e => { const v = tx(OBJ[e.dataset.objText].text) || '';
+      if (!v.includes('\n')) { e.textContent = v; e.classList.remove('has-ln'); e.style.fontSize = ''; return; }
+      e.classList.add('has-ln'); e.innerHTML = ''; v.split('\n').forEach(l => { const s = document.createElement('span'); s.className = 'ln'; s.textContent = l; e.appendChild(s); });
+      e.style.fontSize = ''; requestAnimationFrame(() => { let f = parseFloat(getComputedStyle(e).fontSize), k = 0; while (e.scrollWidth > e.clientWidth + 1 && f > 10 && k++ < 20) { f -= .5; e.style.fontSize = f + 'px'; } }); });
     $$('[data-vid-title]').forEach(e => e.textContent = tx(VID[e.dataset.vidTitle].title));
     $('[data-week-title]').textContent = tx(OBJ[WEEK].title);
     $('[data-week-text]').textContent = tx(OBJ[WEEK].text);

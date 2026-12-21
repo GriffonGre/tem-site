@@ -738,3 +738,5 @@ html[lang="vi"] h1,html[lang="vi"] h2,html[lang="vi"] h3{line-height:1.16}
   .menu__tag{font-size:9px;letter-spacing:.16em;padding:8px 12px}
   .menu__stamp{width:72px}
 }
+.card p[data-obj-text]{white-space:pre-line;max-width:none;text-wrap:wrap}
+.card p.has-ln .ln{display:block;white-space:nowrap}.card p.has-ln{overflow:hidden}
