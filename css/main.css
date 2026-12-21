@@ -750,3 +750,6 @@ html[lang="vi"] h1,html[lang="vi"] h2,html[lang="vi"] h3{line-height:1.16}
 .visit::before{content:"";position:absolute;inset:0;z-index:-1;background:linear-gradient(180deg,#17382bf2 0%,#17382bc4 38%,#17382bd6 70%,#17382bf5 100%),url(../assets/life/l04.jpg) center 30%/cover no-repeat}
 .visit .stk{display:none}
 .visit__hours a{display:inline-block;margin-top:4px}
+/* closed menu must leave nothing on the page (stray dash + divider lines) */
+.menu{visibility:hidden;transition:visibility 0s 1.2s}
+.menu-open .menu{visibility:visible;transition:none}
