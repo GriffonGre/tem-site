@@ -5,7 +5,7 @@
    depth: 0.4 (far, slow) … 1.6 (near, fast) — parallax strength.
    ========================================================== */
 window.TEM_CONFIG = {
-  address: '56 Định Cư, Phước Hải, Nha Trang, Khánh Hòa',
+  address: '56 Định Cư, Nha Trang, Khánh Hòa',
   mapsUrl: 'https://maps.app.goo.gl/Gr3fR3Gr1zMphWoY9',
   mapsEmbed: 'https://maps.google.com/maps?q=TEM%20Art%20Cafe%2056%20%C4%90%E1%BB%8Bnh%20C%C6%B0%20Nha%20Trang&z=16&output=embed',
   grabUrl: 'https://grab.onelink.me/2695613898?af_dp=grab%3A%2F%2Fopen%3FscreenType%3DBOOKING',
