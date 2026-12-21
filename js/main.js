@@ -132,7 +132,7 @@
     $$('[data-vid-title]').forEach(e => e.textContent = tx(VID[e.dataset.vidTitle].title));
     $('[data-week-title]').textContent = tx(OBJ[WEEK].title);
     $('[data-week-text]').textContent = tx(OBJ[WEEK].text);
-    $$('[data-words]').forEach(e => { e.innerHTML = e.textContent.split(' ').map(w => `<span class="w">${w}</span>`).join(' '); });
+    $$('[data-words]').forEach(e => { const t = e.textContent, br = t.includes('\n'); e.classList.toggle('has-br', br); e.innerHTML = t.split('\n').map(l => { const ws = l.trim().split(' ').map(w => `<span class="w">${w}</span>`).join(' '); return br ? `<span class="ln">${ws}</span>` : ws; }).join(br ? '' : ' '); });
     $$('.lang button').forEach(b => b.classList.toggle('is-on', b.dataset.lang === lang));
     localStorage.setItem('tem-lang', lang);
   };
