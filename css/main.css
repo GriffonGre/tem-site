@@ -759,3 +759,4 @@ html[lang="vi"] h1,html[lang="vi"] h2,html[lang="vi"] h3{line-height:1.16}
 @media (max-width:760px){.menu__list a{font-size:clamp(22px,7.8vw,42px)}}
 .menu__note{white-space:pre-line;max-width:none;text-wrap:wrap}
 @media (max-width:760px){html[lang="vi"] .menu__note{white-space:pre;font-size:min(15px,3.25vw)}}
+@media (min-width:821px){.intro{padding-bottom:max(16vh,190px);padding-top:max(16vh,150px)}}

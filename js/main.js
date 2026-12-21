@@ -480,7 +480,11 @@ addEventListener('load', () => setTimeout(() => {
       el.style.cssText = `left:${x}%;top:${y}%;--w:${w}px;rotate:${r}deg`;
       el.innerHTML = `<div class="stamp"><img src="${P(n)}" alt="" loading="lazy"></div>`;
       host.appendChild(el);
-      if (window.gsap && window.ScrollTrigger) gsap.fromTo(el, { y: mv ?? (60 + i * 30) }, { y: -(mv ?? (60 + i * 30)), ease: 'none', scrollTrigger: { trigger: host, start: 'top bottom', end: 'bottom top', scrub: true } });
+      const t = mv ?? (60 + i * 30);
+      // keep the whole sticker inside its section over the full parallax travel (never sliced by the section edge)
+      const keep = () => { const H = host.offsetHeight, h = el.offsetHeight || w * 4 / 3, lo = t + 12, hi = H - h - t - 12; el.style.top = Math.max(lo, Math.min(hi, y / 100 * H)) + 'px'; };
+      keep(); addEventListener('resize', keep); addEventListener('load', keep);
+      if (window.gsap && window.ScrollTrigger) gsap.fromTo(el, { y: t }, { y: -t, ease: 'none', scrollTrigger: { trigger: host, start: 'top bottom', end: 'bottom top', scrub: true } });
     });
   });
 })();
@@ -503,4 +507,16 @@ addEventListener('resize', () => document.querySelectorAll('[data-obj-text].has-
   // phones / no mouse: light slowly sweeps across the words
   const o = { p: 0 };
   gsap.to(o, { p: 1, duration: 6, repeat: -1, yoyo: true, ease: 'sine.inOut', onUpdate: () => { if (!idle) return; const r = t.getBoundingClientRect(); L.x = r.left + r.width * (.1 + .8 * o.p); L.y = r.top + r.height * (.35 + .3 * Math.sin(o.p * Math.PI)); } });
+})();
+
+/* intro stack: hide a "No." caption when another photo covers it */
+(() => {
+  const chk = () => document.querySelectorAll('.intro__stack .cap').forEach(c => {
+    c.style.visibility = '';
+    const r = c.getBoundingClientRect(); if (!r.width) return;
+    const own = c.closest('.st');
+    const covered = [.1, .5, .95].some(f => { const hit = document.elementFromPoint(r.left + r.width * f, r.top + r.height / 2); return hit && hit.closest('.intro__stack .st') && !own.contains(hit); });
+    if (covered) c.style.visibility = 'hidden';
+  });
+  if (window.ScrollTrigger) ScrollTrigger.create({ trigger: '.intro', start: 'top 80%', end: 'bottom 20%', onUpdate: chk, onEnter: chk, onEnterBack: chk });
 })();
