@@ -80,7 +80,9 @@
     a.className = 'card';
     const ar = ['4/5', '3/4', '1/1', '4/3'][i % 4], arv = [.8, .75, 1, 4 / 3][i % 4];
     // width also capped by viewport height so photo + full caption always fit on screen
-    a.style.setProperty('--cw', `min(${widths[i % 3]}, calc((100svh - 360px) * ${arv}))`);
+    // caption column keeps its width (forced lines stay single); only the photo shrinks to fit the screen height
+    a.style.setProperty('--cw', `max(340px, ${widths[i % 3]})`);
+    a.style.setProperty('--iw', `min(100%, calc((100svh - 380px) * ${arv}))`);
     a.style.setProperty('--ar', ar);
     if (desktop.matches) a.style.marginTop = (i % 2 ? '4vh' : '-4vh');
     a.dataset.depth = o.depth;
@@ -133,7 +135,7 @@
     $$('[data-obj-text]').forEach(e => { const v = tx(OBJ[e.dataset.objText].text) || '';
       if (!v.includes('\n')) { e.textContent = v; e.classList.remove('has-ln'); e.style.fontSize = ''; return; }
       e.classList.add('has-ln'); e.innerHTML = ''; v.split('\n').forEach(l => { const s = document.createElement('span'); s.className = 'ln'; s.textContent = l; e.appendChild(s); });
-      e.style.fontSize = ''; requestAnimationFrame(() => { let f = parseFloat(getComputedStyle(e).fontSize), k = 0; const f0 = f; e.classList.remove('ln-wrap'); while (e.scrollWidth > e.clientWidth + 1 && f > 12.5 && k++ < 20) { f -= .5; e.style.fontSize = f + 'px'; } if (e.scrollWidth > e.clientWidth + 1) { e.style.fontSize = f0 + 'px'; e.classList.add('ln-wrap'); } }); });
+      e.style.fontSize = ''; const fit = () => { e.style.fontSize = ''; let f = parseFloat(getComputedStyle(e).fontSize), k = 0; const f0 = f; e.classList.remove('ln-wrap'); while (e.scrollWidth > e.clientWidth + 1 && f > 12.5 && k++ < 20) { f -= .5; e.style.fontSize = f + 'px'; } if (e.scrollWidth > e.clientWidth + 1) { e.style.fontSize = f0 + 'px'; e.classList.add('ln-wrap'); } }; requestAnimationFrame(fit); document.fonts && document.fonts.ready.then(fit); e._fit = fit; });
     $$('[data-vid-title]').forEach(e => e.textContent = tx(VID[e.dataset.vidTitle].title));
     $('[data-week-title]').textContent = tx(OBJ[WEEK].title);
     $('[data-week-text]').textContent = tx(OBJ[WEEK].text);
@@ -482,6 +484,9 @@ addEventListener('load', () => setTimeout(() => {
     });
   });
 })();
+
+/* re-fit forced caption lines on resize */
+addEventListener('resize', () => document.querySelectorAll('[data-obj-text].has-ln').forEach(e => e._fit && e._fit()));
 
 /* hero tagline spotlight + parallax */
 (() => {
