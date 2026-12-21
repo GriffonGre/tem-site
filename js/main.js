@@ -467,20 +467,20 @@ addEventListener('load', () => setTimeout(() => {
 (() => {
   const P = n => 'assets/life/' + n + '.jpg';
   const S = {
-    '.intro':  [['l01', 2, 8, 92, -8], ['l10', 4, 78, 80, 7], ['l11', 46, 88, 74, -5]],
+    '.intro':  [['l01', 2, 8, 92, -8], ['l10', 5, 90, 80, 7, 20], ['l11', 78, 90, 74, -5, 30], ['l21', 52, 5, 84, 6, 30]],
     '.visit':  [['l09', 90, 4, 84, 8], ['l06', 46, 2, 70, -6], ['l05', 4, 90, 76, 5], ['l18', 94, 60, 78, 6], ['l14', 30, 96, 70, -4]],
     '.foot':   [['l17', 88, 10, 64, -8], ['l24', 6, 14, 60, 6]]
   };
   Object.entries(S).forEach(([sel, list]) => {
     const host = document.querySelector(sel); if (!host) return;
     host.classList.add('stk-host');
-    list.forEach(([n, x, y, w, r], i) => {
+    list.forEach(([n, x, y, w, r, mv], i) => {
       const el = document.createElement('div');
       el.className = 'stk';
       el.style.cssText = `left:${x}%;top:${y}%;--w:${w}px;rotate:${r}deg`;
       el.innerHTML = `<div class="stamp"><img src="${P(n)}" alt="" loading="lazy"></div>`;
       host.appendChild(el);
-      if (window.gsap && window.ScrollTrigger) gsap.fromTo(el, { y: 60 + i * 30 }, { y: -(60 + i * 30), ease: 'none', scrollTrigger: { trigger: host, start: 'top bottom', end: 'bottom top', scrub: true } });
+      if (window.gsap && window.ScrollTrigger) gsap.fromTo(el, { y: mv ?? (60 + i * 30) }, { y: -(mv ?? (60 + i * 30)), ease: 'none', scrollTrigger: { trigger: host, start: 'top bottom', end: 'bottom top', scrub: true } });
     });
   });
 })();
