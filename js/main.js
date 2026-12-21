@@ -271,7 +271,7 @@
     gsap.from($('.stamp', el), { scale: .7, rotate: sp * 10, opacity: 0, duration: 1.4, ease: 'expo.out',
       scrollTrigger: { trigger: '.intro__stack', start: 'top 85%' } });
   });
-  gsap.fromTo('.postmark', { rotate: -90, y: 80 }, { rotate: 200, y: -120, ease: 'none', scrollTrigger: introST });
+  gsap.fromTo('.postmark', { rotate: -90, y: 30 }, { rotate: 200, y: -30, ease: 'none', scrollTrigger: introST });
 
   /* ---------------- ATLAS: pinned horizontal scroll with inner parallax ---------------- */
   const mm = gsap.matchMedia();
@@ -467,7 +467,7 @@ addEventListener('load', () => setTimeout(() => {
 (() => {
   const P = n => 'assets/life/' + n + '.jpg';
   const S = {
-    '.intro':  [['l01', 2, 8, 92, -8], ['l10', 5, 90, 80, 7, 20], ['l11', 78, 90, 74, -5, 30], ['l21', 52, 5, 84, 6, 30]],
+    '.intro':  [['l01', 31, 15, 70, -8, 16], ['l21', 93, 14, 74, 6, 16], ['l10', 49, 84, 66, 7, 16], ['l11', 8, 97, 54, -5, 6]],
     '.visit':  [['l09', 90, 4, 84, 8], ['l06', 46, 2, 70, -6], ['l05', 4, 90, 76, 5], ['l18', 94, 60, 78, 6], ['l14', 30, 96, 70, -4]],
     '.foot':   [['l17', 88, 10, 64, -8], ['l24', 6, 14, 60, 6]]
   };
@@ -514,9 +514,9 @@ addEventListener('resize', () => document.querySelectorAll('[data-obj-text].has-
   const chk = () => document.querySelectorAll('.intro__stack .cap').forEach(c => {
     c.style.visibility = '';
     const r = c.getBoundingClientRect(); if (!r.width) return;
-    const own = c.closest('.st');
-    const covered = [.1, .5, .95].some(f => { const hit = document.elementFromPoint(r.left + r.width * f, r.top + r.height / 2); return hit && hit.closest('.intro__stack .st') && !own.contains(hit); });
+    const own = c.closest('.st'), sts = [...document.querySelectorAll('.intro__stack .st')], later = sts.slice(sts.indexOf(own) + 1);
+    const covered = later.some(o => { const q = o.querySelector('.stamp').getBoundingClientRect(); return q.left < r.right && q.right > r.left && q.top < r.bottom && q.bottom > r.top; });
     if (covered) c.style.visibility = 'hidden';
   });
-  if (window.ScrollTrigger) ScrollTrigger.create({ trigger: '.intro', start: 'top 80%', end: 'bottom 20%', onUpdate: chk, onEnter: chk, onEnterBack: chk });
+  if (window.ScrollTrigger) ScrollTrigger.create({ trigger: '.intro', start: 'top 80%', end: 'bottom 20%', onUpdate: chk, onEnter: chk, onEnterBack: chk }); addEventListener('load', chk); setTimeout(chk, 1500);
 })();
