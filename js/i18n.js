@@ -45,7 +45,7 @@ window.TEM_I18N = {
     'menu.tag': "Specialty Coffee & Art Space · 100+ hiện vật và tác phẩm nghệ thuật",
     'menu.note': "Những hiện vật vô giá, bộ sưu tập nhỏ của gia đình. Để cho mọi người ngắm nhìn và khám phá.",
     'hero.scroll': 'Cuộn xuống',
-    'intro.text': "TEM là một điểm chạm nghệ thuật, nơi hội tụ hàng vạn con tem, hiện vật và tác phẩm nghệ thuật. Mỗi món đồ là một bản quý hiếm, không dễ tìm thấy ở nơi khác. Như con tem trên một lá thư, mỗi món đồ đã hoàn thành một chặng đường để đến đây.",
+    'intro.text': "TEM là một điểm chạm nghệ thuật - nơi hội tụ hàng vạn con tem, hiện vật và tác phẩm nghệ thuật. Mỗi món đồ là một bản quý hiếm, không dễ tìm thấy. Như con tem trên một lá thư, mỗi món đồ đã hoàn thành một chặng đường để đến đây.",
     'objects.kicker': "Bản đồ TEM", 'objects.title': "Mỗi hiện vật là một câu chuyện thú vị để khám phá",
     'week.kicker': 'Hiện vật của tuần',
     'wall.kicker': 'Bức tường', 'wall.title': 'Hàng trăm món nhỏ, một bức tranh lớn',
