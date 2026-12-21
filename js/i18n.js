@@ -43,7 +43,7 @@ window.TEM_I18N = {
     'hero.kicker': 'Specialty Coffee & Art Space · Nha Trang',
     'hero.title': "Cà phê\nvà những đồ vật\n~lưu giữ ký ức",
     'menu.tag': "Specialty Coffee & Art Space · 100+ hiện vật và tác phẩm nghệ thuật",
-    'menu.note': "Những hiện vật vô giá, bộ sưu tập nhỏ của gia đình. Để cho mọi người ngắm nhìn và khám phá.",
+    'menu.note': "Những hiện vật vô giá, bộ sưu tập nhỏ của gia đình.\nĐể cho mọi người ngắm nhìn và khám phá.",
     'hero.scroll': 'Cuộn xuống',
     'intro.text': "TEM là một điểm chạm\nnghệ thuật - nơi hội tụ\nhàng vạn con tem, hiện vật\nvà tác phẩm nghệ thuật.\nMỗi món đồ là một bản\nquý hiếm, không dễ tìm thấy.\nNhư con tem trên một lá thư,\nmỗi món đồ đã hoàn thành\nmột chặng đường để đến đây.",
     'objects.kicker': "Bản đồ TEM", 'objects.title': "Mỗi hiện vật là một câu chuyện thú vị để khám phá",
