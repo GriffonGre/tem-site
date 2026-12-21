@@ -25,7 +25,7 @@ window.TEM_CONFIG = {
 window.TEM_OBJECTS = [
   { no: '01', img: 'assets/objects/stamp-globes.jpg', depth: 1.2,
     title: { en: "Stamp Globes", vi: "Những quả cầu tem" },
-    text:  { en: "Globe-shaped lamps decorated by hand with tens of thousands of stamps from around the world.", vi: "Những chiếc đèn hình cầu\nđược dán thủ công bằng\nhàng vạn con tem từ khắp thế giới" } },
+    text:  { en: "Globe-shaped lamps decorated by hand with tens of thousands of stamps from around the world.", vi: "Những chiếc đèn hình cầu\nđược dán thủ công bằng\nhàng vạn con tem từ khắp thế giới." } },
   { no: '02', img: 'assets/objects/machin-frame.jpg', depth: 0.7,
     title: { en: "The Queen in Colour", vi: "Nữ hoàng muôn màu" },
     text:  { en: "Hundreds of colourful stamps featuring the British Queen, arranged in an old wooden frame.", vi: "Hàng trăm con tem Nữ hoàng Anh\nnhiều màu sắc, xếp trong khung gỗ cũ." } },
@@ -46,13 +46,13 @@ window.TEM_OBJECTS = [
     text:  { en: "Every stamp travelled with a letter before it arrived at TEM.", vi: "Mỗi con tem đã đi một chặng đường\ncùng một lá thư trước khi đến TEM." } },
   { no: '08', img: 'assets/objects/embroidery.jpg', depth: 1.1,
     title: { en: "Flowers in a Silk Frame", vi: "Hoa nở trong khung lụa" },
-    text:  { en: "A Flowering Plant and an Elephant Skeleton, meticulously embroidered by hand on traditional Vietnamese silk.", vi: "Bức tranh Cây hoa và bộ xương con voi,\nthêu tay tỉ mỉ từng mũi chỉ,\ntrên lớp lụa Việt Nam truyền thống" } },
+    text:  { en: "A Flowering Plant and an Elephant Skeleton, meticulously embroidered by hand on traditional Vietnamese silk.", vi: "Bức tranh Cây hoa và bộ xương con voi,\nthêu tay tỉ mỉ từng mũi chỉ,\ntrên lớp lụa Việt Nam truyền thống." } },
   { no: '09', img: 'assets/objects/resin-table.jpg', depth: 1.3,
     title: { en: "The Art Table", vi: "Chiếc bàn nghệ thuật" },
-    text:  { en: "A tabletop made from an old window frame, a vintage teapot and a work of art.", vi: "Mặt bàn được làm từ khung cửa sổ cũ,\nấm trà xưa cũ và tác phẩm nghệ thuật" } },
+    text:  { en: "A tabletop made from an old window frame, a vintage teapot and a work of art.", vi: "Mặt bàn được làm từ khung cửa sổ cũ,\nấm trà xưa cũ và tác phẩm nghệ thuật." } },
   { no: '10', img: 'assets/objects/painting-stairs.jpg', depth: 0.7,
     title: { en: "Art by the Iron Staircase", vi: "Nghệ thuật bên cầu thang sắt" },
-    text:  { en: "A corner of the room comes into view and comes to life with sound. Paintings, sculptures, a vintage sound system and records", vi: "Một góc phòng vừa hiện lên, vừa cất tiếng: Tranh, tượng, dàn âm thanh cũ, đĩa nhạc" } },
+    text:  { en: "A corner of the room comes into view and comes to life with sound. Paintings, sculptures, a vintage sound system and records.", vi: "Một góc phòng vừa hiện lên, vừa cất tiếng: Tranh, tượng, dàn âm thanh cũ, đĩa nhạc." } },
   { no: '11', img: 'assets/objects/arch-painting.jpg', depth: 1.2,
     title: { en: "The Green Alcove", vi: "Vòm xanh lá" },
     text:  { en: "The painting Heritage #8 in the green alcove: a focal point, a quiet corner to find your way back to memories.", vi: "Bức tranh “Di sản #8” trong vòm xanh lá - một điểm nhấn,\nmột góc tĩnh lặng để tìm về ký ức." } },
@@ -61,10 +61,10 @@ window.TEM_OBJECTS = [
     text:  { en: "Faded turquoise shutters that keep the peeling layers time has painted.", vi: "Cửa chớp xanh ngọc phai màu, giữ nguyên\nnhững lớp bong tróc do thời gian đã vẽ." } },
   { no: '13', img: 'assets/objects/brick-window.jpg', depth: 1.4,
     title: { en: "A Bowl in the Window", vi: "Chiếc bát  trong ô cửa" },
-    text:  { en: "A work by artist Luu Tuyen. A treasured antique bowl in a small turquoise window, nestled in an exposed brick wall.", vi: "Một tác phẩm của nghệ sĩ Lưu Tuyền\nChiếc bát cổ quý giá trong ô cửa nhỏ xanh ngọc\nnằm gọn trên bức tường gạch trần" } },
+    text:  { en: "A work by artist Luu Tuyen. A treasured antique bowl in a small turquoise window, nestled in an exposed brick wall.", vi: "Một tác phẩm của nghệ sĩ Lưu Tuyền.\nChiếc bát cổ quý giá trong ô cửa nhỏ xanh ngọc\nnằm gọn trên bức tường gạch trần." } },
   { no: '14', img: 'assets/objects/pink-qilin.jpg', depth: 1.0,
     title: { en: "The Fire Dragon", vi: "Chú rồng lửa" },
-    text:  { en: "An impressive sculpture by a contemporary Vietnamese sculptor. A proud, one-of-a-kind dragon.", vi: "Một tác phẩm điêu khắc ấn tượng\ncủa nhà điêu khắc đương đại Việt Nam\nChú rồng hiên ngang và duy nhất" } },
+    text:  { en: "An impressive sculpture by a contemporary Vietnamese sculptor. A proud, one-of-a-kind dragon.", vi: "Một tác phẩm điêu khắc ấn tượng\ncủa nhà điêu khắc đương đại Việt Nam.\nChú rồng hiên ngang và duy nhất." } },
 ];
 
 window.TEM_VIDEOS = [
