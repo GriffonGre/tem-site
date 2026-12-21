@@ -34,7 +34,7 @@ window.TEM_OBJECTS = [
     text:  { en: "Stamp albums, a bejewelled owl, an old clock and crystals that have stood the test of time.", vi: "Album tem,\nchú cú đính đá, chiếc đồng hồ cũ,\ntinh thể đá đã chứng kiến lịch sử." } },
   { no: '04', img: 'assets/objects/golden-vessel.jpg', depth: 0.9,
     title: { en: "The Antique Vessel", vi: "Chiếc bình cổ" },
-    text:  { en: "Treasure #8, an artwork by artist Luu Tuyen, displayed in an olive-green alcove.", vi: "Tác phẩm “Báu vật #8” của họa sĩ Lưu Tuyên\ntrưng bày trong vòm màu xanh ô liu." } },
+    text:  { en: "Treasure #8, an artwork by artist Luu Tuyen, displayed in an olive-green alcove.", vi: "Tác phẩm “Báu vật #8” của họa sĩ Lưu Tuyền\ntrưng bày trong vòm màu xanh ô liu." } },
   { no: '05', img: 'assets/objects/globe-b.jpg', depth: 1.3,
     title: { en: "The Large Globe", vi: "Quả cầu lớn" },
     text:  { en: "Cartoons, landscapes, royalty and birds appear on stamps across a single globe.", vi: "Tem hoạt hình, phong cảnh, vua chúa và chim muông trên cùng một quả cầu." } },
@@ -55,16 +55,16 @@ window.TEM_OBJECTS = [
     text:  { en: "A corner of the room comes into view and comes to life with sound. Paintings, sculptures, a vintage sound system and records", vi: "Một góc phòng vừa hiện lên, vừa cất tiếng: Tranh, tượng, dàn âm thanh cũ, đĩa nhạc" } },
   { no: '11', img: 'assets/objects/arch-painting.jpg', depth: 1.2,
     title: { en: "The Green Alcove", vi: "Vòm xanh lá" },
-    text:  { en: "Heritage #8 in the green alcove is a focal point and a quiet place to revisit old memories.", vi: "Bức tranh “Di sản #8” trong vòm xanh lá, là một điểm nhấn, một góc tĩnh lặng để tìm về ký ức." } },
+    text:  { en: "The painting Heritage #8 in the green alcove: a focal point, a quiet corner to find your way back to memories.", vi: "Bức tranh “Di sản #8” trong vòm xanh lá - một điểm nhấn,\nmột góc tĩnh lặng để tìm về ký ức." } },
   { no: '12', img: 'assets/objects/green-shutters.jpg', depth: 0.9,
     title: { en: "The Old Shutters", vi: "Cánh cửa chớp cũ" },
-    text:  { en: "The faded turquoise shutters still bear the layers of peeling paint left by time.", vi: "Cửa chớp xanh ngọc phai màu, giữ nguyên những lớp bong tróc là do thời gian đã vẽ." } },
+    text:  { en: "Faded turquoise shutters that keep the peeling layers time has painted.", vi: "Cửa chớp xanh ngọc phai màu, giữ nguyên\nnhững lớp bong tróc do thời gian đã vẽ." } },
   { no: '13', img: 'assets/objects/brick-window.jpg', depth: 1.4,
     title: { en: "A Bowl in the Window", vi: "Chiếc bát  trong ô cửa" },
-    text:  { en: "A piece from artist Luu Tuyen A treasured antique bowl in a small turquoise opening in an exposed brick wall.", vi: "Một tác phẩm của nghệ sĩ Lưu Tuyên Chiếc bát cổ quý giá trong ô cửa nhỏ xanh ngọc giữa tường gạch trần." } },
+    text:  { en: "A work by artist Luu Tuyen. A treasured antique bowl in a small turquoise window, nestled in an exposed brick wall.", vi: "Một tác phẩm của nghệ sĩ Lưu Tuyền\nChiếc bát cổ quý giá trong ô cửa nhỏ xanh ngọc\nnằm gọn trên bức tường gạch trần" } },
   { no: '14', img: 'assets/objects/pink-qilin.jpg', depth: 1.0,
     title: { en: "The Fire Dragon", vi: "Chú rồng lửa" },
-    text:  { en: "A work by a contemporary Vietnamese sculptor A proud, one-of-a-kind dragon.", vi: "Một tác phẩm điêu khắc của nhà điêu khắc đương đại Việt Nam Chú rồng hiên ngang và duy nhất." } },
+    text:  { en: "An impressive sculpture by a contemporary Vietnamese sculptor. A proud, one-of-a-kind dragon.", vi: "Một tác phẩm điêu khắc ấn tượng\ncủa nhà điêu khắc đương đại Việt Nam\nChú rồng hiên ngang và duy nhất" } },
 ];
 
 window.TEM_VIDEOS = [
@@ -81,7 +81,7 @@ window.TEM_VIDEOS = [
   { src: 'assets/video/v-resin.mp4', poster: 'assets/video/v-resin.jpg', land: true,
     title: { en: "Resin and Stamps", vi: "Resin và tem" } },
   { src: 'assets/video/v-film-2.mp4', poster: 'assets/video/v-film-2.jpg', land: true,
-    title: { en: "A Work by Luu Tuyen", vi: "Tác phẩm của Lưu Tuyên" } },
+    title: { en: "A Work by Luu Tuyen", vi: "Tác phẩm của Lưu Tuyền" } },
   { src: 'assets/video/v-film-6.mp4', poster: 'assets/video/v-film-6.jpg',
     title: { en: "A Refreshing Drink With Naturally Bright Colours", vi: "Ly nước mát và đầy màu sắc từ tự nhiên" } }
 ];

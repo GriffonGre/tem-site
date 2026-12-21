@@ -133,7 +133,7 @@
     $$('[data-obj-text]').forEach(e => { const v = tx(OBJ[e.dataset.objText].text) || '';
       if (!v.includes('\n')) { e.textContent = v; e.classList.remove('has-ln'); e.style.fontSize = ''; return; }
       e.classList.add('has-ln'); e.innerHTML = ''; v.split('\n').forEach(l => { const s = document.createElement('span'); s.className = 'ln'; s.textContent = l; e.appendChild(s); });
-      e.style.fontSize = ''; requestAnimationFrame(() => { let f = parseFloat(getComputedStyle(e).fontSize), k = 0; while (e.scrollWidth > e.clientWidth + 1 && f > 10 && k++ < 20) { f -= .5; e.style.fontSize = f + 'px'; } }); });
+      e.style.fontSize = ''; requestAnimationFrame(() => { let f = parseFloat(getComputedStyle(e).fontSize), k = 0; const f0 = f; e.classList.remove('ln-wrap'); while (e.scrollWidth > e.clientWidth + 1 && f > 12.5 && k++ < 20) { f -= .5; e.style.fontSize = f + 'px'; } if (e.scrollWidth > e.clientWidth + 1) { e.style.fontSize = f0 + 'px'; e.classList.add('ln-wrap'); } }); });
     $$('[data-vid-title]').forEach(e => e.textContent = tx(VID[e.dataset.vidTitle].title));
     $('[data-week-title]').textContent = tx(OBJ[WEEK].title);
     $('[data-week-text]').textContent = tx(OBJ[WEEK].text);
