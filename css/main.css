@@ -743,3 +743,10 @@ html[lang="vi"] h1,html[lang="vi"] h2,html[lang="vi"] h3{line-height:1.16}
 @media (min-width:761px){.atlas__track{padding-top:130px;padding-bottom:20px}}
 .card p.has-ln.ln-wrap .ln{white-space:normal}
 @media (min-width:761px){.card__stamp{width:var(--iw,100%)}}
+/* letter step 04: author's line break */
+.letter__caps li span{white-space:pre-line}
+/* visit: real photo of the green gate behind the text */
+.visit{position:relative;isolation:isolate;overflow:hidden}
+.visit::before{content:"";position:absolute;inset:0;z-index:-1;background:linear-gradient(180deg,#17382bf2 0%,#17382bc4 38%,#17382bd6 70%,#17382bf5 100%),url(../assets/life/l04.jpg) center 30%/cover no-repeat}
+.visit .stk{display:none}
+.visit__hours a{display:inline-block;margin-top:4px}

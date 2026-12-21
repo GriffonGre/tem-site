@@ -19,7 +19,7 @@ window.TEM_CONFIG = {
     facebook: '',  // TODO: link from Grigorii
     tiktok: ''     // TODO: coming soon
   },
-  hours: '7:00 – 13:00' // TODO: confirm (Maps says 12:30)
+  hours: '7:00 – 12:30'
 };
 
 window.TEM_OBJECTS = [
