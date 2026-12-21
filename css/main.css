@@ -753,3 +753,7 @@ html[lang="vi"] h1,html[lang="vi"] h2,html[lang="vi"] h3{line-height:1.16}
 /* closed menu must leave nothing on the page (stray dash + divider lines) */
 .menu{visibility:hidden;transition:visibility 0s 1.2s}
 .menu-open .menu{visibility:visible;transition:none}
+/* menu: room for stacked Vietnamese diacritics (Ế, Ờ, Ứ) inside the overflow-clipped rows */
+.menu__list li{padding:.3em 0 .06em}
+.menu__list a{line-height:1.2;font-size:clamp(30px,min(7.4vh,6.2vw),92px)}
+@media (max-width:760px){.menu__list a{font-size:clamp(22px,7.8vw,42px)}}
