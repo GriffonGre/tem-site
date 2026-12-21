@@ -133,6 +133,9 @@
     $('[data-week-title]').textContent = tx(OBJ[WEEK].title);
     $('[data-week-text]').textContent = tx(OBJ[WEEK].text);
     $$('[data-words]').forEach(e => { const t = e.textContent, br = t.includes('\n'); e.classList.toggle('has-br', br); e.innerHTML = t.split('\n').map(l => { const ws = l.trim().split(' ').map(w => `<span class="w">${w}</span>`).join(' '); return br ? `<span class="ln">${ws}</span>` : ws; }).join(br ? '' : ' '); });
+    // split headings may carry Grigorii's own line breaks: \n = always, \n~ = phones only
+    $$('[data-split][data-i18n]').forEach(e => { const t = e.textContent; if (!t.includes('\n')) return;
+      e.innerHTML = t.split('\n').map((l, i) => (i ? (l.startsWith('~') ? (matchMedia('(max-width:820px)').matches ? '<br>' : ' ') : '<br>') : '') + l.replace(/^~/, '').replace(/[&<>]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;' })[c])).join(''); });
     $$('.lang button').forEach(b => b.classList.toggle('is-on', b.dataset.lang === lang));
     localStorage.setItem('tem-lang', lang);
   };

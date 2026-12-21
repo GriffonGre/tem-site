@@ -41,7 +41,7 @@ window.TEM_I18N = {
     'nav.home': 'Trang chủ', 'nav.objects': 'Bộ sưu tập', 'nav.week': 'Hiện vật của tuần', 'nav.wall': 'Bức tường',
     'nav.videos': 'Video', 'nav.coffee': 'Cà phê', 'nav.egg': 'Cà phê trứng', 'price.title': 'Thực đơn', 'nav.menu': 'Thực đơn', 'price.open': 'Xem thực đơn đầy đủ có ảnh', 'price.note': 'Giá tính bằng VNĐ', 'coffee.more': 'Xem cách chúng tôi pha →', 'nav.visit': 'Đường đến TEM',
     'hero.kicker': 'Specialty Coffee & Art Space · Nha Trang',
-    'hero.title': "Cà phê và những đồ vật lưu giữ ký ức",
+    'hero.title': "Cà phê\nvà những đồ vật\n~lưu giữ ký ức",
     'menu.tag': "Specialty Coffee & Art Space · 100+ hiện vật và tác phẩm nghệ thuật",
     'menu.note': "Những hiện vật vô giá, bộ sưu tập nhỏ của gia đình. Để cho mọi người ngắm nhìn và khám phá.",
     'hero.scroll': 'Cuộn xuống',

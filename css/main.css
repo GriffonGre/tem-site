@@ -695,3 +695,7 @@ h1,h2,h3,h4,.kicker,[data-split]{text-wrap:balance}
 p,li,figcaption{text-wrap:pretty}
 .line-mask,.line{padding-top:.22em;margin-top:-.22em}
 html[lang="vi"] h1,html[lang="vi"] h2,html[lang="vi"] h3{line-height:1.16}
+/* 21 Dec: hero tagline VI — 2 lines on wide screens, 3 on phones */
+.br-m{display:none}
+@media (max-width:820px){.br-m{display:inline}}
+.hero__title:has(br){max-width:none}
