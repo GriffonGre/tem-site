@@ -478,3 +478,20 @@ addEventListener('load', () => setTimeout(() => {
     });
   });
 })();
+
+/* hero tagline spotlight + parallax */
+(() => {
+  const t = document.querySelector('.hero__title'); if (!t || !window.gsap) return;
+  const qx = gsap.quickTo(t, 'x', { duration: 1.4, ease: 'power3.out' }), qy = gsap.quickTo(t, 'y', { duration: 1.4, ease: 'power3.out' });
+  const rx = gsap.quickTo(t, 'rotationY', { duration: 1.4, ease: 'power3.out' }), ry = gsap.quickTo(t, 'rotationX', { duration: 1.4, ease: 'power3.out' });
+  const L = { x: innerWidth / 2, y: innerHeight * .45 }, cur = { x: L.x, y: L.y };
+  const paint = () => t.querySelectorAll('.line').forEach(l => { const r = l.getBoundingClientRect(); l.style.setProperty('--sx', (cur.x - r.left) + 'px'); l.style.setProperty('--sy', (cur.y - r.top) + 'px'); });
+  const move = (x, y) => { L.x = x; L.y = y; const nx = x / innerWidth - .5, ny = y / innerHeight - .5; qx(nx * 22); qy(ny * 14); rx(nx * 10); ry(-ny * 8); };
+  gsap.ticker.add(() => { if (scrollY > innerHeight) return; cur.x += (L.x - cur.x) * .12; cur.y += (L.y - cur.y) * .12; paint(); });
+  let idle = true;
+  addEventListener('pointermove', e => { if (e.pointerType === 'mouse') { idle = false; move(e.clientX, e.clientY); } });
+  addEventListener('deviceorientation', e => { if (e.gamma == null) return; idle = false; move(innerWidth * (.5 + gsap.utils.clamp(-1, 1, e.gamma / 30) / 2), innerHeight * (.5 + gsap.utils.clamp(-1, 1, (e.beta - 45) / 30) / 2)); });
+  // phones / no mouse: light slowly sweeps across the words
+  const o = { p: 0 };
+  gsap.to(o, { p: 1, duration: 6, repeat: -1, yoyo: true, ease: 'sine.inOut', onUpdate: () => { if (!idle) return; const r = t.getBoundingClientRect(); L.x = r.left + r.width * (.1 + .8 * o.p); L.y = r.top + r.height * (.35 + .3 * Math.sin(o.p * Math.PI)); } });
+})();

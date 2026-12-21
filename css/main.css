@@ -707,3 +707,7 @@ html[lang="vi"] h1,html[lang="vi"] h2,html[lang="vi"] h3{line-height:1.16}
 .hero__title{color:#F2E6C2;text-shadow:0 1px 0 #0b1d16,0 2px 0 #0b1d16,0 3px 0 #0a1a14,0 10px 22px #000d,0 0 40px #0d211a}
 .hero__center .kicker{text-shadow:0 2px 10px #000c}
 .hero__logo{filter:drop-shadow(0 2px 0 #0b1d16) drop-shadow(0 4px 0 #0a1a14) drop-shadow(0 24px 40px #000a)}
+/* hero tagline: darker latte + moving spotlight + parallax depth */
+.hero__title{filter:drop-shadow(0 2px 0 #0b1d16) drop-shadow(0 3px 0 #0a1a14) drop-shadow(0 12px 18px #000c);text-shadow:none;will-change:transform}
+.hero__title .line{--sx:50%;--sy:50%;color:#C9A879;background:radial-gradient(circle 170px at var(--sx) var(--sy),#FFF2D4 0%,#E9CE9E 30%,#C9A879 62%,#B08D5F 100%);-webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent}
+.hero__title .line,.hero__title .line-mask{padding-bottom:.28em;margin-bottom:-.28em}
