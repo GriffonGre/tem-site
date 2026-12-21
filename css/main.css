@@ -740,3 +740,4 @@ html[lang="vi"] h1,html[lang="vi"] h2,html[lang="vi"] h3{line-height:1.16}
 }
 .card p[data-obj-text]{white-space:pre-line;max-width:none;text-wrap:wrap}
 .card p.has-ln .ln{display:block;white-space:nowrap}.card p.has-ln{overflow:hidden}
+@media (min-width:761px){.atlas__track{padding-top:130px;padding-bottom:20px}}

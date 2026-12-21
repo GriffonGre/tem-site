@@ -78,9 +78,11 @@
   OBJ.forEach((o, i) => {
     const a = document.createElement('article');
     a.className = 'card';
-    a.style.setProperty('--cw', widths[i % 3]);
-    a.style.setProperty('--ar', ['4/5', '3/4', '1/1', '4/3'][i % 4]);
-    if (desktop.matches) a.style.marginTop = (i % 2 ? '12vh' : '-10vh');
+    const ar = ['4/5', '3/4', '1/1', '4/3'][i % 4], arv = [.8, .75, 1, 4 / 3][i % 4];
+    // width also capped by viewport height so photo + full caption always fit on screen
+    a.style.setProperty('--cw', `min(${widths[i % 3]}, calc((100svh - 360px) * ${arv}))`);
+    a.style.setProperty('--ar', ar);
+    if (desktop.matches) a.style.marginTop = (i % 2 ? '4vh' : '-4vh');
     a.dataset.depth = o.depth;
     a.innerHTML = `<span class="card__no">${o.no}</span>
       <div class="card__stamp stamp"><img class="card__img" src="${o.img}" data-hd="${o.img.replace('objects/', 'objects/hd/')}" alt="" loading="lazy"></div>
@@ -281,7 +283,7 @@
       const d = +card.dataset.depth;
       gsap.fromTo($('.card__img', card), { xPercent: -8 * d, yPercent: -8 }, { xPercent: 8 * d, yPercent: 0, ease: 'none',
         scrollTrigger: { trigger: card, containerAnimation: h, start: 'left right', end: 'right left', scrub: true } });
-      gsap.fromTo(card, { y: 60 * d, rotate: -2 * d }, { y: -60 * d, rotate: 2 * d, ease: 'none',
+      gsap.fromTo(card, { y: 24 * d, rotate: -2 * d }, { y: -24 * d, rotate: 2 * d, ease: 'none',
         scrollTrigger: { trigger: card, containerAnimation: h, start: 'left right', end: 'right left', scrub: true } });
     });
   });
