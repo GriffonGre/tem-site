@@ -2,4 +2,4 @@ User-agent: *
 Allow: /
 Disallow: /print/
 
-Sitemap: https://griffongre.github.io/tem-site/sitemap.xml
+Sitemap: https://temcafe.vn/sitemap.xml

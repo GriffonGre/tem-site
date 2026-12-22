@@ -203,3 +203,8 @@ h2{font-size:clamp(30px,4.6vw,66px);max-width:18ch}
 @keyframes barshine{0%,70%{transform:translateX(-130%)}100%{transform:translateX(130%)}}
 @media (max-width:760px){.bar__menu{padding:9px 12px 9px 10px;font-size:11px;letter-spacing:.08em}.bar__menu span{display:none}}
 .e-process{height:360vh}
+/* 21 Dec: Vietnamese typography — balanced headings, no orphans, diacritics not clipped */
+h1,h2,h3,h4,.kicker{text-wrap:balance}
+p,li{text-wrap:pretty}
+html[lang="vi"] h1,html[lang="vi"] h2,html[lang="vi"] h3{line-height:1.16}
+.line-mask,.line{padding-top:.22em;margin-top:-.22em}

@@ -78,9 +78,13 @@
   OBJ.forEach((o, i) => {
     const a = document.createElement('article');
     a.className = 'card';
-    a.style.setProperty('--cw', widths[i % 3]);
-    a.style.setProperty('--ar', ['4/5', '3/4', '1/1', '4/3'][i % 4]);
-    if (desktop.matches) a.style.marginTop = (i % 2 ? '12vh' : '-10vh');
+    const ar = ['4/5', '3/4', '1/1', '4/3'][i % 4], arv = [.8, .75, 1, 4 / 3][i % 4];
+    // width also capped by viewport height so photo + full caption always fit on screen
+    // caption column keeps its width (forced lines stay single); only the photo shrinks to fit the screen height
+    a.style.setProperty('--cw', `max(340px, ${widths[i % 3]})`);
+    a.style.setProperty('--iw', `min(100%, calc((100svh - 380px) * ${arv}))`);
+    a.style.setProperty('--ar', ar);
+    if (desktop.matches) a.style.marginTop = (i % 2 ? '4vh' : '-4vh');
     a.dataset.depth = o.depth;
     a.innerHTML = `<span class="card__no">${o.no}</span>
       <div class="card__stamp stamp"><img class="card__img" src="${o.img}" data-hd="${o.img.replace('objects/', 'objects/hd/')}" alt="" loading="lazy"></div>
@@ -128,11 +132,17 @@
     splits.forEach(s => s.revert()); splits = [];
     $$('[data-i18n]').forEach(e => e.textContent = t(e.dataset.i18n));
     $$('[data-obj-title]').forEach(e => e.textContent = tx(OBJ[e.dataset.objTitle].title));
-    $$('[data-obj-text]').forEach(e => e.textContent = tx(OBJ[e.dataset.objText].text));
+    $$('[data-obj-text]').forEach(e => { const v = tx(OBJ[e.dataset.objText].text) || '';
+      if (!v.includes('\n')) { e.textContent = v; e.classList.remove('has-ln'); e.style.fontSize = ''; return; }
+      e.classList.add('has-ln'); e.innerHTML = ''; v.split('\n').forEach(l => { const s = document.createElement('span'); s.className = 'ln'; s.textContent = l; e.appendChild(s); });
+      e.style.fontSize = ''; const fit = () => { e.style.fontSize = ''; let f = parseFloat(getComputedStyle(e).fontSize), k = 0; const f0 = f; e.classList.remove('ln-wrap'); while (e.scrollWidth > e.clientWidth + 1 && f > 12.5 && k++ < 20) { f -= .5; e.style.fontSize = f + 'px'; } if (e.scrollWidth > e.clientWidth + 1) { e.style.fontSize = f0 + 'px'; e.classList.add('ln-wrap'); } }; requestAnimationFrame(fit); document.fonts && document.fonts.ready.then(fit); e._fit = fit; });
     $$('[data-vid-title]').forEach(e => e.textContent = tx(VID[e.dataset.vidTitle].title));
     $('[data-week-title]').textContent = tx(OBJ[WEEK].title);
     $('[data-week-text]').textContent = tx(OBJ[WEEK].text);
-    $$('[data-words]').forEach(e => { e.innerHTML = e.textContent.split(' ').map(w => `<span class="w">${w}</span>`).join(' '); });
+    $$('[data-words]').forEach(e => { const t = e.textContent, br = t.includes('\n'); e.classList.toggle('has-br', br); e.innerHTML = t.split('\n').map(l => { const ws = l.trim().split(' ').map(w => `<span class="w">${w}</span>`).join(' '); return br ? `<span class="ln">${ws}</span>` : ws; }).join(br ? '' : ' '); });
+    // split headings may carry Grigorii's own line breaks: \n = always, \n~ = phones only
+    $$('[data-split][data-i18n]').forEach(e => { const t = e.textContent; if (!t.includes('\n')) return;
+      e.innerHTML = t.split('\n').map((l, i) => (i ? (l.startsWith('~') ? (matchMedia('(max-width:820px)').matches ? '<br>' : ' ') : '<br>') : '') + l.replace(/^~/, '').replace(/[&<>]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;' })[c])).join(''); });
     $$('.lang button').forEach(b => b.classList.toggle('is-on', b.dataset.lang === lang));
     localStorage.setItem('tem-lang', lang);
   };
@@ -159,8 +169,7 @@
   const menuTl = gsap.timeline({ paused: true, defaults: { ease: 'expo.inOut' } })
     .to('.menu__bg', { clipPath: 'circle(150% at calc(100% - 80px) 40px)', duration: 1.1 })
     .to('.menu__list a', { y: 0, duration: .9, stagger: .06, ease: 'expo.out' }, .45)
-    .to('.menu__count', { opacity: 1, duration: .6 }, .4)
-    .fromTo('.menu__count b', { textContent: 0 }, { textContent: 100, snap: { textContent: 1 }, duration: 1.4, ease: 'power3.out' }, .4)
+    .fromTo('.menu__stamp', { opacity: 0, y: 40, scale: .9 }, { opacity: 1, y: 0, scale: 1, duration: .9, stagger: .12, ease: 'power3.out' }, .4)
     .to('.menu__tag, .menu__note', { opacity: 1, duration: .6, stagger: .15 }, .8);
   let open = false;
   const setMenu = (v) => {
@@ -262,7 +271,7 @@
     gsap.from($('.stamp', el), { scale: .7, rotate: sp * 10, opacity: 0, duration: 1.4, ease: 'expo.out',
       scrollTrigger: { trigger: '.intro__stack', start: 'top 85%' } });
   });
-  gsap.fromTo('.postmark', { rotate: -90, y: 80 }, { rotate: 200, y: -120, ease: 'none', scrollTrigger: introST });
+  gsap.fromTo('.postmark', { rotate: -90, y: 30 }, { rotate: 200, y: -30, ease: 'none', scrollTrigger: introST });
 
   /* ---------------- ATLAS: pinned horizontal scroll with inner parallax ---------------- */
   const mm = gsap.matchMedia();
@@ -276,7 +285,7 @@
       const d = +card.dataset.depth;
       gsap.fromTo($('.card__img', card), { xPercent: -8 * d, yPercent: -8 }, { xPercent: 8 * d, yPercent: 0, ease: 'none',
         scrollTrigger: { trigger: card, containerAnimation: h, start: 'left right', end: 'right left', scrub: true } });
-      gsap.fromTo(card, { y: 60 * d, rotate: -2 * d }, { y: -60 * d, rotate: 2 * d, ease: 'none',
+      gsap.fromTo(card, { y: 24 * d, rotate: -2 * d }, { y: -24 * d, rotate: 2 * d, ease: 'none',
         scrollTrigger: { trigger: card, containerAnimation: h, start: 'left right', end: 'right left', scrub: true } });
     });
   });
@@ -458,20 +467,56 @@ addEventListener('load', () => setTimeout(() => {
 (() => {
   const P = n => 'assets/life/' + n + '.jpg';
   const S = {
-    '.intro':  [['l01', 2, 8, 92, -8], ['l10', 4, 78, 80, 7], ['l11', 46, 88, 74, -5]],
+    '.intro':  [['l01', 31, 15, 70, -8, 16], ['l21', 93, 14, 74, 6, 16], ['l10', 49, 84, 66, 7, 16], ['l11', 8, 97, 54, -5, 6]],
     '.visit':  [['l09', 90, 4, 84, 8], ['l06', 46, 2, 70, -6], ['l05', 4, 90, 76, 5], ['l18', 94, 60, 78, 6], ['l14', 30, 96, 70, -4]],
     '.foot':   [['l17', 88, 10, 64, -8], ['l24', 6, 14, 60, 6]]
   };
   Object.entries(S).forEach(([sel, list]) => {
     const host = document.querySelector(sel); if (!host) return;
     host.classList.add('stk-host');
-    list.forEach(([n, x, y, w, r], i) => {
+    list.forEach(([n, x, y, w, r, mv], i) => {
       const el = document.createElement('div');
       el.className = 'stk';
       el.style.cssText = `left:${x}%;top:${y}%;--w:${w}px;rotate:${r}deg`;
       el.innerHTML = `<div class="stamp"><img src="${P(n)}" alt="" loading="lazy"></div>`;
       host.appendChild(el);
-      if (window.gsap && window.ScrollTrigger) gsap.fromTo(el, { y: 60 + i * 30 }, { y: -(60 + i * 30), ease: 'none', scrollTrigger: { trigger: host, start: 'top bottom', end: 'bottom top', scrub: true } });
+      const t = mv ?? (60 + i * 30);
+      // keep the whole sticker inside its section over the full parallax travel (never sliced by the section edge)
+      const keep = () => { const H = host.offsetHeight, h = el.offsetHeight || w * 4 / 3, lo = t + 12, hi = H - h - t - 12; el.style.top = Math.max(lo, Math.min(hi, y / 100 * H)) + 'px'; };
+      keep(); addEventListener('resize', keep); addEventListener('load', keep);
+      if (window.gsap && window.ScrollTrigger) gsap.fromTo(el, { y: t }, { y: -t, ease: 'none', scrollTrigger: { trigger: host, start: 'top bottom', end: 'bottom top', scrub: true } });
     });
   });
+})();
+
+/* re-fit forced caption lines on resize */
+addEventListener('resize', () => document.querySelectorAll('[data-obj-text].has-ln').forEach(e => e._fit && e._fit()));
+
+/* hero tagline spotlight + parallax */
+(() => {
+  const t = document.querySelector('.hero__title'); if (!t || !window.gsap) return;
+  const qx = gsap.quickTo(t, 'x', { duration: 1.4, ease: 'power3.out' }), qy = gsap.quickTo(t, 'y', { duration: 1.4, ease: 'power3.out' });
+  const rx = gsap.quickTo(t, 'rotationY', { duration: 1.4, ease: 'power3.out' }), ry = gsap.quickTo(t, 'rotationX', { duration: 1.4, ease: 'power3.out' });
+  const L = { x: innerWidth / 2, y: innerHeight * .45 }, cur = { x: L.x, y: L.y };
+  const paint = () => t.querySelectorAll('.line').forEach(l => { const r = l.getBoundingClientRect(); l.style.setProperty('--sx', (cur.x - r.left) + 'px'); l.style.setProperty('--sy', (cur.y - r.top) + 'px'); });
+  const move = (x, y) => { L.x = x; L.y = y; const nx = x / innerWidth - .5, ny = y / innerHeight - .5; qx(nx * 22); qy(ny * 14); rx(nx * 10); ry(-ny * 8); };
+  gsap.ticker.add(() => { if (scrollY > innerHeight) return; cur.x += (L.x - cur.x) * .12; cur.y += (L.y - cur.y) * .12; paint(); });
+  let idle = true;
+  addEventListener('pointermove', e => { if (e.pointerType === 'mouse') { idle = false; move(e.clientX, e.clientY); } });
+  addEventListener('deviceorientation', e => { if (e.gamma == null) return; idle = false; move(innerWidth * (.5 + gsap.utils.clamp(-1, 1, e.gamma / 30) / 2), innerHeight * (.5 + gsap.utils.clamp(-1, 1, (e.beta - 45) / 30) / 2)); });
+  // phones / no mouse: light slowly sweeps across the words
+  const o = { p: 0 };
+  gsap.to(o, { p: 1, duration: 6, repeat: -1, yoyo: true, ease: 'sine.inOut', onUpdate: () => { if (!idle) return; const r = t.getBoundingClientRect(); L.x = r.left + r.width * (.1 + .8 * o.p); L.y = r.top + r.height * (.35 + .3 * Math.sin(o.p * Math.PI)); } });
+})();
+
+/* intro stack: hide a "No." caption when another photo covers it */
+(() => {
+  const chk = () => document.querySelectorAll('.intro__stack .cap').forEach(c => {
+    c.style.visibility = '';
+    const r = c.getBoundingClientRect(); if (!r.width) return;
+    const own = c.closest('.st'), sts = [...document.querySelectorAll('.intro__stack .st')], later = sts.slice(sts.indexOf(own) + 1);
+    const covered = later.some(o => { const q = o.querySelector('.stamp').getBoundingClientRect(); return q.left < r.right && q.right > r.left && q.top < r.bottom && q.bottom > r.top; });
+    if (covered) c.style.visibility = 'hidden';
+  });
+  if (window.ScrollTrigger) ScrollTrigger.create({ trigger: '.intro', start: 'top 80%', end: 'bottom 20%', onUpdate: chk, onEnter: chk, onEnterBack: chk }); addEventListener('load', chk); setTimeout(chk, 1500);
 })();
