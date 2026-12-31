@@ -454,13 +454,13 @@ addEventListener('load', () => setTimeout(() => {
   const row = document.querySelector('.acts__row'); if (!row) return;
   const S = (window.TEM_CONFIG || {}).socials || {};
   const tmp = document.createElement('div'); tmp.setAttribute('data-socials', ''); window.TEM_renderSocials && (document.body.appendChild(tmp), TEM_renderSocials());
-  ['tiktok', 'facebook'].forEach(k => { if (!S[k]) return;
+  const NM = { tiktok: ['tiktok', 'TikTok'], facebook: ['fb', 'Facebook'], threads: ['threads', 'Threads'] };
+  Object.keys(NM).forEach(k => { if (!S[k]) return;
     const ic = tmp.querySelector(`a[href="${S[k]}"] i`); if (!ic) return;
     const a = document.createElement('a'); a.className = 'act'; a.href = S[k]; a.target = '_blank'; a.rel = 'noopener';
-    a.innerHTML = `<span class="act__ic app app--${k === 'facebook' ? 'fb' : 'tiktok'}">${ic.innerHTML}</span><b>${k === 'facebook' ? 'Facebook' : 'TikTok'}</b>`;
+    a.innerHTML = `<span class="act__ic app app--${NM[k][0]}">${ic.innerHTML}</span><b>${NM[k][1]}</b>`;
     row.appendChild(a); });
   tmp.remove();
-  row.style.setProperty('grid-template-columns', `repeat(${row.children.length},1fr)`, 'important');
 })();
 
 /* 19 Dec: Grigorii's photos as small stamp stickers in the background of existing blocks (no new blocks) */
