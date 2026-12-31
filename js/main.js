@@ -77,8 +77,8 @@
   const widths = ['clamp(240px,24vw,380px)', 'clamp(280px,30vw,460px)', 'clamp(220px,20vw,320px)'];
   OBJ.forEach((o, i) => {
     const a = document.createElement('article');
-    a.className = 'card';
-    const ar = ['4/5', '3/4', '1/1', '4/3'][i % 4], arv = [.8, .75, 1, 4 / 3][i % 4];
+    a.className = 'card' + (o.full ? ' card--full' : ''); // full: whole photo, no crop or parallax inside the frame
+    const ar = o.full ? '4/5' : ['4/5', '3/4', '1/1', '4/3'][i % 4], arv = o.full ? .8 : [.8, .75, 1, 4 / 3][i % 4];
     // width also capped by viewport height so photo + full caption always fit on screen
     // caption column keeps its width (forced lines stay single); only the photo shrinks to fit the screen height
     a.style.setProperty('--cw', `max(340px, ${widths[i % 3]})`);
