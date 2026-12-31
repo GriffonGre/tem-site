@@ -74,7 +74,7 @@
   const render = () => {
     document.documentElement.lang = lang;
     $$('[data-q]').forEach(e => e.textContent = T[lang][e.dataset.q]);
-    $$('.lang button').forEach(b => b.classList.toggle('on', b.dataset.lang === lang));
+    $$('.lang button').forEach(b => b.classList.toggle('is-on', b.dataset.lang === lang));
     $('[data-tabs]').innerHTML = M.map((g, i) => `<a href="#c${i}" data-tab="${i}">${esc(tx(g.t))}</a>`).join('');
     $('[data-list]').innerHTML = M.map((g, i) => `
       <section class="q-cat" id="c${i}">

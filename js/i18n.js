@@ -33,6 +33,7 @@ window.TEM_I18N = {
     'visit.s2': "Look for the green lettering on a weathered iron arch.",
     'visit.s3': 'Park your motorbike right in front. It is free.',
     'visit.hours': "Opening hours", 'visit.maps': 'Directions', 'visit.mapsSub': 'Open the route in Google Maps', 'visit.menu': 'Menu', 'visit.menuSub': 'Drinks and prices, with photos', 'map.open': 'Live map', 'map.openSub': 'Zoom in, see every turn on the way', 'map.hint': 'Pinch or use + / − to zoom · drag to move', 'map.route': 'Whole route', 'visit.grab': 'Order a Grab',
+    'nav.postcard': 'Send a postcard', 'visit.driver': 'Address for your driver', 'visit.videos': 'Videos', 'visit.videosSub': 'Coffee, guests and live music', 'visit.card': 'Send a postcard', 'visit.cardSub': 'With a real TEM stamp',
     'visit.zalo': 'Message on Zalo', 'visit.call': 'Call',
     'foot.line': "Specialty coffee and art space since 2019."
   },
@@ -70,6 +71,7 @@ window.TEM_I18N = {
     'visit.s2': "Tìm biển hiệu chữ xanh trên hình vòm bằng sắt gỉ sét",
     'visit.s3': 'Gửi xe máy ngay trước quán, miễn phí.',
     'visit.hours': "Giờ mở cửa", 'visit.maps': 'Chỉ đường', 'visit.mapsSub': 'Mở đường đi trên Google Maps', 'visit.menu': 'Thực đơn', 'visit.menuSub': 'Đồ uống và giá, kèm hình ảnh', 'map.open': 'Bản đồ trực tiếp', 'map.openSub': 'Phóng to, xem từng ngã rẽ trên đường', 'map.hint': 'Dùng hai ngón tay hoặc + / − để phóng to · kéo để di chuyển', 'map.route': 'Cả tuyến đường', 'visit.grab': 'Đặt Grab',
+    'nav.postcard': 'Gửi bưu thiếp', 'visit.driver': 'Địa chỉ cho tài xế', 'visit.videos': 'Video', 'visit.videosSub': 'Cà phê, khách ghé quán và nhạc sống', 'visit.card': 'Gửi bưu thiếp', 'visit.cardSub': 'Với con tem thật của TEM',
     'visit.zalo': 'Nhắn Zalo', 'visit.call': 'Gọi',
     'foot.line': "Cà phê đặc sản và không gian nghệ thuật từ 2019."
   }
