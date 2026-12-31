@@ -13,6 +13,8 @@ window.PAGE_T = {
     card: [{ vi: 'Gửi bưu thiếp', en: 'Send a postcard' }, 'postcard.html']
   };
   const V = [
+    { id: 'newyear', k: 'people', ig: 'DhmgrNtv2aH', go: 'art', t: { vi: 'Chúc mừng năm mới 2027', en: 'Happy New Year 2027' } },
+    { id: 'sway', k: 'music', ig: 'DhmmhHhOcu5', go: 'maps', t: { vi: 'Sway', en: 'Sway' } },
     { id: 'find', k: 'go', ig: 'DhalScOMgcj', go: 'maps', t: { vi: 'Đường đến TEM', en: 'How to find TEM' } },
     { id: 'egg', k: 'coffee', ig: 'DhDQ2bpSFgx', go: 'egg', t: { vi: 'Cà phê trứng', en: 'Egg coffee' } },
     { id: 'song3', k: 'music', ig: 'DhkpVV0S8Mx', go: 'maps', t: { vi: 'Bài hát Nga về khu rừng', en: 'A Russian forest song' } },
