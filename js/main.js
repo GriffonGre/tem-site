@@ -51,7 +51,7 @@
     { x: '68%', y: '14%', w: 'clamp(58px,5vw,90px)',   ar: '1/1' },
     { x: '90%', y: '84%', w: 'clamp(62px,6vw,100px)',  ar: '3/4' }
   ];
-  const HERO_LIFE = ['l08','l16','l04','l20','l13','l25','l07','l19','l12','l17','l24','l23','l05','l06','l09','l14'];
+  const HERO_LIFE = ['l15','l27','l04','l26','l13','l25','l07','l19','l22','l17','l24','l23','l05','l06','l28','l14'];
   const field = $('[data-hero-field]');
   heroSlots.forEach((s, i) => {
     const o = { img: 'assets/life/' + HERO_LIFE[i % HERO_LIFE.length] + '.jpg', depth: OBJ[i % OBJ.length].depth };
@@ -68,7 +68,7 @@
   [{ i: 2, x: '4%', y: '6%', w: '52%', ar: '3/4', s: .6, r: -6 },
    { i: 6, x: '42%', y: '30%', w: '50%', ar: '4/5', s: 1.3, r: 5 },
    { i: 4, x: '14%', y: '58%', w: '36%', ar: '1/1', s: 2, r: -3 }].forEach(c => {
-    const img = 'assets/life/' + ['l15','l22','l03'][[2,6,4].indexOf(c.i)] + '.jpg';
+    const img = 'assets/life/' + ['l30','l29','l03'][[2,6,4].indexOf(c.i)] + '.jpg';
     stack.insertAdjacentHTML('beforeend', `<div class="st" data-speed="${c.s}" style="--x:${c.x};--y:${c.y};--w:${c.w};--ar:${c.ar};rotate:${c.r}deg"><div class="stamp"><img src="${img}" alt="" loading="lazy"></div><span class="cap">No. ${OBJ[c.i % OBJ.length].no}</span></div>`);
   });
 
@@ -468,8 +468,8 @@ addEventListener('load', () => setTimeout(() => {
   const P = n => 'assets/life/' + n + '.jpg';
   const S = {
     '.intro':  [['l01', 31, 15, 70, -8, 16], ['l21', 93, 14, 74, 6, 16], ['l10', 49, 84, 66, 7, 16], ['l11', 8, 97, 54, -5, 6]],
-    '.visit':  [['l09', 90, 4, 84, 8], ['l06', 46, 2, 70, -6], ['l05', 4, 90, 76, 5], ['l18', 94, 60, 78, 6], ['l14', 30, 96, 70, -4]],
-    '.foot':   [['l17', 88, 10, 64, -8], ['l24', 6, 14, 60, 6]]
+    '.visit':  [['l12', 90, 4, 84, 8], ['l16', 46, 2, 70, -6], ['l31', 4, 90, 76, 5], ['l18', 94, 60, 78, 6], ['l20', 30, 96, 70, -4]],
+    '.foot':   [['l32', 88, 10, 64, -8], ['l08', 6, 14, 60, 6]]
   };
   Object.entries(S).forEach(([sel, list]) => {
     const host = document.querySelector(sel); if (!host) return;
