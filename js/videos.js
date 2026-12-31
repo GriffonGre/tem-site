@@ -56,5 +56,7 @@ window.PAGE_T = {
   };
   grid.addEventListener('click', e => { const b = e.target.closest('[data-v]'); if (b) open(b.dataset.v); });
   // a link such as videos.html#egg opens that video straight away
-  addEventListener('load', () => { const id = location.hash.slice(1); if (V.some(v => v.id === id)) open(id); });
+  // the address is read once, here: a tap made before the page finishes loading also changes it, and must not open a second player
+  const first = location.hash.slice(1);
+  if (V.some(v => v.id === first)) addEventListener('load', () => { if (!document.querySelector('dialog[open]')) open(first); });
 })();
